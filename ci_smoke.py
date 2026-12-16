@@ -28,7 +28,7 @@ def main() -> int:
         title = win.windowTitle()
         with open("ci-smoke-report.txt", "w", encoding="utf-8") as fh:
             fh.write(f"SMOKE_OK\nwindowTitle={title}\n")
-        print("SMOKE_OK", title, flush=True)
+        print("SMOKE_OK", title.encode("ascii", "replace").decode("ascii"), flush=True)
         return 0
     except BaseException:
         tb = traceback.format_exc()
