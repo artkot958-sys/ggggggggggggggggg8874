@@ -1,0 +1,9 @@
+PyQt6==6.6.1
+PyQt6-Qt6==6.6.1
+PyQt6_sip==13.13.1
+Pillow>=10.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.9
+pyinstaller>=6.0.0
