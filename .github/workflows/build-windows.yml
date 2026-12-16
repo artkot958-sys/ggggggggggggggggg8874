@@ -1,0 +1,44 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/c81b9819-ggggggggggggggggg8874]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install PyQt6==6.6.1 PyQt6-Qt6==6.6.1 PyQt6_sip==13.13.1 Pillow numpy opencv-python imageio imageio-ffmpeg pyinstaller
+
+      - name: Smoke test app (offscreen)
+        run: |
+          $env:QT_QPA_PLATFORM='offscreen'
+          python -c "import AnimateStudio as A; from PyQt6.QtWidgets import QApplication; app=QApplication([]); w=A.MainWindow(); print('smoke ok', w.windowTitle())"
+
+      - name: Build standalone EXE (PyInstaller)
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name AnimateStudio --collect-all PyQt6 --collect-all imageio_ffmpeg --hidden-import PIL --hidden-import numpy --hidden-import cv2 --hidden-import imageio.v2 AnimateStudio.py
+
+      - name: Report size
+        run: Get-Item dist\AnimateStudio.exe | Select-Object Name, Length
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimateStudio-Windows-EXE
+          path: dist/AnimateStudio.exe
+          retention-days: 30
+          if-no-files-found: error
