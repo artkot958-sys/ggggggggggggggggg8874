@@ -30,9 +30,9 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf automake libtool \
-            pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake \
-            libffi-dev libssl-dev python3-pip
+          sudo apt-get install -y git zip unzip autoconf automake libtool \
+            pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev \
+            ccache patchelf xvfb
 
       - name: Install buildozer & cython
         run: |
@@ -48,7 +48,6 @@ jobs:
         id: smoke
         continue-on-error: true
         run: |
-          sudo apt-get install -y xvfb
           pip install kivy==2.3.0
           cd mobile
           xvfb-run -a -s "-screen 0 1280x720x24" python smoke_test.py
