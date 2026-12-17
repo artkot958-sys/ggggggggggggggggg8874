@@ -39,6 +39,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
+      - name: Patch buildozer (skip pre-release build-tools)
+        run: |
+          python - <<'EOF'
+          import buildozer.targets.android as mod
+          path = mod.__file__
+          src = open(path, encoding="utf-8").read()
+          old = "latest_v_build_tools = sorted(available_v_build_tools)[-1]"
+          new = ("latest_v_build_tools = sorted("
+                 "v for v in available_v_build_tools if 'rc' not in str(v))[-1]")
+          assert old in src, "pattern not found"
+          open(path, "w", encoding="utf-8").write(src.replace(old, new))
+          print("patched", path)
+          EOF
+
       - name: Generate icons
         run: |
           pip install Pillow
