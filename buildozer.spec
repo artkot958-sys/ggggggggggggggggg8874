@@ -30,6 +30,7 @@ android.skip_update = False
 android.permissions = WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE
 
 p4a.branch = master
+p4a.source_dir = p4a-src
 
 [buildozer]
 
