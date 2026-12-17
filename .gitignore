@@ -4,3 +4,11 @@ build/
 dist/
 installer_output/
 *.spec.bak
+.buildozer/
+bin/
+mobile/.buildozer/
+mobile/bin/
+mobile/ci_build/
+AnimateStudio.apk
+AnimateStudio-Setup.exe
+AnimateStudio.exe

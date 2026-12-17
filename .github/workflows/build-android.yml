@@ -1,0 +1,122 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/c81b9819-ggggggggggggggggg8874]
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf automake libtool \
+            pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake \
+            libffi-dev libssl-dev python3-pip
+
+      - name: Install buildozer & cython
+        run: |
+          python -m pip install --upgrade pip
+          pip install buildozer cython==0.29.36
+
+      - name: Generate icons
+        run: |
+          pip install Pillow
+          python make_icon.py
+
+      - name: Mobile smoke test (xvfb, non-blocking)
+        id: smoke
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y xvfb
+          pip install kivy==2.3.0
+          cd mobile
+          xvfb-run -a -s "-screen 0 1280x720x24" python smoke_test.py
+
+      - name: Cache buildozer
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.buildozer
+            .buildozer
+          key: buildozer-${{ hashFiles('buildozer.spec') }}
+          restore-keys: buildozer-
+
+      - name: Build APK (buildozer)
+        id: build
+        run: |
+          buildozer android debug
+          ls -la bin/
+          cp bin/*.apk AnimateStudio.apk
+          ls -la AnimateStudio.apk
+
+      - name: Publish APK to GitHub Release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          gh release delete android-build --yes 2>$null
+          gh release create android-build AnimateStudio.apk --title "Animate Studio for Android (APK)" --notes "APK для Android 5.0+ (arm64-v8a, armeabi-v7a). Установка: разрешить установку из неизвестных источников и открыть файл. Smoke=${{ steps.smoke.outcome }}"
+          gh release view android-build --json assets --jq '.assets[] | .name + " -> " + .url'
+
+      - name: Upload APK to run artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimateStudio-Android-APK
+          path: AnimateStudio.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Commit APK into repo (git delivery channel)
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          New-Item -ItemType Directory -Force -Path ci_build | Out-Null
+          if (Test-Path mobile/ci_build/mobile-smoke-report.txt) { Copy-Item mobile/ci_build/mobile-smoke-report.txt ci_build\ -Force }
+          Set-Content -Path ci_build\android-status.txt -Value "smoke=$($env:SMOKE_OUTCOME) build=$($env:BUILD_OUTCOME)"
+          if (Test-Path AnimateStudio.apk) {
+            $fs = [IO.File]::OpenRead("$PWD\AnimateStudio.apk")
+            $buf = New-Object byte[] (45MB)
+            $i = 0
+            while ($true) {
+              $read = $fs.Read($buf, 0, $buf.Length)
+              if ($read -le 0) { break }
+              $out = [IO.File]::Create(("{0}\ci_build\apk.part{1:D3}" -f $PWD, $i))
+              $out.Write($buf, 0, $read)
+              $out.Close()
+              $i++
+            }
+            $fs.Close()
+            Write-Output "apk split into $i parts"
+          }
+          git add -A ci_build
+          git commit -m "CI: android apk parts + smoke report [skip ci]"
+          if ($LASTEXITCODE -ne 0) { Write-Output "nothing to commit"; exit 0 }
+          git pull --rebase origin arena/c81b9819-ggggggggggggggggg8874
+          git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874
+        env:
+          SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}

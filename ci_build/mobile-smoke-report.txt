@@ -1,0 +1,17 @@
+MOBILE_SMOKE_FAIL
+Traceback (most recent call last):
+  File "/home/user/ggggggggggggggggg8874/mobile/smoke_test.py", line 53, in main
+    root = app.build()
+           ^^^^^^^^^^^
+  File "/home/user/ggggggggggggggggg8874/mobile/main.py", line 1005, in build
+    root = BoxLayout(orientation="vertical", padding=dp(6), spacing=dp(6))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/kv_venv/lib/python3.11/site-packages/kivy/uix/boxlayout.py", line 145, in __init__
+    super(BoxLayout, self).__init__(**kwargs)
+  File "/tmp/kv_venv/lib/python3.11/site-packages/kivy/uix/layout.py", line 76, in __init__
+    super(Layout, self).__init__(**kwargs)
+  File "/tmp/kv_venv/lib/python3.11/site-packages/kivy/uix/widget.py", line 341, in __init__
+    EventLoop.ensure_window()
+  File "/tmp/kv_venv/lib/python3.11/site-packages/kivy/base.py", line 139, in ensure_window
+    sys.exit(1)
+SystemExit: 1
