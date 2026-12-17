@@ -64,7 +64,7 @@ jobs:
       - name: Build APK (buildozer)
         id: build
         run: |
-          buildozer android debug
+          buildozer android debug 2>&1 | tee buildozer_full.log
           ls -la bin/
           cp bin/*.apk AnimateStudio.apk
           ls -la AnimateStudio.apk
@@ -95,6 +95,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           New-Item -ItemType Directory -Force -Path ci_build | Out-Null
           if (Test-Path mobile/ci_build/mobile-smoke-report.txt) { Copy-Item mobile/ci_build/mobile-smoke-report.txt ci_build\ -Force }
+          if (Test-Path buildozer_full.log) {
+            $tail = Get-Content buildozer_full.log -Tail 200
+            Set-Content -Path ci_build\buildozer-log-tail.txt -Value $tail
+          }
           Set-Content -Path ci_build\android-status.txt -Value "smoke=$($env:SMOKE_OUTCOME) build=$($env:BUILD_OUTCOME)"
           if (Test-Path AnimateStudio.apk) {
             $fs = [IO.File]::OpenRead("$PWD\AnimateStudio.apk")
