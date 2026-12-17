@@ -171,8 +171,19 @@ jobs:
           git add -A ci_build
           git commit -m "CI: android apk parts + smoke report [skip ci]"
           if ($LASTEXITCODE -ne 0) { Write-Output "nothing to commit"; exit 0 }
-          git pull --rebase origin arena/c81b9819-ggggggggggggggggg8874
-          git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874
+          git pull --rebase --autostash origin arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log
+          git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log -Append
+          if ($LASTEXITCODE -ne 0) {
+            Start-Sleep -Seconds 5
+            git pull --rebase --autostash origin arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log -Append
+            git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log -Append
+          }
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::git delivery failed"
+            gh release upload android-build gitstep.log --clobber 2>$null
+            exit 1
+          }
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
