@@ -1,503 +1,675 @@
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-AiU0n7/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Looking for memset - found
-[1m[90m[DEBUG][39m[0m:   	-- Looking for memcpy
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-qqk1ah/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-qqk1ah/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Looking for memcpy - found
-[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned char
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-ml1LjZ/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-ml1LjZ/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned char - done
-[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned short
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-SmzmQ4/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-SmzmQ4/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned short - done
-[1m[90m[DEBUG][39m[0m:   	-- Performing Test INCOMPLETE_TYPES
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-wp0IBY/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-wp0IBY/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Performing Test INCOMPLETE_TYPES - Success
-[1m[90m[DEBUG][39m[0m:   	-- Compiler supports pointers to undefined structures.
-[1m[90m[DEBUG][39m[0m:   	-- Performing Test INLINE_WORKS
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-xWgXXB/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-xWgXXB/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Performing Test INLINE_WORKS - Success
-[1m[90m[DEBUG][39m[0m:   	-- INLINE = __inline__ __attribute__((always_inline)) (FORCE_INLINE = 1)
-[1m[90m[DEBUG][39m[0m:   	-- Performing Test HAVE_VERSION_SCRIPT
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-6KDgse/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
-[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
-[1m[90m[DEBUG][39m[0m:   	  CMake.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
-[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
-[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-6KDgse/CMakeLists.txt:6 (project)
-[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
-[1m[90m[DEBUG][39m[0m:   	to suppress it.
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Performing Test HAVE_VERSION_SCRIPT - Success
-[1m[90m[DEBUG][39m[0m:   	-- Linker supports GNU-style version scripts
-[1m[90m[DEBUG][39m[0m:   	-- CMAKE_EXECUTABLE_SUFFIX =
-[1m[90m[DEBUG][39m[0m:   	-- The ASM compiler identification is Clang with GNU-like command-line
-[1m[90m[DEBUG][39m[0m:   	-- Found assembler: /home/runner/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
-[1m[90m[DEBUG][39m[0m:   	-- CMAKE_ASM_FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -O3 -DNDEBUG
-[1m[90m[DEBUG][39m[0m:   	-- GAS appears to be broken.  Trying gas-preprocessor.pl ...
-[1m[90m[DEBUG][39m[0m:   	CMake Warning at simd/CMakeLists.txt:5 (message):
-[1m[90m[DEBUG][39m[0m:   	  SIMD extensions disabled: GAS is not working properly.  Performance will
-[1m[90m[DEBUG][39m[0m:   	  suffer.
-[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
-[1m[90m[DEBUG][39m[0m:   	  simd/CMakeLists.txt:241 (simd_fail)
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- FLOATTEST = 32bit
-[1m[90m[DEBUG][39m[0m:   	-- Configuring done (1.6s)
-[1m[90m[DEBUG][39m[0m:   	-- Generating done (0.1s)
-[1m[90m[DEBUG][39m[0m:   	CMake Warning (unused-cli):
-[1m[90m[DEBUG][39m[0m:   	  Manually-specified variables were not used by the project:
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	    ENABLE_NEON
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	
-[1m[90m[DEBUG][39m[0m:   	-- Build files have been written to: /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/unicodedata.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_hmac.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_csv.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_md5.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_ssl.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_codecs_hk.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_testclinic_limited.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/termios.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_asyncio.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/binascii.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_testmultiphase.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_json.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_xxtestfuzz.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_ctypes.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/xxlimited_35.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_random.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/array.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_codecs_kr.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_interpchannels.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/zlib.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/build/lib.android-21-armeabi_v7a-3.14/_ctypes_test.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_queue.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testimportmultiple.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/pyexpat.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testbuffer.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_codecs_cn.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_sha3.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_statistics.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_interpqueues.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_pickle.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/xxlimited.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/select.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_elementtree.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/resource.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_heapq.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testinternalcapi.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testclinic.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testcapi.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/fcntl.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_hashlib.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_bisect.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testsinglephase.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_sha2.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_decimal.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_codecs_jp.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/syslog.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_struct.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_sqlite3.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_lsprof.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_remote_debugging.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_interpreters.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_codecs_tw.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_multibytecodec.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_socket.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_codecs_iso2022.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/math.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/mmap.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_sha1.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/cmath.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_zoneinfo.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/xxsubtype.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_posixsubprocess.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_blake2.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testlimitedcapi.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/unicodedata.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_hmac.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_csv.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_md5.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_ssl.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_codecs_hk.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testclinic_limited.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/termios.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_asyncio.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/binascii.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_testmultiphase.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_json.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_xxtestfuzz.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_ctypes.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/xxlimited_35.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_random.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/array.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_codecs_kr.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_interpchannels.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/zlib.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/Modules/_ctypes_test.cpython-314-arm-linux-androideabi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/armeabi-v7a__ndk_target_21/python3/android-build/libpythonbin.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/libpython3.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/libpython3.14.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/libpython3.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/libpython3.14.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_pickle.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/select.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_interpreters.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_asyncio.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_interpqueues.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testlimitedcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/unicodedata.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_codecs_hk.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/fcntl.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/binascii.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/array.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_bisect.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_hmac.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_csv.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_hashlib.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_codecs_kr.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_ctypes_test.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_sha1.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_codecs_jp.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_multibytecodec.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/zlib.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_socket.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/xxsubtype.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/pyexpat.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_queue.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testclinic_limited.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_statistics.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_codecs_tw.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_lsprof.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_random.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_heapq.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_elementtree.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_struct.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testclinic.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/cmath.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/math.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_ssl.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/xxlimited_35.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/termios.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testmultiphase.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testsinglephase.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_remote_debugging.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_interpchannels.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_xxtestfuzz.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_codecs_iso2022.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_sha2.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_json.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_codecs_cn.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_decimal.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_sha3.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/mmap.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_blake2.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/xxlimited.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/resource.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_md5.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testbuffer.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_testimportmultiple.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_ctypes.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/syslog.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_sqlite3.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_zoneinfo.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/lib/python3.14/lib-dynload/_posixsubprocess.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_pickle.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/select.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_interpreters.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_asyncio.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_interpqueues.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testlimitedcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/unicodedata.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_codecs_hk.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/fcntl.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/binascii.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/array.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_bisect.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_hmac.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_csv.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_hashlib.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_codecs_kr.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_ctypes_test.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_sha1.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_codecs_jp.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_multibytecodec.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/zlib.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_socket.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/xxsubtype.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/pyexpat.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_queue.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testclinic_limited.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_statistics.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_codecs_tw.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_lsprof.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_random.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_heapq.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_elementtree.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_struct.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testclinic.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/cmath.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/math.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_ssl.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/xxlimited_35.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/termios.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testmultiphase.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testsinglephase.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_remote_debugging.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_interpchannels.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_xxtestfuzz.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_codecs_iso2022.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_sha2.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_json.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_codecs_cn.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_decimal.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testinternalcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_sha3.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/mmap.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_blake2.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/xxlimited.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/resource.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_md5.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testbuffer.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_testimportmultiple.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_ctypes.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/syslog.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_sqlite3.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_zoneinfo.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/build/lib.android-21-arm64_v8a-3.14/_posixsubprocess.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_pickle.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/select.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_interpreters.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_asyncio.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_interpqueues.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testlimitedcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/unicodedata.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_codecs_hk.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/fcntl.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/binascii.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/array.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_bisect.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_hmac.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_csv.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_hashlib.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_codecs_kr.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_ctypes_test.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_sha1.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_codecs_jp.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_multibytecodec.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/zlib.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_socket.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/xxsubtype.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/pyexpat.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_queue.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testclinic_limited.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_statistics.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_codecs_tw.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_lsprof.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_random.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_heapq.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_elementtree.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_struct.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testclinic.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/cmath.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/math.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_ssl.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/xxlimited_35.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/termios.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testmultiphase.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testsinglephase.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_remote_debugging.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_interpchannels.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_xxtestfuzz.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_codecs_iso2022.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_sha2.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_json.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_codecs_cn.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_decimal.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testinternalcapi.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_sha3.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/mmap.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_blake2.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/xxlimited.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/resource.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_md5.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testbuffer.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_testimportmultiple.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_ctypes.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/syslog.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_sqlite3.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_zoneinfo.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/Modules/_posixsubprocess.cpython-314-aarch64-linux-android.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/libpythonbin.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/syslog.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_codecs_iso2022.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_multiprocessing.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_lsprof.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_codecs_hk.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_zoneinfo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_interpchannels.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_curses_panel.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_posixshmem.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/array.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testclinic_limited.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_interpqueues.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_codecs_jp.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/cmath.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_sha1.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_xxtestfuzz.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_remote_debugging.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_socket.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/grp.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testmultiphase.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/termios.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_queue.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_csv.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_interpreters.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_pickle.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/zlib.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_struct.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/xxsubtype.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_statistics.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testimportmultiple.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_sha2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/math.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_md5.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testbuffer.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testclinic.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_curses.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_asyncio.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_blake2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_elementtree.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/pyexpat.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_random.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/select.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_heapq.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_multibytecodec.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_json.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testlimitedcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_sha3.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_codecs_tw.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/binascii.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/xxlimited_35.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_ctypes_test.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_bisect.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_testsinglephase.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_hmac.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/unicodedata.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_codecs_kr.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/mmap.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/xxlimited.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_codecs_cn.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_decimal.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/root/usr/local/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/syslog.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_codecs_iso2022.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_multiprocessing.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_lsprof.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_codecs_hk.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_zoneinfo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_interpchannels.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/resource.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_curses_panel.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_posixshmem.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/array.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testclinic_limited.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_interpqueues.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_codecs_jp.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/cmath.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_sha1.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_xxtestfuzz.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_remote_debugging.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_ssl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_socket.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/grp.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testmultiphase.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_zstd.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/termios.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_queue.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_csv.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_interpreters.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_pickle.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/zlib.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_struct.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/xxsubtype.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_statistics.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testimportmultiple.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_sha2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/math.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_md5.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testbuffer.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testclinic.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_curses.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/fcntl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_asyncio.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_blake2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_elementtree.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/pyexpat.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_random.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/select.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testinternalcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_heapq.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_multibytecodec.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_json.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testlimitedcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_lzma.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_sha3.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_codecs_tw.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/binascii.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/xxlimited_35.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_ctypes_test.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_bisect.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_testsinglephase.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_hmac.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/unicodedata.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_codecs_kr.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/mmap.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_posixsubprocess.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_ctypes.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/xxlimited.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_codecs_cn.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_decimal.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_hashlib.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/build/lib.linux-x86_64-3.14/_sqlite3.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/syslog.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_codecs_iso2022.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_multiprocessing.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_lsprof.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_codecs_hk.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_zoneinfo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_interpchannels.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/resource.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_curses_panel.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_posixshmem.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/array.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testclinic_limited.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_interpqueues.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_codecs_jp.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/cmath.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_sha1.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_xxtestfuzz.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_remote_debugging.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_ssl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_socket.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/grp.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testmultiphase.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_zstd.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/termios.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_queue.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_csv.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_interpreters.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_pickle.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/zlib.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_struct.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/xxsubtype.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_statistics.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testimportmultiple.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_sha2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/math.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_md5.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testbuffer.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testclinic.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_curses.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/fcntl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_asyncio.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_blake2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_elementtree.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/pyexpat.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_random.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/select.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testinternalcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_heapq.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_multibytecodec.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_json.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testlimitedcapi.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_lzma.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_sha3.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_codecs_tw.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/binascii.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/xxlimited_35.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_ctypes_test.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_bisect.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_testsinglephase.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_hmac.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/unicodedata.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_codecs_kr.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/mmap.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_posixsubprocess.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_ctypes.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/xxlimited.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_codecs_cn.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_decimal.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_hashlib.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/hostpython3/desktop/hostpython3/native-build/Modules/_sqlite3.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/png/armeabi-v7a__ndk_target_21/png/.libs/libpng16.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/png/arm64-v8a__ndk_target_21/png/.libs/libpng16.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/libffi/armeabi-v7a__ndk_target_21/libffi/.libs/libffi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/libffi/arm64-v8a__ndk_target_21/libffi/.libs/libffi.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/armeabi-v7a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingtk.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/armeabi-v7a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingft.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/armeabi-v7a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingmath.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/armeabi-v7a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingmorph.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/armeabi-v7a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imaging.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/arm64-v8a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingtk.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/arm64-v8a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingft.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/arm64-v8a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingmath.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/arm64-v8a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imagingmorph.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/Pillow/arm64-v8a__ndk_target_21/Pillow/build/lib.linux-x86_64-cpython-314/PIL/_imaging.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/freetype/armeabi-v7a__ndk_target_21/freetype/objs/.libs/libfreetype.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/freetype/arm64-v8a__ndk_target_21/freetype/objs/.libs/libfreetype.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/openssl/armeabi-v7a__ndk_target_21/openssl3/libssl.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/openssl/armeabi-v7a__ndk_target_21/openssl3/libcrypto.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/openssl/arm64-v8a__ndk_target_21/openssl3/libssl.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/openssl/arm64-v8a__ndk_target_21/openssl3/libcrypto.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/sqlite3/armeabi-v7a__ndk_target_21/sqlite3/libsqlite3.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/sqlite3/arm64-v8a__ndk_target_21/sqlite3/libsqlite3.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/android-sdl2/armeabi-v7a__ndk_target_21/android/build/lib.linux-x86_64-cpython-314/android/_android.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/android-sdl2/armeabi-v7a__ndk_target_21/android/build/lib.linux-x86_64-cpython-314/android/_android_billing.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/android-sdl2/armeabi-v7a__ndk_target_21/android/build/lib.linux-x86_64-cpython-314/android/_android_sound.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/android-sdl2/arm64-v8a__ndk_target_21/android/build/lib.linux-x86_64-cpython-314/android/_android.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/android-sdl2/arm64-v8a__ndk_target_21/android/build/lib.linux-x86_64-cpython-314/android/_android_billing.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/android-sdl2/arm64-v8a__ndk_target_21/android/build/lib.linux-x86_64-cpython-314/android/_android_sound.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/_clock.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/compiler.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/transformation.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/svg.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/tesselator.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/opengl_utils.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/boxshadow.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/context.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/scissor_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/vbo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/buffer.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_mock.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_gl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_debug.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_glew.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/fbo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/texture.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/opengl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/stencil_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/gl_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/context_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/shader.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/vertex.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/vertex_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/weakproxy.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/_metrics.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/_event.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/window/_window_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/window/window_info.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/text/_text_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/text/text_layout.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/audio/audio_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/clipboard/_clipboard_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/image/_img_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/armeabi-v7a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/properties.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/_clock.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/compiler.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/transformation.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/svg.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/tesselator.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/opengl_utils.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/boxshadow.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/context.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/scissor_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/vbo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/buffer.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_mock.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_gl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_debug.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_glew.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/cgl_backend/cgl_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/fbo.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/texture.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/opengl.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/stencil_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/gl_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/context_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/shader.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/vertex.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/graphics/vertex_instructions.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/weakproxy.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/_metrics.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/_event.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/window/_window_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/window/window_info.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/text/_text_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/text/text_layout.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/audio/audio_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/clipboard/_clipboard_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/core/image/_img_sdl2.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/kivy-sdl2/arm64-v8a__ndk_target_21/kivy/build/lib.linux-x86_64-cpython-314/kivy/properties.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/pyjnius-sdl2/armeabi-v7a__ndk_target_21/pyjnius/build/lib.linux-x86_64-cpython-314/jnius/jnius.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./other_builds/pyjnius-sdl2/arm64-v8a__ndk_target_21/pyjnius/build/lib.linux-x86_64-cpython-314/jnius/jnius.cpython-314-x86_64-linux-gnu.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libpng16.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libssl.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libsqlite3.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libcrypto.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libpythonbin.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libffi.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/arm64-v8a/libfreetype.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libpng16.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libssl.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libsqlite3.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libcrypto.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libpythonbin.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libffi.so
+[1m[90m[DEBUG][39m[0m:   	./libs_collections/animatestudio/armeabi-v7a/libfreetype.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/arm64-v8a/libSDL2_image.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/arm64-v8a/libmain.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/arm64-v8a/libSDL2.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/arm64-v8a/libSDL2_mixer.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/arm64-v8a/libSDL2_ttf.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/armeabi-v7a/libSDL2_image.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/armeabi-v7a/libmain.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/armeabi-v7a/libSDL2.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/armeabi-v7a/libSDL2_mixer.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/libs/armeabi-v7a/libSDL2_ttf.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/arm64-v8a/libSDL2_image.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/arm64-v8a/libmain.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/arm64-v8a/libSDL2.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/arm64-v8a/libSDL2_mixer.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/arm64-v8a/libSDL2_ttf.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/armeabi-v7a/libSDL2_image.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/armeabi-v7a/libmain.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/armeabi-v7a/libSDL2.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/armeabi-v7a/libSDL2_mixer.so
+[1m[90m[DEBUG][39m[0m:   	./bootstrap_builds/sdl2/obj/local/armeabi-v7a/libSDL2_ttf.so
 stty: standard input: Inappropriate ioctl for device
-[1m[90m[DEBUG][39m[0m:   [90m->[0m running make[0m
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[  1%] [32mBuilding C object CMakeFiles/rdjpgcom.dir/rdjpgcom.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  2%] [32mBuilding C object CMakeFiles/simd.dir/jsimd_none.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  3%] [32mBuilding C object CMakeFiles/wrjpgcom.dir/wrjpgcom.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  3%] [32mBuilding C object md5/CMakeFiles/md5cmp.dir/md5cmp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  3%] [32mBuilding C object md5/CMakeFiles/md5cmp.dir/md5hl.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  4%] [32mBuilding C object md5/CMakeFiles/md5cmp.dir/md5.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  4%] Built target simd
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[  5%] [1m[32mLinking C executable md5cmp[0m
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[  5%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcapimin.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  6%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcapistd.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  7%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jccoefct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  7%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jccolor.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[  8%] [1m[32mLinking C executable wrjpgcom[0m
-[1m[90m[DEBUG][39m[0m:   	[  8%] [1m[32mLinking C executable rdjpgcom[0m
-[1m[90m[DEBUG][39m[0m:   	[  8%] Built target wrjpgcom
-[1m[90m[DEBUG][39m[0m:   	[  8%] Built target rdjpgcom
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[  9%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcapistd.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 10%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcdctmgr.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 11%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcapimin.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 11%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jccoefct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 12%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jccolor.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 13%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jchuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 13%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcicc.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 14%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcdctmgr.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 14%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jchuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 14%] Built target md5cmp
-[1m[90m[DEBUG][39m[0m:   	[ 15%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcinit.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 16%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcicc.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 17%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcmainct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 18%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcinit.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 18%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcmainct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 19%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcmarker.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 20%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcmaster.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 20%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcmarker.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 21%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcmaster.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 21%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcomapi.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 22%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcparam.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 23%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcomapi.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 23%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcparam.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 24%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcphuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 25%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcphuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 26%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcprepct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 26%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcprepct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 27%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcsample.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 27%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcsample.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 28%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jctrans.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 29%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdapimin.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 30%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jctrans.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 30%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdapistd.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 31%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdatadst.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 32%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdatasrc.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 32%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdapimin.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 32%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdcoefct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 33%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdapistd.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 34%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdcolor.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 35%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatadst.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 36%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jddctmgr.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 36%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatasrc.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 37%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdcoefct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 38%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdcolor.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 38%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jddctmgr.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 38%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdhuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 39%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdicc.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 40%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdhuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 41%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdinput.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 42%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdicc.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 42%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdinput.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 42%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmainct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 43%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmainct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 44%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmarker.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 45%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmarker.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 46%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmaster.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 46%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmerge.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 46%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmaster.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 47%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdphuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 48%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmerge.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 49%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdphuff.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 49%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdpostct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 50%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdpostct.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 51%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdsample.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 52%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdtrans.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 52%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jerror.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 52%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdsample.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 53%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jfdctflt.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 54%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jfdctfst.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 54%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jfdctint.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 55%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctflt.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 56%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdtrans.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 57%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jerror.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 58%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctfst.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 58%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jfdctflt.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 59%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctred.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 59%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctint.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 60%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jfdctfst.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 61%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jquant1.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 62%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jfdctint.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 62%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctflt.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 63%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctfst.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 63%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jquant2.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 64%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctint.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 64%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctred.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 65%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jquant1.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 66%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jutils.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 67%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jquant2.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 68%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jmemmgr.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 68%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jutils.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 69%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jmemmgr.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 70%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jmemnobs.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 70%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jmemnobs.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 71%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jaricom.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 72%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcarith.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 72%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jaricom.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 72%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdarith.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 73%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcarith.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 74%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/turbojpeg.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 75%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/transupp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 75%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatadst-tj.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 76%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdarith.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 77%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatasrc-tj.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 78%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/rdbmp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 78%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/rdppm.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 79%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/wrbmp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 79%] [1m[32mLinking C static library libjpeg.a[0m
-[1m[90m[DEBUG][39m[0m:   	[ 79%] Built target jpeg-static
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[ 80%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdgif.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 80%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/cdjpeg.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 80%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/cjpeg.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 81%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/wrppm.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[ 82%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdppm.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 82%] [32mBuilding C object CMakeFiles/djpeg-static.dir/djpeg.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 83%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/transupp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 83%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/rdswitch.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 84%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/jpegtran.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 85%] [32mBuilding C object CMakeFiles/djpeg-static.dir/cdjpeg.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 86%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/cdjpeg.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 87%] [32mBuilding C object CMakeFiles/djpeg-static.dir/rdcolmap.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 87%] [32mBuilding C object CMakeFiles/djpeg-static.dir/rdswitch.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 88%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdswitch.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 88%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdbmp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 89%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrgif.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 90%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrppm.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 90%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrbmp.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 91%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdtarga.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 92%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrtarga.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 93%] [1m[32mLinking C executable cjpeg-static[0m
-[1m[90m[DEBUG][39m[0m:   	[ 94%] [1m[32mLinking C executable djpeg-static[0m
-[1m[90m[DEBUG][39m[0m:   	[ 94%] [1m[32mLinking C static library libturbojpeg.a[0m
-[1m[90m[DEBUG][39m[0m:   	[ 94%] Built target cjpeg-static
-[1m[90m[DEBUG][39m[0m:   	[ 94%] Built target turbojpeg-static
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
-[1m[90m[DEBUG][39m[0m:   	[ 94%] Built target djpeg-static
-[1m[90m[DEBUG][39m[0m:   	[ 94%] [32mBuilding C object CMakeFiles/tjbench-static.dir/tjutil.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 95%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/tjunittest.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 96%] [32mBuilding C object CMakeFiles/tjbench-static.dir/tjbench.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 96%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/tjutil.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 97%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/md5/md5hl.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 98%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/md5/md5.c.o[0m
-[1m[90m[DEBUG][39m[0m:   	[ 99%] [1m[32mLinking C executable tjbench-static[0m
-[1m[90m[DEBUG][39m[0m:   	[ 99%] Built target tjbench-static
-[1m[90m[DEBUG][39m[0m:   	[ 99%] [1m[32mLinking C executable tjunittest-static[0m
-[1m[90m[DEBUG][39m[0m:   	[ 99%] Built target tjunittest-static
-[1m[90m[DEBUG][39m[0m:   	[100%] [1m[32mLinking C executable jpegtran-static[0m
-[1m[90m[DEBUG][39m[0m:   	[100%] Built target jpegtran-static
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running find . -iname *.so -exec /home/runner/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip --strip-unneeded {} ;[0m
+[1m[INFO][0m:    [36m<- directory context /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build[39m
 [1m[INFO][0m:    [36m<- directory context /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android[39m
-[1m[31m[WARNING][39m[0m: install_libs called with no libraries to install!
-[1m[INFO][0m:    [1m[32mBuilding libffi for armeabi-v7a[0m[39m
-[1m[INFO][0m:    [36m-> directory context /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/armeabi-v7a__ndk_target_21/libffi[39m
+[1m[INFO][0m:    *** PYTHON PACKAGE / PROJECT INSTALL STAGE FOR ARCH: armeabi-v7a ***
 stty: standard input: Inappropriate ioctl for device
-[1m[90m[DEBUG][39m[0m:   [90m->[0m running autogen.sh[0m
-[1m[90m[DEBUG][39m[0m:   	autoreconf: export WARNINGS=
-[1m[90m[DEBUG][39m[0m:   	autoreconf: Entering directory '.'
-[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Gettext
-[1m[90m[DEBUG][39m[0m:   	autoreconf: running: aclocal -I m4
-[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: tracing
-[1m[90m[DEBUG][39m[0m:   	autoreconf: running: libtoolize --copy
-[1m[90m[DEBUG][39m[0m:   	libtoolize: putting auxiliary files in '.'.
-[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file './ltmain.sh'
-[1m[90m[DEBUG][39m[0m:   	libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
-[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/libtool.m4'
-[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltoptions.m4'
-[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltsugar.m4'
-[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltversion.m4'
-[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/lt~obsolete.m4'
-[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Intltool
-[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Gtkdoc
-[1m[90m[DEBUG][39m[0m:   	autoreconf: running: aclocal -I m4
-[1m[90m[DEBUG][39m[0m:   	autoreconf: running: /usr/bin/autoconf
-[1m[90m[DEBUG][39m[0m:   	configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:8: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:8: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:41: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:41: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:74: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:74: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:91: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/headers.m4:663: AC_HEADER_STDC is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:91: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:118: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:118: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:122: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:122: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:138: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:138: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:185: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:185: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:310: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:310: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	m4/libtool.m4:3471: AC_PROG_LD is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2995: AC_TRY_RUN is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
-[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
-[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
-[1m[90m[DEBUG][39m[0m:   	configure.ac:215: error: possibly undefined macro: LT_SYS_SYMBOL_USCORE
-[1m[90m[DEBUG][39m[0m:   	      If this token and others are legitimate, please use m4_pattern_allow.
-[1m[90m[DEBUG][39m[0m:   	      See the Autoconf documentation.
-[1m[90m[DEBUG][39m[0m:   	autoreconf: error: /usr/bin/autoconf failed with exit status: 1
-Exception in thread background thread for pid 22589:
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running pip3 install certifi chardet filetype idna requests six urllib3 --dry-run --break-system-packages --ignore-installed --disable-pip-version-check --only-binary=:all: --report /tmp/tmpygry4ve4 -q --platform=android_21_arm --python-version 3.14.2[0m
+[1m[INFO][0m:    Extra resolved pure python dependencies :
+[1m[INFO][0m:     
+[1m[INFO][0m:      [32mcharset-normalizer[37m : [1m3.5.3[0m
+[1m[INFO][0m:     
+[1m[INFO][0m:    The requirements (certifi, chardet, filetype, idna, requests, six, urllib3, https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl) don't have recipes, attempting to install them with pip
+[1m[INFO][0m:    If this fails, it may mean that the module has compiled components and needs a recipe.
+[1m[INFO][0m:    [36m-> directory context /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build[39m
+stty: standard input: Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running python -m venv venv[0m
+[1m[INFO][0m:    Upgrade pip to latest version
+stty: standard input: Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running bash -c source venv/bin/activate && pip install -U pip[0m
+[1m[90m[DEBUG][39m[0m:   	Traceback (most recent call last):
+[1m[90m[DEBUG][39m[0m:   	  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/bin/pip"[0m, line [35m5[0m, in [35m<module>[0m
+[1m[90m[DEBUG][39m[0m:   	    from pip._internal.cli.main import main
+[1m[90m[DEBUG][39m[0m:   	  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/main.py"[0m, line [35m11[0m, in [35m<module>[0m
+[1m[90m[DEBUG][39m[0m:   	    from pip._internal.cli.autocompletion import autocomplete
+[1m[90m[DEBUG][39m[0m:   	  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/autocompletion.py"[0m, line [35m12[0m, in [35m<module>[0m
+[1m[90m[DEBUG][39m[0m:   	    from pip._internal.cli.main_parser import create_main_parser
+[1m[90m[DEBUG][39m[0m:   	  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/main_parser.py"[0m, line [35m9[0m, in [35m<module>[0m
+[1m[90m[DEBUG][39m[0m:   	    from pip._internal.build_env import get_runnable_pip
+[1m[90m[DEBUG][39m[0m:   	  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/build_env/__init__.py"[0m, line [35m8[0m, in [35m<module>[0m
+[1m[90m[DEBUG][39m[0m:   	    from pip._internal.build_env.installer import (
+[1m[90m[DEBUG][39m[0m:   	    ...<2 lines>...
+[1m[90m[DEBUG][39m[0m:   	    )
+[1m[90m[DEBUG][39m[0m:   	  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/build_env/installer.py"[0m, line [35m21[0m, in [35m<module>[0m
+[1m[90m[DEBUG][39m[0m:   	    from pip._internal.utils.logging import VERBOSE, capture_logging
+[1m[90m[DEBUG][39m[0m:   	[1;35mImportError[0m: [35mcannot import name 'capture_logging' from 'pip._internal.utils.logging' (/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/utils/logging.py)[0m
+Exception in thread background thread for pid 116328:
 Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
     self.run()
@@ -514,111 +686,25 @@ Traceback (most recent call last):
     raise exc
 sh.ErrorReturnCode_1: 
 
-  RAN: /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/armeabi-v7a__ndk_target_21/libffi/autogen.sh
+  RAN: /usr/bin/bash -c 'source venv/bin/activate && pip install -U pip'
 
   STDOUT:
-autoreconf: export WARNINGS=
-autoreconf: Entering directory '.'
-autoreconf: configure.ac: not using Gettext
-autoreconf: running: aclocal -I m4
-autoreconf: configure.ac: tracing
-autoreconf: running: libtoolize --copy
-libtoolize: putting auxiliary files in '.'.
-libtoolize: copying file './ltmain.sh'
-libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
-libtoolize: copying file 'm4/libtool.m4'
-libtoolize: copying file 'm4/ltoptions.m4'
-libtoolize: copying file 'm4/ltsugar.m4'
-libtoolize: copying file 'm4/ltversion.m4'
-libtoolize: copying file 'm4/lt~obsolete.m4'
-autoreconf: configure.ac: not using Intltool
-autoreconf: configure.ac: not using Gtkdoc
-autoreconf: running: aclocal -I m4
-autoreconf: running: /usr/bin/autoconf
-configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
-configure.ac:8: You should run autoupdate.
-./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
-configure.ac:8: the top level
-configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
-configure.ac:41: You should run autoupdate.
-m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
-configure.ac:41: the top level
-configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:74: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
-configure.ac:74: the top level
-configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
-configure.ac:91: You should run autoupdate.
-./lib/autoconf/headers.m4:663: AC_HEADER_STDC is expanded from...
-configure.ac:91: the top level
-configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:118: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
-configure.ac:118: the top level
-configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
-configure.ac:122: You should run autoupdate.
-./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-configure.ac:122: the top level
-configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:138: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-configure.ac:138: the top level
-configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:185: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-configure.ac:185: the top level
-configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
-configure.ac:310: You should run autoupdate.
-./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-configure.ac:310: the top level
-configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
-configure.ac:418: You should run autoupdate.
-./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
-configure.ac:418: You should run autoupdate.
-m4/libtool.m4:3471: AC_PROG_LD is expanded from...
-acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
-configure.ac:418: You should run autoupdate.
-./lib/autoconf/general.m4:2995: AC_TRY_RUN is expanded from...
-acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
-configure.ac:418: You should run autoupdate.
-./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:215: error: possibly undefined macro: LT_SYS_SYMBOL_USCORE
-      If this token and others are legitimate, please use m4_pattern_allow.
-      See the Autoconf documentation.
-autoreconf: error: /usr/bin/autoconf failed with exit status: 1
+Traceback (most recent call last):
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/bin/pip"[0m, line [35m5[0m, in [35m<module>[0m
+    from pip._internal.cli.main import main
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/main.py"[0m, line [35m11[0m, in [35m<module>[0m
+    from pip._internal.cli.autocompletion import autocomplete
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/autocompletion.py"[0m, line [35m12[0m, in [35m<module>[0m
+    from pip._internal.cli.main_parser import create_main_parser
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/main_parser.py"[0m, line [35m9[0m, in [35m<module>[0m
+    from pip._internal.build_env import get_runnable_pip
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/build_env/__init__.py"[0m, line [35m8[0m, in [35m<module>[0m
+    from pip._internal.build_env.installer import (
+    ...<2 lines>...
+    )
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/build_env/installer.py"[0m, line [35m21[0m, in [35m<module>[0m
+    from pip._internal.utils.logging import VERBOSE, capture_logging
+[1;35mImportError[0m: [35mcannot import name 'capture_logging' from 'pip._internal.utils.logging' (/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/utils/logging.py)[0m
 
 
   STDERR:
@@ -636,10 +722,10 @@ Traceback (most recent call last):
     build_dist_from_args(ctx, dist, args)
   File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 163, in build_dist_from_args
     build_recipes(build_order, python_modules, ctx,
-  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/build.py", line 530, in build_recipes
-    recipe.build_arch(arch)
-  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/libffi/__init__.py", line 28, in build_arch
-    shprint(sh.Command('./autogen.sh'), _env=env)
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/build.py", line 554, in build_recipes
+    run_pymodules_install(
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/build.py", line 877, in run_pymodules_install
+    shprint(sh.bash, '-c', (
   File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/logger.py", line 174, in shprint
     for line in output:
   File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 876, in __next__
@@ -650,111 +736,25 @@ Traceback (most recent call last):
     raise exc
 sh.ErrorReturnCode_1: 
 
-  RAN: /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/armeabi-v7a__ndk_target_21/libffi/autogen.sh
+  RAN: /usr/bin/bash -c 'source venv/bin/activate && pip install -U pip'
 
   STDOUT:
-autoreconf: export WARNINGS=
-autoreconf: Entering directory '.'
-autoreconf: configure.ac: not using Gettext
-autoreconf: running: aclocal -I m4
-autoreconf: configure.ac: tracing
-autoreconf: running: libtoolize --copy
-libtoolize: putting auxiliary files in '.'.
-libtoolize: copying file './ltmain.sh'
-libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
-libtoolize: copying file 'm4/libtool.m4'
-libtoolize: copying file 'm4/ltoptions.m4'
-libtoolize: copying file 'm4/ltsugar.m4'
-libtoolize: copying file 'm4/ltversion.m4'
-libtoolize: copying file 'm4/lt~obsolete.m4'
-autoreconf: configure.ac: not using Intltool
-autoreconf: configure.ac: not using Gtkdoc
-autoreconf: running: aclocal -I m4
-autoreconf: running: /usr/bin/autoconf
-configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
-configure.ac:8: You should run autoupdate.
-./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
-configure.ac:8: the top level
-configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
-configure.ac:41: You should run autoupdate.
-m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
-configure.ac:41: the top level
-configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:74: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
-configure.ac:74: the top level
-configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
-configure.ac:91: You should run autoupdate.
-./lib/autoconf/headers.m4:663: AC_HEADER_STDC is expanded from...
-configure.ac:91: the top level
-configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:118: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
-configure.ac:118: the top level
-configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
-configure.ac:122: You should run autoupdate.
-./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-configure.ac:122: the top level
-configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:138: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-configure.ac:138: the top level
-configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
-configure.ac:185: You should run autoupdate.
-./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
-lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
-lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
-./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
-./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
-configure.ac:185: the top level
-configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
-configure.ac:310: You should run autoupdate.
-./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-configure.ac:310: the top level
-configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
-configure.ac:418: You should run autoupdate.
-./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
-configure.ac:418: You should run autoupdate.
-m4/libtool.m4:3471: AC_PROG_LD is expanded from...
-acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
-configure.ac:418: You should run autoupdate.
-./lib/autoconf/general.m4:2995: AC_TRY_RUN is expanded from...
-acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
-configure.ac:418: You should run autoupdate.
-./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
-acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
-configure.ac:418: the top level
-configure.ac:215: error: possibly undefined macro: LT_SYS_SYMBOL_USCORE
-      If this token and others are legitimate, please use m4_pattern_allow.
-      See the Autoconf documentation.
-autoreconf: error: /usr/bin/autoconf failed with exit status: 1
+Traceback (most recent call last):
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/bin/pip"[0m, line [35m5[0m, in [35m<module>[0m
+    from pip._internal.cli.main import main
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/main.py"[0m, line [35m11[0m, in [35m<module>[0m
+    from pip._internal.cli.autocompletion import autocomplete
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/autocompletion.py"[0m, line [35m12[0m, in [35m<module>[0m
+    from pip._internal.cli.main_parser import create_main_parser
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/cli/main_parser.py"[0m, line [35m9[0m, in [35m<module>[0m
+    from pip._internal.build_env import get_runnable_pip
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/build_env/__init__.py"[0m, line [35m8[0m, in [35m<module>[0m
+    from pip._internal.build_env.installer import (
+    ...<2 lines>...
+    )
+  File [35m"/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/build_env/installer.py"[0m, line [35m21[0m, in [35m<module>[0m
+    from pip._internal.utils.logging import VERBOSE, capture_logging
+[1;35mImportError[0m: [35mcannot import name 'capture_logging' from 'pip._internal.utils.logging' (/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/venv/lib/python3.14/site-packages/pip/_internal/utils/logging.py)[0m
 
 
   STDERR:
@@ -775,12 +775,12 @@ autoreconf: error: /usr/bin/autoconf failed with exit status: 1
 [0m[1;31m#     JAVA_HOME_11_X64 = '/usr/lib/jvm/temurin-11-jdk-amd64'[0m
 [0m[1;31m#     JAVA_HOME_25_X64 = '/usr/lib/jvm/temurin-25-jdk-amd64'[0m
 [0m[1;31m#     PKG_CONFIG_PATH = '/opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig'[0m
-[0m[1;31m#     GITHUB_PATH = '/home/runner/work/_temp/_runner_file_commands/add_path_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_PATH = '/home/runner/work/_temp/_runner_file_commands/add_path_742a4265-3be0-405d-b372-55d42850adf7'[0m
 [0m[1;31m#     GITHUB_ACTION = 'build'[0m
 [0m[1;31m#     JAVA_HOME = '/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64'[0m
-[0m[1;31m#     GITHUB_RUN_NUMBER = '8'[0m
-[0m[1;31m#     RUNNER_NAME = 'GitHub Actions 1000000060'[0m
-[0m[1;31m#     GRADLE_HOME = '/usr/share/gradle-9.9.4'[0m
+[0m[1;31m#     GITHUB_RUN_NUMBER = '9'[0m
+[0m[1;31m#     RUNNER_NAME = 'GitHub Actions 1000000061'[0m
+[0m[1;31m#     GRADLE_HOME = '/usr/share/gradle-9.9.3'[0m
 [0m[1;31m#     GITHUB_REPOSITORY_OWNER_ID = '271126689'[0m
 [0m[1;31m#     ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE = '/opt/actionarchivecache'[0m
 [0m[1;31m#     XDG_CONFIG_HOME = '/home/runner/.config'[0m
@@ -798,18 +798,18 @@ autoreconf: error: /usr/bin/autoconf failed with exit status: 1
 [0m[1;31m#     PWD = '/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874'[0m
 [0m[1;31m#     PIPX_BIN_DIR = '/opt/pipx_bin'[0m
 [0m[1;31m#     LOGNAME = 'runner'[0m
-[0m[1;31m#     GITHUB_ARTIFACTS_LIST = '/home/runner/work/_temp/_runner_file_commands/artifacts_list_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_ARTIFACTS_LIST = '/home/runner/work/_temp/_runner_file_commands/artifacts_list_742a4265-3be0-405d-b372-55d42850adf7'[0m
 [0m[1;31m#     GITHUB_REPOSITORY_ID = '1499044345'[0m
 [0m[1;31m#     GITHUB_ACTIONS = 'true'[0m
 [0m[1;31m#     USE_BAZEL_FALLBACK_VERSION = 'silent:'[0m
 [0m[1;31m#     ANDROID_NDK_LATEST_HOME = '/usr/local/lib/android/sdk/ndk/30.0.16248370'[0m
-[0m[1;31m#     SYSTEMD_EXEC_PID = '2175'[0m
-[0m[1;31m#     GITHUB_SHA = '7222e77451c18f9f78b07c16fbe7e8db24144804'[0m
+[0m[1;31m#     SYSTEMD_EXEC_PID = '1864'[0m
+[0m[1;31m#     GITHUB_SHA = '68b2a911b311706e8f011077c6d405f04d20354a'[0m
 [0m[1;31m#     GITHUB_WORKFLOW_REF = 'artkot958-sys/ggggggggggggggggg8874/.github/workflows/build-android.yml@refs/heads/arena/c81b9819-ggggggggggggggggg8874'[0m
 [0m[1;31m#     POWERSHELL_DISTRIBUTION_CHANNEL = 'GitHub-Actions-Linux'[0m
 [0m[1;31m#     RUNNER_ENVIRONMENT = 'github-hosted'[0m
 [0m[1;31m#     DOTNET_MULTILEVEL_LOOKUP = '0'[0m
-[0m[1;31m#     GOROOT_1_27_X64 = '/opt/hostedtoolcache/go/1.27.5/x64'[0m
+[0m[1;31m#     GOROOT_1_27_X64 = '/opt/hostedtoolcache/go/1.27.4/x64'[0m
 [0m[1;31m#     GITHUB_REF = 'refs/heads/arena/c81b9819-ggggggggggggggggg8874'[0m
 [0m[1;31m#     RUNNER_OS = 'Linux'[0m
 [0m[1;31m#     GITHUB_REF_PROTECTED = 'false'[0m
@@ -817,21 +817,21 @@ autoreconf: error: /usr/bin/autoconf failed with exit status: 1
 [0m[1;31m#     GITHUB_API_URL = 'https://api.github.com'[0m
 [0m[1;31m#     LANG = 'C.UTF-8'[0m
 [0m[1;31m#     GOROOT_1_25_X64 = '/opt/hostedtoolcache/go/1.25.14/x64'[0m
-[0m[1;31m#     RUNNER_TRACKING_ID = 'github_626ccab8-ecfc-4258-95f4-c413632bd394'[0m
+[0m[1;31m#     RUNNER_TRACKING_ID = 'github_bff89dba-823f-45e4-8139-1b6505d28a92'[0m
 [0m[1;31m#     RUNNER_ARCH = 'X64'[0m
 [0m[1;31m#     MEMORY_PRESSURE_WATCH = '/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure'[0m
 [0m[1;31m#     RUNNER_TEMP = '/home/runner/work/_temp'[0m
-[0m[1;31m#     GITHUB_STATE = '/home/runner/work/_temp/_runner_file_commands/save_state_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_STATE = '/home/runner/work/_temp/_runner_file_commands/save_state_742a4265-3be0-405d-b372-55d42850adf7'[0m
 [0m[1;31m#     EDGEWEBDRIVER = '/usr/local/share/edge_driver'[0m
 [0m[1;31m#     JAVA_HOME_21_X64 = '/usr/lib/jvm/temurin-21-jdk-amd64'[0m
-[0m[1;31m#     GITHUB_ENV = '/home/runner/work/_temp/_runner_file_commands/set_env_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_ENV = '/home/runner/work/_temp/_runner_file_commands/set_env_742a4265-3be0-405d-b372-55d42850adf7'[0m
 [0m[1;31m#     GITHUB_EVENT_PATH = '/home/runner/work/_temp/_github_workflow/event.json'[0m
-[0m[1;31m#     INVOCATION_ID = 'b8e6947cf0a84d0fa257b691f1358148'[0m
+[0m[1;31m#     INVOCATION_ID = 'de886527d1a34be0bed661c1b718c424'[0m
 [0m[1;31m#     GITHUB_EVENT_NAME = 'workflow_dispatch'[0m
-[0m[1;31m#     GITHUB_RUN_ID = '49997633654'[0m
+[0m[1;31m#     GITHUB_RUN_ID = '49998830935'[0m
 [0m[1;31m#     JAVA_HOME_17_X64 = '/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64'[0m
 [0m[1;31m#     ANDROID_NDK_HOME = '/usr/local/lib/android/sdk/ndk/27.3.13750724'[0m
-[0m[1;31m#     GITHUB_STEP_SUMMARY = '/home/runner/work/_temp/_runner_file_commands/step_summary_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_STEP_SUMMARY = '/home/runner/work/_temp/_runner_file_commands/step_summary_742a4265-3be0-405d-b372-55d42850adf7'[0m
 [0m[1;31m#     HOMEBREW_NO_AUTO_UPDATE = '1'[0m
 [0m[1;31m#     GITHUB_ACTOR = 'artkot958-sys'[0m
 [0m[1;31m#     NVM_DIR = '/home/runner/.nvm'[0m
@@ -850,25 +850,25 @@ autoreconf: error: /usr/bin/autoconf failed with exit status: 1
 [0m[1;31m#     ANDROID_SDK_ROOT = '/usr/local/lib/android/sdk'[0m
 [0m[1;31m#     VCPKG_INSTALLATION_ROOT = '/usr/local/share/vcpkg'[0m
 [0m[1;31m#     GITHUB_ACTOR_ID = '271126689'[0m
-[0m[1;31m#     ACTIONS_ORCHESTRATION_ID = '0332751c-fe2c-47ba-9458-ee2f83f13dcb.build-apk.__default'[0m
+[0m[1;31m#     ACTIONS_ORCHESTRATION_ID = 'bbe9384a-193f-4687-b5b1-8b47b2a89172.build-apk.__default'[0m
 [0m[1;31m#     RUNNER_TOOL_CACHE = '/opt/hostedtoolcache'[0m
-[0m[1;31m#     ImageVersion = '20261214.36.1'[0m
+[0m[1;31m#     ImageVersion = '20261129.15.1'[0m
 [0m[1;31m#     Python3_ROOT_DIR = '/opt/hostedtoolcache/Python/3.11.18/x64'[0m
 [0m[1;31m#     DOTNET_NOLOGO = '1'[0m
-[0m[1;31m#     GITHUB_ARTIFACTS = '/home/runner/work/_temp/_runner_file_commands/artifacts_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
-[0m[1;31m#     GITHUB_WORKFLOW_SHA = '7222e77451c18f9f78b07c16fbe7e8db24144804'[0m
+[0m[1;31m#     GITHUB_ARTIFACTS = '/home/runner/work/_temp/_runner_file_commands/artifacts_742a4265-3be0-405d-b372-55d42850adf7'[0m
+[0m[1;31m#     GITHUB_WORKFLOW_SHA = '68b2a911b311706e8f011077c6d405f04d20354a'[0m
 [0m[1;31m#     GITHUB_REF_NAME = 'arena/c81b9819-ggggggggggggggggg8874'[0m
 [0m[1;31m#     GITHUB_JOB = 'build-apk'[0m
 [0m[1;31m#     LD_LIBRARY_PATH = '/opt/hostedtoolcache/Python/3.11.18/x64/lib'[0m
 [0m[1;31m#     XDG_RUNTIME_DIR = '/run/user/1001'[0m
 [0m[1;31m#     AZURE_EXTENSION_DIR = '/opt/az/azcliextensions'[0m
-[0m[1;31m#     GOROOT_1_26_X64 = '/opt/hostedtoolcache/go/1.26.12/x64'[0m
+[0m[1;31m#     GOROOT_1_26_X64 = '/opt/hostedtoolcache/go/1.26.11/x64'[0m
 [0m[1;31m#     GITHUB_REPOSITORY = 'artkot958-sys/ggggggggggggggggg8874'[0m
 [0m[1;31m#     Python2_ROOT_DIR = '/opt/hostedtoolcache/Python/3.11.18/x64'[0m
-[0m[1;31m#     CHROME_BIN = '/usr/bin/google-chrome'[0m
 [0m[1;31m#     ANDROID_NDK_ROOT = '/usr/local/lib/android/sdk/ndk/27.3.13750724'[0m
+[0m[1;31m#     CHROME_BIN = '/usr/bin/google-chrome'[0m
 [0m[1;31m#     GITHUB_RETENTION_DAYS = '90'[0m
-[0m[1;31m#     JOURNAL_STREAM = '10:16481'[0m
+[0m[1;31m#     JOURNAL_STREAM = '10:15956'[0m
 [0m[1;31m#     RUNNER_WORKSPACE = '/home/runner/work/ggggggggggggggggg8874'[0m
 [0m[1;31m#     GITHUB_ACTION_REPOSITORY = ''[0m
 [0m[1;31m#     HCA_CLOUD_PROVIDER = 'azure'[0m
@@ -884,7 +884,7 @@ autoreconf: error: /usr/bin/autoconf failed with exit status: 1
 [0m[1;31m#     ENABLE_RUNNER_TRACING = 'true'[0m
 [0m[1;31m#     GITHUB_WORKFLOW = 'Build Android APK'[0m
 [0m[1;31m#     DEBIAN_FRONTEND = 'noninteractive'[0m
-[0m[1;31m#     GITHUB_OUTPUT = '/home/runner/work/_temp/_runner_file_commands/set_output_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_OUTPUT = '/home/runner/work/_temp/_runner_file_commands/set_output_742a4265-3be0-405d-b372-55d42850adf7'[0m
 [0m[1;31m#     AGENT_TOOLSDIRECTORY = '/opt/hostedtoolcache'[0m
 [0m[1;31m#     _ = '/opt/hostedtoolcache/Python/3.11.18/x64/bin/buildozer'[0m
 [0m[1;31m#     PACKAGES_PATH = '/home/runner/.buildozer/android/packages'[0m
