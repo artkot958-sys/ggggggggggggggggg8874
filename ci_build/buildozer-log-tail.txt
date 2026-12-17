@@ -1,41 +1,900 @@
-Cloning into 'python-for-android'...
-[0m[1;34m# Ensure build layout[0m
-[0m[1;30m# Create directory /home/runner/.buildozer/cache[0m
-[0m[1;30m# Create directory /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer[0m
-[0m[1;30m# Create directory /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/bin[0m
-[0m[1;30m# Create directory /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/applibs[0m
-[0m[1;30m# Create directory /home/runner/.buildozer/android/platform/android/platform[0m
-[0m[1;30m# Create directory /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform[0m
-[0m[1;30m# Create directory /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/app[0m
-[0m[1;34m# Check configuration tokens[0m
-[0m[1;34m# Preparing build[0m
-[0m[1;34m# Check requirements for android[0m
-[0m[1;30m# Search for Git (git)[0m
-[0m[1;30m#  -> found at /usr/bin/git[0m
-[0m[1;30m# Search for Cython (cython)[0m
-[0m[1;30m#  -> found at /opt/hostedtoolcache/Python/3.11.18/x64/bin/cython[0m
-[0m[1;30m# Search for Java compiler (javac)[0m
-[0m[1;30m#  -> found at /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/javac[0m
-[0m[1;30m# Search for Java keytool (keytool)[0m
-[0m[1;30m#  -> found at /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin/keytool[0m
-[0m[1;34m# Install platform[0m
-[0m[1;30m# Run 'git clone -b master --single-branch https://github.com/kivy/python-for-android.git python-for-android' ...[0m
-[0m[1;30m# Cwd /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform[0m
-[0m[1;30m# Run '/opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m pip install -q --user appdirs colorama>=0.3.3 jinja2 sh>=2, <3.0; sys_platform!="win32" meson ninja build toml packaging setuptools wheel~=0.43.0' ...[0m
-[0m[1;30m# Cwd None[0m
-[0m[1;34m# Android ANT is missing, downloading[0m
-[0m[1;30m# Downloading https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz[0m
-[0m[1;30m# Extracting apache-ant-1.9.4-bin.tar.gz to /home/runner/.buildozer/android/platform/apache-ant-1.9.4[0m
-[0m[1;34m# Apache ANT installation done.[0m
-[0m[1;34m# Android SDK found at /home/runner/.buildozer/android/platform/android-sdk[0m
-[0m[1;34m# Recommended android's NDK version by p4a is: 28c[0m
-[0m[1;34m# Android NDK is missing, downloading[0m
-[0m[1;30m# Downloading https://dl.google.com/android/repository/android-ndk-r25b-linux.zip[0m
-[0m[1;34m# Unpacking Android NDK[0m
-[0m[1;30m# Extracting android-ndk-r25b-linux.zip to /home/runner/.buildozer/android/platform[0m
-[0m[1;30m# Run 'unzip -q /home/runner/.buildozer/android/platform/android-ndk-r25b-linux.zip' ...[0m
-[0m[1;30m# Cwd /home/runner/.buildozer/android/platform[0m
-[0m[1;30m# Rename /home/runner/.buildozer/android/platform/android-ndk-r25b to /home/runner/.buildozer/android/platform/android-ndk-r25b[0m
-[0m[1;34m# Android NDK installation done.[0m
-[0m[1;34m# Installing/updating SDK platform tools if necessary[0m
-[0m[1;31m# sdkmanager path "/home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager" does not exist, sdkmanager is not installed[0m
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-AiU0n7/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Looking for memset - found
+[1m[90m[DEBUG][39m[0m:   	-- Looking for memcpy
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-qqk1ah/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-qqk1ah/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Looking for memcpy - found
+[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned char
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-ml1LjZ/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-ml1LjZ/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned char - done
+[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned short
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-SmzmQ4/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-SmzmQ4/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Check size of unsigned short - done
+[1m[90m[DEBUG][39m[0m:   	-- Performing Test INCOMPLETE_TYPES
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-wp0IBY/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-wp0IBY/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Performing Test INCOMPLETE_TYPES - Success
+[1m[90m[DEBUG][39m[0m:   	-- Compiler supports pointers to undefined structures.
+[1m[90m[DEBUG][39m[0m:   	-- Performing Test INLINE_WORKS
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-xWgXXB/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-xWgXXB/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Performing Test INLINE_WORKS - Success
+[1m[90m[DEBUG][39m[0m:   	-- INLINE = __inline__ __attribute__((always_inline)) (FORCE_INLINE = 1)
+[1m[90m[DEBUG][39m[0m:   	-- Performing Test HAVE_VERSION_SCRIPT
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-6KDgse/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (deprecated) at /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android-legacy.toolchain.cmake:34 (cmake_minimum_required):
+[1m[90m[DEBUG][39m[0m:   	  Compatibility with CMake < 3.10 will be removed from a future version of
+[1m[90m[DEBUG][39m[0m:   	  CMake.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+[1m[90m[DEBUG][39m[0m:   	  to tell CMake that the project requires at least <min> but has been updated
+[1m[90m[DEBUG][39m[0m:   	  to work with policies introduced by <max> or earlier.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/.buildozer/android/platform/android-ndk-r25b/build/cmake/android.toolchain.cmake:54 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+[1m[90m[DEBUG][39m[0m:   	  /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg/CMakeFiles/CMakeScratch/TryCompile-6KDgse/CMakeLists.txt:6 (project)
+[1m[90m[DEBUG][39m[0m:   	This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+[1m[90m[DEBUG][39m[0m:   	to suppress it.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Performing Test HAVE_VERSION_SCRIPT - Success
+[1m[90m[DEBUG][39m[0m:   	-- Linker supports GNU-style version scripts
+[1m[90m[DEBUG][39m[0m:   	-- CMAKE_EXECUTABLE_SUFFIX =
+[1m[90m[DEBUG][39m[0m:   	-- The ASM compiler identification is Clang with GNU-like command-line
+[1m[90m[DEBUG][39m[0m:   	-- Found assembler: /home/runner/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+[1m[90m[DEBUG][39m[0m:   	-- CMAKE_ASM_FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -O3 -DNDEBUG
+[1m[90m[DEBUG][39m[0m:   	-- GAS appears to be broken.  Trying gas-preprocessor.pl ...
+[1m[90m[DEBUG][39m[0m:   	CMake Warning at simd/CMakeLists.txt:5 (message):
+[1m[90m[DEBUG][39m[0m:   	  SIMD extensions disabled: GAS is not working properly.  Performance will
+[1m[90m[DEBUG][39m[0m:   	  suffer.
+[1m[90m[DEBUG][39m[0m:   	Call Stack (most recent call first):
+[1m[90m[DEBUG][39m[0m:   	  simd/CMakeLists.txt:241 (simd_fail)
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- FLOATTEST = 32bit
+[1m[90m[DEBUG][39m[0m:   	-- Configuring done (1.6s)
+[1m[90m[DEBUG][39m[0m:   	-- Generating done (0.1s)
+[1m[90m[DEBUG][39m[0m:   	CMake Warning (unused-cli):
+[1m[90m[DEBUG][39m[0m:   	  Manually-specified variables were not used by the project:
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	    ENABLE_NEON
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	-- Build files have been written to: /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/armeabi-v7a__ndk_target_21/jpeg
+stty: standard input: Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running make[0m
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[  1%] [32mBuilding C object CMakeFiles/rdjpgcom.dir/rdjpgcom.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  2%] [32mBuilding C object CMakeFiles/simd.dir/jsimd_none.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  3%] [32mBuilding C object CMakeFiles/wrjpgcom.dir/wrjpgcom.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  3%] [32mBuilding C object md5/CMakeFiles/md5cmp.dir/md5cmp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  3%] [32mBuilding C object md5/CMakeFiles/md5cmp.dir/md5hl.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  4%] [32mBuilding C object md5/CMakeFiles/md5cmp.dir/md5.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  4%] Built target simd
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[  5%] [1m[32mLinking C executable md5cmp[0m
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[  5%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcapimin.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  6%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcapistd.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  7%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jccoefct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  7%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jccolor.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[  8%] [1m[32mLinking C executable wrjpgcom[0m
+[1m[90m[DEBUG][39m[0m:   	[  8%] [1m[32mLinking C executable rdjpgcom[0m
+[1m[90m[DEBUG][39m[0m:   	[  8%] Built target wrjpgcom
+[1m[90m[DEBUG][39m[0m:   	[  8%] Built target rdjpgcom
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[  9%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcapistd.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 10%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcdctmgr.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 11%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcapimin.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 11%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jccoefct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 12%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jccolor.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 13%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jchuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 13%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcicc.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 14%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcdctmgr.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 14%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jchuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 14%] Built target md5cmp
+[1m[90m[DEBUG][39m[0m:   	[ 15%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcinit.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 16%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcicc.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 17%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcmainct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 18%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcinit.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 18%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcmainct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 19%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcmarker.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 20%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcmaster.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 20%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcmarker.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 21%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcmaster.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 21%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcomapi.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 22%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcparam.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 23%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcomapi.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 23%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcparam.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 24%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcphuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 25%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcphuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 26%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcprepct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 26%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcprepct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 27%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcsample.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 27%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcsample.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 28%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jctrans.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 29%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdapimin.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 30%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jctrans.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 30%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdapistd.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 31%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdatadst.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 32%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdatasrc.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 32%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdapimin.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 32%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdcoefct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 33%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdapistd.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 34%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdcolor.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 35%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatadst.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 36%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jddctmgr.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 36%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatasrc.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 37%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdcoefct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 38%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdcolor.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 38%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jddctmgr.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 38%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdhuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 39%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdicc.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 40%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdhuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 41%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdinput.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 42%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdicc.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 42%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdinput.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 42%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmainct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 43%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmainct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 44%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmarker.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 45%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmarker.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 46%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmaster.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 46%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdmerge.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 46%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmaster.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 47%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdphuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 48%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdmerge.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 49%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdphuff.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 49%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdpostct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 50%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdpostct.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 51%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdsample.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 52%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdtrans.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 52%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jerror.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 52%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdsample.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 53%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jfdctflt.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 54%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jfdctfst.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 54%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jfdctint.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 55%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctflt.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 56%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdtrans.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 57%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jerror.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 58%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctfst.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 58%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jfdctflt.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 59%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctred.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 59%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jidctint.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 60%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jfdctfst.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 61%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jquant1.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 62%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jfdctint.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 62%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctflt.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 63%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctfst.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 63%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jquant2.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 64%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctint.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 64%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jidctred.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 65%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jquant1.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 66%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jutils.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 67%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jquant2.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 68%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jmemmgr.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 68%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jutils.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 69%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jmemmgr.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 70%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jmemnobs.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 70%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jmemnobs.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 71%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jaricom.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 72%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jcarith.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 72%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jaricom.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 72%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdarith.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 73%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jcarith.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 74%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/turbojpeg.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 75%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/transupp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 75%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatadst-tj.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 76%] [32mBuilding C object CMakeFiles/jpeg-static.dir/jdarith.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 77%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/jdatasrc-tj.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 78%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/rdbmp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 78%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/rdppm.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 79%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/wrbmp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 79%] [1m[32mLinking C static library libjpeg.a[0m
+[1m[90m[DEBUG][39m[0m:   	[ 79%] Built target jpeg-static
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[ 80%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdgif.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 80%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/cdjpeg.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 80%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/cjpeg.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 81%] [32mBuilding C object CMakeFiles/turbojpeg-static.dir/wrppm.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[ 82%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdppm.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 82%] [32mBuilding C object CMakeFiles/djpeg-static.dir/djpeg.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 83%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/transupp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 83%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/rdswitch.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 84%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/jpegtran.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 85%] [32mBuilding C object CMakeFiles/djpeg-static.dir/cdjpeg.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 86%] [32mBuilding C object CMakeFiles/jpegtran-static.dir/cdjpeg.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 87%] [32mBuilding C object CMakeFiles/djpeg-static.dir/rdcolmap.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 87%] [32mBuilding C object CMakeFiles/djpeg-static.dir/rdswitch.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 88%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdswitch.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 88%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdbmp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 89%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrgif.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 90%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrppm.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 90%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrbmp.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 91%] [32mBuilding C object CMakeFiles/cjpeg-static.dir/rdtarga.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 92%] [32mBuilding C object CMakeFiles/djpeg-static.dir/wrtarga.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 93%] [1m[32mLinking C executable cjpeg-static[0m
+[1m[90m[DEBUG][39m[0m:   	[ 94%] [1m[32mLinking C executable djpeg-static[0m
+[1m[90m[DEBUG][39m[0m:   	[ 94%] [1m[32mLinking C static library libturbojpeg.a[0m
+[1m[90m[DEBUG][39m[0m:   	[ 94%] Built target cjpeg-static
+[1m[90m[DEBUG][39m[0m:   	[ 94%] Built target turbojpeg-static
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	make[2]: warning: -j4 forced in submake: resetting jobserver mode.
+[1m[90m[DEBUG][39m[0m:   	[ 94%] Built target djpeg-static
+[1m[90m[DEBUG][39m[0m:   	[ 94%] [32mBuilding C object CMakeFiles/tjbench-static.dir/tjutil.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 95%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/tjunittest.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 96%] [32mBuilding C object CMakeFiles/tjbench-static.dir/tjbench.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 96%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/tjutil.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 97%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/md5/md5hl.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 98%] [32mBuilding C object CMakeFiles/tjunittest-static.dir/md5/md5.c.o[0m
+[1m[90m[DEBUG][39m[0m:   	[ 99%] [1m[32mLinking C executable tjbench-static[0m
+[1m[90m[DEBUG][39m[0m:   	[ 99%] Built target tjbench-static
+[1m[90m[DEBUG][39m[0m:   	[ 99%] [1m[32mLinking C executable tjunittest-static[0m
+[1m[90m[DEBUG][39m[0m:   	[ 99%] Built target tjunittest-static
+[1m[90m[DEBUG][39m[0m:   	[100%] [1m[32mLinking C executable jpegtran-static[0m
+[1m[90m[DEBUG][39m[0m:   	[100%] Built target jpegtran-static
+[1m[INFO][0m:    [36m<- directory context /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android[39m
+[1m[31m[WARNING][39m[0m: install_libs called with no libraries to install!
+[1m[INFO][0m:    [1m[32mBuilding libffi for armeabi-v7a[0m[39m
+[1m[INFO][0m:    [36m-> directory context /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/armeabi-v7a__ndk_target_21/libffi[39m
+stty: standard input: Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running autogen.sh[0m
+[1m[90m[DEBUG][39m[0m:   	autoreconf: export WARNINGS=
+[1m[90m[DEBUG][39m[0m:   	autoreconf: Entering directory '.'
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Gettext
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: aclocal -I m4
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: tracing
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: libtoolize --copy
+[1m[90m[DEBUG][39m[0m:   	libtoolize: putting auxiliary files in '.'.
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file './ltmain.sh'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/libtool.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltoptions.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltsugar.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltversion.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/lt~obsolete.m4'
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Intltool
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Gtkdoc
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: aclocal -I m4
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: /usr/bin/autoconf
+[1m[90m[DEBUG][39m[0m:   	configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:8: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:8: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:41: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:41: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:74: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:74: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:91: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/headers.m4:663: AC_HEADER_STDC is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:91: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:118: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:118: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:122: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:122: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:138: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:138: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:185: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:185: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:310: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:310: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	m4/libtool.m4:3471: AC_PROG_LD is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2995: AC_TRY_RUN is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:215: error: possibly undefined macro: LT_SYS_SYMBOL_USCORE
+[1m[90m[DEBUG][39m[0m:   	      If this token and others are legitimate, please use m4_pattern_allow.
+[1m[90m[DEBUG][39m[0m:   	      See the Autoconf documentation.
+[1m[90m[DEBUG][39m[0m:   	autoreconf: error: /usr/bin/autoconf failed with exit status: 1
+Exception in thread background thread for pid 22589:
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 1709, in wrap
+    fn(*rgs, **kwargs)
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 2720, in background_thread
+    handle_exit_code(exit_code)
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 2411, in fn
+    return self.command.handle_command_exit_code(exit_code)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 820, in handle_command_exit_code
+    raise exc
+sh.ErrorReturnCode_1: 
+
+  RAN: /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/armeabi-v7a__ndk_target_21/libffi/autogen.sh
+
+  STDOUT:
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal -I m4
+autoreconf: configure.ac: tracing
+autoreconf: running: libtoolize --copy
+libtoolize: putting auxiliary files in '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+autoreconf: configure.ac: not using Intltool
+autoreconf: configure.ac: not using Gtkdoc
+autoreconf: running: aclocal -I m4
+autoreconf: running: /usr/bin/autoconf
+configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
+configure.ac:8: You should run autoupdate.
+./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
+configure.ac:8: the top level
+configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
+configure.ac:41: You should run autoupdate.
+m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+configure.ac:41: the top level
+configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:74: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
+configure.ac:74: the top level
+configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
+configure.ac:91: You should run autoupdate.
+./lib/autoconf/headers.m4:663: AC_HEADER_STDC is expanded from...
+configure.ac:91: the top level
+configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:118: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
+configure.ac:118: the top level
+configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:122: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+configure.ac:122: the top level
+configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:138: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+configure.ac:138: the top level
+configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:185: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+configure.ac:185: the top level
+configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
+configure.ac:310: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+configure.ac:310: the top level
+configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
+configure.ac:418: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
+configure.ac:418: You should run autoupdate.
+m4/libtool.m4:3471: AC_PROG_LD is expanded from...
+acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
+configure.ac:418: You should run autoupdate.
+./lib/autoconf/general.m4:2995: AC_TRY_RUN is expanded from...
+acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:418: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:215: error: possibly undefined macro: LT_SYS_SYMBOL_USCORE
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
+autoreconf: error: /usr/bin/autoconf failed with exit status: 1
+
+
+  STDERR:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 1290, in <module>
+    main()
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/entrypoints.py", line 18, in main
+    ToolchainCL()
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 721, in __init__
+    getattr(self, command)(args)
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 104, in wrapper_func
+    build_dist_from_args(ctx, dist, args)
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/toolchain.py", line 163, in build_dist_from_args
+    build_recipes(build_order, python_modules, ctx,
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/build.py", line 530, in build_recipes
+    recipe.build_arch(arch)
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/libffi/__init__.py", line 28, in build_arch
+    shprint(sh.Command('./autogen.sh'), _env=env)
+  File "/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android/pythonforandroid/logger.py", line 174, in shprint
+    for line in output:
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 876, in __next__
+    self.wait()
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 793, in wait
+    self.handle_command_exit_code(exit_code)
+  File "/home/runner/.local/lib/python3.11/site-packages/sh/__init__.py", line 820, in handle_command_exit_code
+    raise exc
+sh.ErrorReturnCode_1: 
+
+  RAN: /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/armeabi-v7a__ndk_target_21/libffi/autogen.sh
+
+  STDOUT:
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal -I m4
+autoreconf: configure.ac: tracing
+autoreconf: running: libtoolize --copy
+libtoolize: putting auxiliary files in '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+autoreconf: configure.ac: not using Intltool
+autoreconf: configure.ac: not using Gtkdoc
+autoreconf: running: aclocal -I m4
+autoreconf: running: /usr/bin/autoconf
+configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
+configure.ac:8: You should run autoupdate.
+./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
+configure.ac:8: the top level
+configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
+configure.ac:41: You should run autoupdate.
+m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+configure.ac:41: the top level
+configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:74: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
+configure.ac:74: the top level
+configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
+configure.ac:91: You should run autoupdate.
+./lib/autoconf/headers.m4:663: AC_HEADER_STDC is expanded from...
+configure.ac:91: the top level
+configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:118: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
+configure.ac:118: the top level
+configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:122: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+configure.ac:122: the top level
+configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:138: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+configure.ac:138: the top level
+configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+configure.ac:185: You should run autoupdate.
+./lib/autoconf/general.m4:2845: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+configure.ac:185: the top level
+configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
+configure.ac:310: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+configure.ac:310: the top level
+configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
+configure.ac:418: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
+configure.ac:418: You should run autoupdate.
+m4/libtool.m4:3471: AC_PROG_LD is expanded from...
+acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
+configure.ac:418: You should run autoupdate.
+./lib/autoconf/general.m4:2995: AC_TRY_RUN is expanded from...
+acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:418: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+configure.ac:418: the top level
+configure.ac:215: error: possibly undefined macro: LT_SYS_SYMBOL_USCORE
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
+autoreconf: error: /usr/bin/autoconf failed with exit status: 1
+
+
+  STDERR:
+
+[0m[1;34m# Android packages installation done.[0m
+[0m[1;30m# Run '/opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m pythonforandroid.toolchain aab -h --color=always --storage-dir=/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a --ndk-api=21 --ignore-setup-py --debug' ...[0m
+[0m[1;30m# Cwd /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android[0m
+[0m[1;34m# Check application requirements[0m
+[0m[1;34m# Compile platform[0m
+[0m[1;30m# Run '/opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m pythonforandroid.toolchain create --dist_name=animatestudio --bootstrap=sdl2 --requirements=python3,kivy,pillow --arch=arm64-v8a --arch=armeabi-v7a --copy-libs --color=always --storage-dir=/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a --ndk-api=21 --ignore-setup-py --debug' ...[0m
+[0m[1;30m# Cwd /home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/python-for-android[0m
+[0m[1;31m# Command failed: ('/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '-m', 'pythonforandroid.toolchain', 'create', '--dist_name=animatestudio', '--bootstrap=sdl2', '--requirements=python3,kivy,pillow', '--arch=arm64-v8a', '--arch=armeabi-v7a', '--copy-libs', '--color=always', '--storage-dir=/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a', '--ndk-api=21', '--ignore-setup-py', '--debug')[0m
+[0m[1;31m# Error code: 1[0m
+[0m[1;31m# ENVIRONMENT:[0m
+[0m[1;31m#     SHELL = '/bin/bash'[0m
+[0m[1;31m#     SELENIUM_JAR_PATH = '/usr/share/java/selenium-server.jar'[0m
+[0m[1;31m#     GITHUB_WORKSPACE = '/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874'[0m
+[0m[1;31m#     JAVA_HOME_11_X64 = '/usr/lib/jvm/temurin-11-jdk-amd64'[0m
+[0m[1;31m#     JAVA_HOME_25_X64 = '/usr/lib/jvm/temurin-25-jdk-amd64'[0m
+[0m[1;31m#     PKG_CONFIG_PATH = '/opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig'[0m
+[0m[1;31m#     GITHUB_PATH = '/home/runner/work/_temp/_runner_file_commands/add_path_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_ACTION = 'build'[0m
+[0m[1;31m#     JAVA_HOME = '/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64'[0m
+[0m[1;31m#     GITHUB_RUN_NUMBER = '8'[0m
+[0m[1;31m#     RUNNER_NAME = 'GitHub Actions 1000000060'[0m
+[0m[1;31m#     GRADLE_HOME = '/usr/share/gradle-9.9.4'[0m
+[0m[1;31m#     GITHUB_REPOSITORY_OWNER_ID = '271126689'[0m
+[0m[1;31m#     ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE = '/opt/actionarchivecache'[0m
+[0m[1;31m#     XDG_CONFIG_HOME = '/home/runner/.config'[0m
+[0m[1;31m#     Python_ROOT_DIR = '/opt/hostedtoolcache/Python/3.11.18/x64'[0m
+[0m[1;31m#     MEMORY_PRESSURE_WRITE = 'c29tZSAyMDAwMDAgMjAwMDAwMAA='[0m
+[0m[1;31m#     DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'[0m
+[0m[1;31m#     ANT_HOME = '/usr/share/ant'[0m
+[0m[1;31m#     GITHUB_TRIGGERING_ACTOR = 'artkot958-sys'[0m
+[0m[1;31m#     pythonLocation = '/opt/hostedtoolcache/Python/3.11.18/x64'[0m
+[0m[1;31m#     GITHUB_REF_TYPE = 'branch'[0m
+[0m[1;31m#     HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS = '3650'[0m
+[0m[1;31m#     ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED = '1'[0m
+[0m[1;31m#     ANDROID_NDK = '/usr/local/lib/android/sdk/ndk/27.3.13750724'[0m
+[0m[1;31m#     BOOTSTRAP_HASKELL_NONINTERACTIVE = '1'[0m
+[0m[1;31m#     PWD = '/home/runner/work/ggggggggggggggggg8874/ggggggggggggggggg8874'[0m
+[0m[1;31m#     PIPX_BIN_DIR = '/opt/pipx_bin'[0m
+[0m[1;31m#     LOGNAME = 'runner'[0m
+[0m[1;31m#     GITHUB_ARTIFACTS_LIST = '/home/runner/work/_temp/_runner_file_commands/artifacts_list_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_REPOSITORY_ID = '1499044345'[0m
+[0m[1;31m#     GITHUB_ACTIONS = 'true'[0m
+[0m[1;31m#     USE_BAZEL_FALLBACK_VERSION = 'silent:'[0m
+[0m[1;31m#     ANDROID_NDK_LATEST_HOME = '/usr/local/lib/android/sdk/ndk/30.0.16248370'[0m
+[0m[1;31m#     SYSTEMD_EXEC_PID = '2175'[0m
+[0m[1;31m#     GITHUB_SHA = '7222e77451c18f9f78b07c16fbe7e8db24144804'[0m
+[0m[1;31m#     GITHUB_WORKFLOW_REF = 'artkot958-sys/ggggggggggggggggg8874/.github/workflows/build-android.yml@refs/heads/arena/c81b9819-ggggggggggggggggg8874'[0m
+[0m[1;31m#     POWERSHELL_DISTRIBUTION_CHANNEL = 'GitHub-Actions-Linux'[0m
+[0m[1;31m#     RUNNER_ENVIRONMENT = 'github-hosted'[0m
+[0m[1;31m#     DOTNET_MULTILEVEL_LOOKUP = '0'[0m
+[0m[1;31m#     GOROOT_1_27_X64 = '/opt/hostedtoolcache/go/1.27.5/x64'[0m
+[0m[1;31m#     GITHUB_REF = 'refs/heads/arena/c81b9819-ggggggggggggggggg8874'[0m
+[0m[1;31m#     RUNNER_OS = 'Linux'[0m
+[0m[1;31m#     GITHUB_REF_PROTECTED = 'false'[0m
+[0m[1;31m#     HOME = '/home/runner'[0m
+[0m[1;31m#     GITHUB_API_URL = 'https://api.github.com'[0m
+[0m[1;31m#     LANG = 'C.UTF-8'[0m
+[0m[1;31m#     GOROOT_1_25_X64 = '/opt/hostedtoolcache/go/1.25.14/x64'[0m
+[0m[1;31m#     RUNNER_TRACKING_ID = 'github_626ccab8-ecfc-4258-95f4-c413632bd394'[0m
+[0m[1;31m#     RUNNER_ARCH = 'X64'[0m
+[0m[1;31m#     MEMORY_PRESSURE_WATCH = '/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure'[0m
+[0m[1;31m#     RUNNER_TEMP = '/home/runner/work/_temp'[0m
+[0m[1;31m#     GITHUB_STATE = '/home/runner/work/_temp/_runner_file_commands/save_state_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     EDGEWEBDRIVER = '/usr/local/share/edge_driver'[0m
+[0m[1;31m#     JAVA_HOME_21_X64 = '/usr/lib/jvm/temurin-21-jdk-amd64'[0m
+[0m[1;31m#     GITHUB_ENV = '/home/runner/work/_temp/_runner_file_commands/set_env_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_EVENT_PATH = '/home/runner/work/_temp/_github_workflow/event.json'[0m
+[0m[1;31m#     INVOCATION_ID = 'b8e6947cf0a84d0fa257b691f1358148'[0m
+[0m[1;31m#     GITHUB_EVENT_NAME = 'workflow_dispatch'[0m
+[0m[1;31m#     GITHUB_RUN_ID = '49997633654'[0m
+[0m[1;31m#     JAVA_HOME_17_X64 = '/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64'[0m
+[0m[1;31m#     ANDROID_NDK_HOME = '/usr/local/lib/android/sdk/ndk/27.3.13750724'[0m
+[0m[1;31m#     GITHUB_STEP_SUMMARY = '/home/runner/work/_temp/_runner_file_commands/step_summary_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     HOMEBREW_NO_AUTO_UPDATE = '1'[0m
+[0m[1;31m#     GITHUB_ACTOR = 'artkot958-sys'[0m
+[0m[1;31m#     NVM_DIR = '/home/runner/.nvm'[0m
+[0m[1;31m#     SGX_AESM_ADDR = '1'[0m
+[0m[1;31m#     GITHUB_RUN_ATTEMPT = '1'[0m
+[0m[1;31m#     ANDROID_HOME = '/usr/local/lib/android/sdk'[0m
+[0m[1;31m#     GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql'[0m
+[0m[1;31m#     ACCEPT_EULA = 'Y'[0m
+[0m[1;31m#     USER = 'runner'[0m
+[0m[1;31m#     PSModulePath = '/root/.local/share/powershell/Modules:/usr/local/share/powershell/Modules:/opt/microsoft/powershell/7/Modules:/usr/share/az_15.6.1'[0m
+[0m[1;31m#     GITHUB_SERVER_URL = 'https://github.com'[0m
+[0m[1;31m#     PIPX_HOME = '/opt/pipx'[0m
+[0m[1;31m#     GECKOWEBDRIVER = '/usr/local/share/gecko_driver'[0m
+[0m[1;31m#     CHROMEWEBDRIVER = '/usr/local/share/chromedriver-linux64'[0m
+[0m[1;31m#     SHLVL = '1'[0m
+[0m[1;31m#     ANDROID_SDK_ROOT = '/usr/local/lib/android/sdk'[0m
+[0m[1;31m#     VCPKG_INSTALLATION_ROOT = '/usr/local/share/vcpkg'[0m
+[0m[1;31m#     GITHUB_ACTOR_ID = '271126689'[0m
+[0m[1;31m#     ACTIONS_ORCHESTRATION_ID = '0332751c-fe2c-47ba-9458-ee2f83f13dcb.build-apk.__default'[0m
+[0m[1;31m#     RUNNER_TOOL_CACHE = '/opt/hostedtoolcache'[0m
+[0m[1;31m#     ImageVersion = '20261214.36.1'[0m
+[0m[1;31m#     Python3_ROOT_DIR = '/opt/hostedtoolcache/Python/3.11.18/x64'[0m
+[0m[1;31m#     DOTNET_NOLOGO = '1'[0m
+[0m[1;31m#     GITHUB_ARTIFACTS = '/home/runner/work/_temp/_runner_file_commands/artifacts_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     GITHUB_WORKFLOW_SHA = '7222e77451c18f9f78b07c16fbe7e8db24144804'[0m
+[0m[1;31m#     GITHUB_REF_NAME = 'arena/c81b9819-ggggggggggggggggg8874'[0m
+[0m[1;31m#     GITHUB_JOB = 'build-apk'[0m
+[0m[1;31m#     LD_LIBRARY_PATH = '/opt/hostedtoolcache/Python/3.11.18/x64/lib'[0m
+[0m[1;31m#     XDG_RUNTIME_DIR = '/run/user/1001'[0m
+[0m[1;31m#     AZURE_EXTENSION_DIR = '/opt/az/azcliextensions'[0m
+[0m[1;31m#     GOROOT_1_26_X64 = '/opt/hostedtoolcache/go/1.26.12/x64'[0m
+[0m[1;31m#     GITHUB_REPOSITORY = 'artkot958-sys/ggggggggggggggggg8874'[0m
+[0m[1;31m#     Python2_ROOT_DIR = '/opt/hostedtoolcache/Python/3.11.18/x64'[0m
+[0m[1;31m#     CHROME_BIN = '/usr/bin/google-chrome'[0m
+[0m[1;31m#     ANDROID_NDK_ROOT = '/usr/local/lib/android/sdk/ndk/27.3.13750724'[0m
+[0m[1;31m#     GITHUB_RETENTION_DAYS = '90'[0m
+[0m[1;31m#     JOURNAL_STREAM = '10:16481'[0m
+[0m[1;31m#     RUNNER_WORKSPACE = '/home/runner/work/ggggggggggggggggg8874'[0m
+[0m[1;31m#     GITHUB_ACTION_REPOSITORY = ''[0m
+[0m[1;31m#     HCA_CLOUD_PROVIDER = 'azure'[0m
+[0m[1;31m#     PATH = '/home/runner/.buildozer/android/platform/apache-ant-1.9.4/bin:/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64/bin:/opt/hostedtoolcache/Python/3.11.18/x64/bin:/opt/hostedtoolcache/Python/3.11.18/x64:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'[0m
+[0m[1;31m#     GITHUB_BASE_REF = ''[0m
+[0m[1;31m#     GHCUP_INSTALL_BASE_PREFIX = '/usr/local'[0m
+[0m[1;31m#     CI = 'true'[0m
+[0m[1;31m#     SWIFT_PATH = '/usr/share/swift/usr/bin'[0m
+[0m[1;31m#     ImageOS = 'ubuntu26'[0m
+[0m[1;31m#     GITHUB_REPOSITORY_OWNER = 'artkot958-sys'[0m
+[0m[1;31m#     GITHUB_HEAD_REF = ''[0m
+[0m[1;31m#     GITHUB_ACTION_REF = ''[0m
+[0m[1;31m#     ENABLE_RUNNER_TRACING = 'true'[0m
+[0m[1;31m#     GITHUB_WORKFLOW = 'Build Android APK'[0m
+[0m[1;31m#     DEBIAN_FRONTEND = 'noninteractive'[0m
+[0m[1;31m#     GITHUB_OUTPUT = '/home/runner/work/_temp/_runner_file_commands/set_output_eb538f12-173b-4591-b6ec-e80f578b3ffc'[0m
+[0m[1;31m#     AGENT_TOOLSDIRECTORY = '/opt/hostedtoolcache'[0m
+[0m[1;31m#     _ = '/opt/hostedtoolcache/Python/3.11.18/x64/bin/buildozer'[0m
+[0m[1;31m#     PACKAGES_PATH = '/home/runner/.buildozer/android/packages'[0m
+[0m[1;31m#     ANDROIDSDK = '/home/runner/.buildozer/android/platform/android-sdk'[0m
+[0m[1;31m#     ANDROIDNDK = '/home/runner/.buildozer/android/platform/android-ndk-r25b'[0m
+[0m[1;31m#     ANDROIDAPI = '33'[0m
+[0m[1;31m#     ANDROIDMINAPI = '21'[0m
+[0m[1;31m# [0m
+[0m[1;31m# Buildozer failed to execute the last command[0m
+[0m[1;31m# The error might be hidden in the log above this error[0m
+[0m[1;31m# Please read the full log, and search for it before[0m
+[0m[1;31m# raising an issue with buildozer itself.[0m
+[0m[1;31m# In case of a bug report, please add a full log with log_level = 2[0m
