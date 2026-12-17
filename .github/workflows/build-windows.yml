@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Windows EXE + Installer
 
 on:
   workflow_dispatch:
@@ -39,7 +39,14 @@ jobs:
           pyinstaller --noconfirm --onefile --windowed --name AnimateStudio --collect-all PyQt6 --collect-all imageio_ffmpeg --hidden-import PIL --hidden-import numpy --hidden-import cv2 --hidden-import imageio.v2 AnimateStudio.py
           Get-Item dist\AnimateStudio.exe | Select-Object Name, Length
 
-      - name: Publish EXE as GitHub Release asset
+      - name: Build installer (Inno Setup)
+        id: installer
+        run: |
+          python make_icon.py
+          iscc installer.iss
+          Get-Item installer_output\AnimateStudio-Setup.exe | Select-Object Name, Length
+
+      - name: Publish to GitHub Release
         id: release
         continue-on-error: true
         env:
@@ -47,19 +54,21 @@ jobs:
         shell: pwsh
         run: |
           gh release delete win-build --yes 2>$null
-          gh release create win-build dist\AnimateStudio.exe --title "Animate Studio for Windows" --notes "Standalone AnimateStudio.exe (PyInstaller, smoke=${{ steps.smoke.outcome }})"
-          Write-Output "release url:"
-          gh release view win-build --json assets --jq '.assets[].url'
+          gh release create win-build dist\AnimateStudio.exe installer_output\AnimateStudio-Setup.exe --title "Animate Studio for Windows" --notes "AnimateStudio.exe — standalone app. AnimateStudio-Setup.exe — installer. Smoke=${{ steps.smoke.outcome }}"
+          Write-Output "assets:"
+          gh release view win-build --json assets --jq '.assets[] | .name + " -> " + .url'
 
-      - name: Upload EXE to run artifacts
+      - name: Upload to run artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AnimateStudio-Windows-EXE
-          path: dist/AnimateStudio.exe
+          name: AnimateStudio-Windows
+          path: |
+            dist/AnimateStudio.exe
+            installer_output/AnimateStudio-Setup.exe
           retention-days: 30
           if-no-files-found: error
 
-      - name: Commit EXE + smoke report into repo (git delivery channel)
+      - name: Commit outputs into repo (git delivery channel)
         if: always()
         shell: pwsh
         run: |
@@ -67,28 +76,30 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           New-Item -ItemType Directory -Force -Path ci_build | Out-Null
           if (Test-Path ci-smoke-report.txt) { Copy-Item ci-smoke-report.txt ci_build\ -Force }
-          Set-Content -Path ci_build\status.txt -Value "smoke=$($env:SMOKE_OUTCOME) build=$($env:BUILD_OUTCOME)"
-          if (Test-Path dist\AnimateStudio.exe) {
-            # режем exe на части по 45 МБ (лимит файла в git — 100 МБ)
-            $src = [IO.File]::OpenRead("$PWD\dist\AnimateStudio.exe")
+          Set-Content -Path ci_build\status.txt -Value "smoke=$($env:SMOKE_OUTCOME) build=$($env:BUILD_OUTCOME) installer=$($env:INSTALLER_OUTCOME)"
+          function Split-File([string]$src, [string]$prefix) {
+            $fs = [IO.File]::OpenRead($src)
             $buf = New-Object byte[] (45MB)
             $i = 0
             while ($true) {
-              $read = $src.Read($buf, 0, $buf.Length)
+              $read = $fs.Read($buf, 0, $buf.Length)
               if ($read -le 0) { break }
-              $out = [IO.File]::Create(("{0}\ci_build\exe.part{1:D3}" -f $PWD, $i))
+              $out = [IO.File]::Create(("{0}\ci_build\{1}.part{2:D3}" -f $PWD, $prefix, $i))
               $out.Write($buf, 0, $read)
               $out.Close()
               $i++
             }
-            $src.Close()
-            Write-Output "split exe into $i parts"
+            $fs.Close()
+            Write-Output "$prefix split into $i parts"
           }
+          if (Test-Path dist\AnimateStudio.exe) { Split-File "$PWD\dist\AnimateStudio.exe" "exe" }
+          if (Test-Path installer_output\AnimateStudio-Setup.exe) { Split-File "$PWD\installer_output\AnimateStudio-Setup.exe" "setup" }
           git add -A ci_build
-          git commit -m "CI: Windows exe parts + smoke report [skip ci]"
+          git commit -m "CI: windows outputs [skip ci]"
           if ($LASTEXITCODE -ne 0) { Write-Output "nothing to commit"; exit 0 }
           git pull --rebase origin arena/c81b9819-ggggggggggggggggg8874
           git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874
         env:
           SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
+          INSTALLER_OUTCOME: ${{ steps.installer.outcome }}

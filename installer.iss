@@ -1,17 +1,15 @@
 ; =========================================================================
 ;  Animate Studio — установщик Windows (Inno Setup 6.x)
-;  Сборка:  iscc installer.iss     (или правый клик -> Compile)
-;  Перед сборкой выполните:
-;     py -m pip install -r requirements.txt
-;     py -m PyInstaller --noconfirm AnimateStudio.spec
-;  Результат: dist\AnimateStudio\AnimateStudio.exe
+;  Сборка (после PyInstaller):
+;     py make_icon.py
+;     iscc installer.iss
+;  Результат: installer_output\AnimateStudio-Setup.exe
 ; =========================================================================
 
 #define MyAppName "Animate Studio"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Animate Studio Project"
 #define MyAppExeName "AnimateStudio.exe"
-#define MyAppSourceDir "dist\AnimateStudio"
 
 [Setup]
 AppId={{A7B2C4D6-3E5F-4A8B-9C1D-2E3F4A5B6C7D}
@@ -24,7 +22,7 @@ UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 OutputDir=installer_output
 OutputBaseFilename=AnimateStudio-Setup
-SetupIconFile=
+SetupIconFile=app.ico
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -39,15 +37,16 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "associate"; Description: "Ассоциировать файлы .animate.json с Animate Studio"; GroupDescription: "Дополнительно:"; Flags: unchecked
 
 [Files]
-; Копируем ВСЁ содержимое папки PyInstaller-сборки (exe + _internal с Qt/Pillow/OpenCV)
-Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; автономный exe, собранный PyInstaller (onefile)
+Source: "dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\Гайд по использованию"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--guide"
 Name: "{group}\Удалить {#MyAppName}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 

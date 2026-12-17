@@ -25,6 +25,9 @@ def main() -> int:
         win = A.MainWindow()
         win.show()
         app.processEvents()
+        assert hasattr(win, "guide_dialog"), "no guide_dialog"
+        assert len(A.GUIDE_HTML) > 3000, "guide html too short"
+        assert "guide" in win.actions, "no guide action"
         title = win.windowTitle()
         with open("ci-smoke-report.txt", "w", encoding="utf-8") as fh:
             fh.write(f"SMOKE_OK\nwindowTitle={title}\n")
