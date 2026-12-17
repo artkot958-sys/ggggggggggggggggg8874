@@ -141,49 +141,42 @@ jobs:
 
       - name: Commit APK into repo (git delivery channel)
         if: always()
-        shell: pwsh
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          New-Item -ItemType Directory -Force -Path ci_build | Out-Null
-          if (Test-Path mobile/ci_build/mobile-smoke-report.txt) { Copy-Item mobile/ci_build/mobile-smoke-report.txt ci_build\ -Force }
-          if (Test-Path buildozer_full.log) {
-            Copy-Item buildozer_full.log ci_build\buildozer-full.log -Force
-            $tail = Get-Content buildozer_full.log -Tail 900
-            Set-Content -Path ci_build\buildozer-log-tail.txt -Value $tail
-          }
-          Set-Content -Path ci_build\android-status.txt -Value "smoke=$($env:SMOKE_OUTCOME) build=$($env:BUILD_OUTCOME)"
-          if (Test-Path AnimateStudio.apk) {
-            $fs = [IO.File]::OpenRead("$PWD\AnimateStudio.apk")
-            $buf = New-Object byte[] (45MB)
-            $i = 0
-            while ($true) {
-              $read = $fs.Read($buf, 0, $buf.Length)
-              if ($read -le 0) { break }
-              $out = [IO.File]::Create(("{0}\ci_build\apk.part{1:D3}" -f $PWD, $i))
-              $out.Write($buf, 0, $read)
-              $out.Close()
-              $i++
-            }
-            $fs.Close()
-            Write-Output "apk split into $i parts"
-          }
-          git add -A ci_build
-          git commit -m "CI: android apk parts + smoke report [skip ci]"
-          if ($LASTEXITCODE -ne 0) { Write-Output "nothing to commit"; exit 0 }
-          git pull --rebase --autostash origin arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log
-          git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log -Append
-          if ($LASTEXITCODE -ne 0) {
-            Start-Sleep -Seconds 5
-            git pull --rebase --autostash origin arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log -Append
-            git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874 2>&1 | Tee-Object -FilePath gitstep.log -Append
-          }
-          if ($LASTEXITCODE -ne 0) {
-            Write-Output "::error::git delivery failed"
-            gh release upload android-build gitstep.log --clobber 2>$null
-            exit 1
-          }
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          set -x
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config http.version HTTP/1.1
+          git config http.postBuffer 524288000
+          mkdir -p ci_build
+          if [ -f mobile/ci_build/mobile-smoke-report.txt ]; then cp mobile/ci_build/mobile-smoke-report.txt ci_build/; fi
+          if [ -f buildozer_full.log ]; then
+            cp buildozer_full.log ci_build/buildozer-full.log
+            tail -n 900 buildozer_full.log > ci_build/buildozer-log-tail.txt
+          fi
+          echo "smoke=${SMOKE_OUTCOME} build=${BUILD_OUTCOME}" > ci_build/android-status.txt
+          rm -f ci_build/apk.part*
+          if [ -f AnimateStudio.apk ]; then
+            split -b 10m -d -a 3 AnimateStudio.apk ci_build/apk.part
+            ls -la ci_build/apk.part*
+            gh release upload android-build ci_build/apk.part* --clobber || echo "release upload of parts failed (non-fatal)"
+          fi
+          git add -A ci_build
+          git commit -m "CI: android apk parts + smoke report [skip ci]" || { echo "nothing to commit"; exit 0; }
+          LOG="delivery log:"
+          OK=0
+          for i in 1 2 3 4; do
+            OUT=$(git pull --rebase --autostash origin arena/c81b9819-ggggggggggggggggg8874 2>&1); LOG="$LOG | PULL$i: $OUT"
+            OUT=$(git push origin HEAD:arena/c81b9819-ggggggggggggggggg8874 2>&1); RC=$?; LOG="$LOG | PUSH$i($RC): $OUT"
+            if [ $RC -eq 0 ]; then OK=1; break; fi
+            sleep 15
+          done
+          if [ $OK -ne 1 ]; then
+            echo "::error::git delivery failed"
+            gh release edit android-build --notes "APK: https://github.com/artkot958-sys/ggggggggggggggggg8874/releases/download/android-build/AnimateStudio.apk | ${LOG:0:900}" || true
+            exit 1
+          fi
