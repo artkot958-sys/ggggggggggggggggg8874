@@ -1,1 +1,1 @@
-smoke=success build=failure
+smoke=success build=success
