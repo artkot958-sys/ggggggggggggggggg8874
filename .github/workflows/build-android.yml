@@ -73,6 +73,8 @@ jobs:
             ~/.buildozer
             .buildozer
           key: buildozer-${{ hashFiles('buildozer.spec') }}
+          restore-keys: |
+            buildozer-
           restore-keys: buildozer-
 
       - name: Pre-install SDK tools + accept licenses

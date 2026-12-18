@@ -15,13 +15,68 @@ Animate Studio Mobile — 2D-аниматор и векторный редакт
 import json
 import math
 import os
+import sys
 import time
+import traceback
 import uuid
 
+# ---------------------------------------------------------------------------
+# Аварийный журнал: любое падение (в т.ч. на импортах) пишется в файл,
+# чтобы диагностика была доступна даже без logcat.
+# ---------------------------------------------------------------------------
+
+def _crash_log_paths():
+    paths = []
+    for base in (
+        os.environ.get("ANDROID_PRIVATE") or "",
+        os.environ.get("ANDROID_ARGUMENT") or "",
+        os.getcwd(),
+        "/sdcard",
+        "/storage/emulated/0",
+        "/storage/emulated/0/Download",
+        os.path.expanduser("~"),
+    ):
+        if base:
+            try:
+                paths.append(os.path.join(base, "AnimateStudio-crash.log"))
+            except Exception:
+                pass
+    return paths
+
+
+def _write_crash_log(text):
+    for path in _crash_log_paths():
+        try:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        except Exception:
+            pass
+
+
+def _crash_hook(exc_type, exc_value, exc_tb):
+    text = "".join(traceback.format_exception(exc_type, exc_value, exc_tb))
+    _write_crash_log(text)
+    try:
+        sys.__excepthook__(exc_type, exc_value, exc_tb)
+    except Exception:
+        pass
+
+
+sys.excepthook = _crash_hook
+try:
+    threading = __import__("threading")
+    threading.excepthook = lambda args: _crash_hook(
+        args.exc_type, args.exc_value, args.exc_traceback)
+except Exception:
+    pass
+
 from kivy.config import Config
-Config.set("graphics", "width", "1280")
-Config.set("graphics", "height", "720")
-Config.set("graphics", "resizable", "1")
+
+# На Android размер окна задаёт система, принудительный 1280x720 вреден.
+if os.environ.get("ANDROID_ARGUMENT") is None and not os.environ.get("ANDROID_PRIVATE"):
+    Config.set("graphics", "width", "1280")
+    Config.set("graphics", "height", "720")
+    Config.set("graphics", "resizable", "1")
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -1000,6 +1055,20 @@ class AnimateStudioApp(App):
 
     # --- построение интерфейса ---
     def build(self):
+        try:
+            return self._build_ui()
+        except Exception:
+            text = traceback.format_exc()
+            _write_crash_log(text)
+            box = BoxLayout(orientation="vertical", padding=dp(16))
+            box.add_widget(Label(
+                text="Ошибка запуска Animate Studio:\n\n" + text,
+                color=(1, 0.5, 0.4, 1), font_size="13sp",
+                halign="left", valign="top"))
+            box.bind(size=lambda w, s: setattr(box.children[0], "text_size", s))
+            return box
+
+    def _build_ui(self):
         if Window is not None:
             Window.clearcolor = THEME["bg"]
         root = BoxLayout(orientation="vertical", padding=dp(6), spacing=dp(6))
@@ -1233,4 +1302,25 @@ class AnimateStudioApp(App):
 
 
 if __name__ == "__main__":
-    AnimateStudioApp().run()
+    try:
+        AnimateStudioApp().run()
+    except Exception:
+        text = traceback.format_exc()
+        _write_crash_log(text)
+        # Последний шанс показать ошибку на экране, если Kivy уже работает.
+        try:
+            from kivy.uix.label import Label as _L
+            from kivy.uix.boxlayout import BoxLayout as _B
+            from kivy.app import App as _A
+
+            class _CrashApp(_A):
+                def build(self):
+                    b = _B(orientation="vertical", padding=16)
+                    b.add_widget(_L(text="Ошибка Animate Studio:\n\n" + text,
+                                    color=(1, 0.4, 0.3, 1), halign="left", valign="top"))
+                    return b
+
+            _CrashApp().run()
+        except Exception:
+            pass
+        raise SystemExit(1)
