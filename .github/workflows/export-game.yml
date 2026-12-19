@@ -41,6 +41,15 @@ jobs:
           New-Item -ItemType Directory -Force build | Out-Null
           & $godot --headless --path . --export-release 'Windows Desktop' build/DikiyOstrov.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Diagnose game startup
+        shell: pwsh
+        run: |
+          $log = Join-Path $pwd 'startup.log'
+          $proc = Start-Process -FilePath "$pwd/build/DikiyOstrov.exe" -ArgumentList @('--headless', '--verbose', '--quit-after', '100', '--log-file', $log) -PassThru
+          if (-not $proc.WaitForExit(30000)) { $proc.Kill(); Write-Output '::error::Game process timed out' }
+          Write-Output "::error::ExitCode $($proc.ExitCode)"
+          if (Test-Path $log) { Get-Content $log | Select-Object -Last 50 | ForEach-Object { Write-Output "::error::$_" } } else { Write-Output '::error::No game log created' }
+          exit 1
       - name: Create Windows installer
         shell: pwsh
         run: |
