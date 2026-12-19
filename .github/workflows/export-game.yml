@@ -9,6 +9,8 @@ on:
       - 'WildIsland.csproj'
       - 'export_presets.cfg'
       - '.github/workflows/export-game.yml'
+permissions:
+  contents: write
 jobs:
   export:
     runs-on: windows-latest
@@ -38,6 +40,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force build | Out-Null
           & $godot --headless --path . --export-release 'Windows Desktop' build/DikiyOstrov.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Create Windows installer
+        shell: pwsh
+        run: |
+          Get-ChildItem build -Recurse | Format-Table FullName,Length
+          & "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe" installer.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Publish installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create prototype-windows-a2743a64 dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
