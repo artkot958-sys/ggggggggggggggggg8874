@@ -10,6 +10,19 @@ public partial class Game : Node3D
     private Label hud = null!, message = null!, crosshair = null!;
     private Node3D? baseNode;
     private Node3D heldModel = null!;
+    // World coordinates remain in doubles; visible geometry is kept near the origin.
+    private const double WorldWidth = 4_000_000, WorldHeight = 3_200_000;
+    private const int ChunkSize = 400, TileSize = 50;
+    private double originX, originZ;
+    private readonly Dictionary<(long, long), Node3D> chunks = new();
+    private Node3D terrainRoot = null!;
+    private MeshInstance3D ground = null!;
+    private FastNoiseLite terrainNoise = null!;
+    private PanelContainer mapPanel = null!;
+    private TextureRect mapImage = null!;
+    private Control mapMarker = null!;
+    private Label mapCoordinates = null!;
+    private bool mapOpen;
     private PanelContainer inventoryPanel = null!;
     private GridContainer inventoryGrid = null!;
     private bool inventoryOpen;
@@ -27,6 +40,8 @@ public partial class Game : Node3D
     {
         MakeWorld();
         MakePlayer();
+        UpdateChunks();
+        for (int i = 0; i < 5; i++) SpawnCreature(RandomPosition(15, 38));
         MakeUi();
         Equip("камень");
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -58,35 +73,90 @@ public partial class Game : Node3D
         environment.Environment = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("87b8ce"), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 0.7f };
         AddChild(environment);
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, -30, 0), LightEnergy = 1.1f });
-        Box(this, new Vector3(0, -0.6f, 0), new Vector3(100, 1, 100), new Color("66834b"), true);
-        Box(this, new Vector3(0, -1.2f, 0), new Vector3(180, 0.2f, 180), new Color("4d91a8"));
-        // The central clearing is left empty so the player has space to build.
-        for (int i = 0; i < 55; i++)
+        terrainNoise = new FastNoiseLite { Seed = 173, Frequency = .000035f };
+        terrainRoot = new Node3D(); AddChild(terrainRoot);
+        ground = Box(this, new Vector3(0, -.6f, 0), new Vector3(5000, 1, 5000), new Color("66834b"), true);
+        // The collider is invisible; streamed surface tiles provide the visible colors.
+        ground.Visible = false;
+    }
+    // Island proportions and color bands are inspired by the reference, not an exact copy.
+    private float LandValue(double x, double z)
+    {
+        double nx = x / (WorldWidth / 2), nz = z / (WorldHeight / 2);
+        double ell = 1 - Math.Pow(Math.Abs(nx), 2.5) - Math.Pow(Math.Abs(nz), 2.7);
+        float noise = terrainNoise.GetNoise2D((float)x, (float)z);
+        double coast = ell + noise * .20;
+        // Two winding channels, bounded to the southern interior.
+        if (nz > .03 && nz < .88 && Math.Abs(nx - .30 * Math.Sin(nz * 5.5) + .05) < .018) coast = -0.12;
+        return (float)coast;
+    }
+    private Color WorldColor(double x, double z)
+    {
+        float land = LandValue(x, z);
+        if (land < 0) return new Color("275b68");
+        if (land < .045f) return new Color("b4a77c");
+        double north = z / (WorldHeight / 2);
+        float noise = terrainNoise.GetNoise2D((float)x + 70000, (float)z - 40000);
+        if (north < -.40 + noise * .12) return new Color("d9e1df");
+        if (north > .43 + noise * .08) return new Color("b1a982");
+        return noise > .15f ? new Color("718449") : new Color("607743");
+    }
+    private void UpdateChunks()
+    {
+        double wx = originX + player.Position.X, wz = originZ + player.Position.Z;
+        long cx = (long)Math.Floor(wx / ChunkSize), cz = (long)Math.Floor(wz / ChunkSize);
+        var remove = new List<(long, long)>();
+        foreach (var pair in chunks) if (Math.Abs(pair.Key.Item1 - cx) > 1 || Math.Abs(pair.Key.Item2 - cz) > 1) { pair.Value.QueueFree(); remove.Add(pair.Key); }
+        foreach (var key in remove) chunks.Remove(key);
+        for (long x = cx - 1; x <= cx + 1; x++) for (long z = cz - 1; z <= cz + 1; z++)
+            if (!chunks.ContainsKey((x, z))) CreateChunk(x, z);
+    }
+    private void CreateChunk(long cx, long cz)
+    {
+        var chunk = new Node3D { Position = new Vector3((float)(cx * ChunkSize - originX), 0, (float)(cz * ChunkSize - originZ)) };
+        terrainRoot.AddChild(chunk); chunks[(cx, cz)] = chunk;
+        for (int x = 0; x < ChunkSize / TileSize; x++) for (int z = 0; z < ChunkSize / TileSize; z++)
         {
-            Vector3 pos = RandomPosition(10, 44);
-            var tree = new ResourceNode("дерево", 5, pos);
-            AddChild(tree);
-            Box(tree, new Vector3(0, 1.5f, 0), new Vector3(.7f, 3, .7f), new Color("715039"));
-            Sphere(tree, new Vector3(0, 3.6f, 0), 1.7f, new Color("365d32"));
-            AddCollider(tree, new BoxShape3D { Size = new Vector3(1.1f, 3.4f, 1.1f) }, new Vector3(0, 1.7f, 0));
+            double wx = cx * ChunkSize + x * TileSize + TileSize / 2.0, wz = cz * ChunkSize + z * TileSize + TileSize / 2.0;
+            Box(chunk, new Vector3(x * TileSize + TileSize / 2f, -.04f, z * TileSize + TileSize / 2f), new Vector3(TileSize, .08f, TileSize), WorldColor(wx, wz));
         }
-        for (int i = 0; i < 35; i++)
+        var rnd = new Random(unchecked((int)(cx * 73856093 ^ cz * 19349663 ^ 173)));
+        for (int i = 0; i < 30; i++)
         {
-            Vector3 pos = RandomPosition(7, 45);
-            var rock = new ResourceNode("камень", 5, pos);
-            AddChild(rock);
-            var model = Sphere(rock, new Vector3(0, .55f, 0), .8f, new Color("8c908b"));
-            model.Scale = new Vector3(1.2f, .7f, 1);
-            AddCollider(rock, new SphereShape3D { Radius = .8f }, new Vector3(0, .55f, 0));
+            float x = (float)rnd.NextDouble() * ChunkSize, z = (float)rnd.NextDouble() * ChunkSize;
+            double wx = cx * ChunkSize + x, wz = cz * ChunkSize + z;
+            if (LandValue(wx, wz) < .03f || (wx * wx + wz * wz < 65)) continue;
+            int type = rnd.Next(3);
+            var resource = new ResourceNode(type == 0 ? "дерево" : type == 1 ? "камень" : "ткань", type == 2 ? 1 : 5, new Vector3(x, 0, z));
+            chunk.AddChild(resource);
+            if (type == 0)
+            {
+                Box(resource, new Vector3(0, 1.5f, 0), new Vector3(.7f, 3, .7f), new Color("715039"));
+                Sphere(resource, new Vector3(0, 3.6f, 0), 1.7f, new Color("365d32"));
+                AddCollider(resource, new BoxShape3D { Size = new Vector3(1.1f, 3.4f, 1.1f) }, new Vector3(0, 1.7f, 0));
+            }
+            else if (type == 1)
+            {
+                var model = Sphere(resource, new Vector3(0, .55f, 0), .8f, new Color("8c908b")); model.Scale = new Vector3(1.2f, .7f, 1);
+                AddCollider(resource, new SphereShape3D { Radius = .8f }, new Vector3(0, .55f, 0));
+            }
+            else
+            {
+                Box(resource, new Vector3(0, .35f, 0), new Vector3(.5f, .7f, .5f), new Color("7ca641"));
+                AddCollider(resource, new BoxShape3D { Size = new Vector3(.8f, 1, .8f) }, new Vector3(0, .5f, 0));
+            }
         }
-        for (int i = 0; i < 18; i++)
-        {
-            var hemp = new ResourceNode("ткань", 1, RandomPosition(5, 40));
-            AddChild(hemp);
-            Box(hemp, new Vector3(0, .35f, 0), new Vector3(.5f, .7f, .5f), new Color("7ca641"));
-            AddCollider(hemp, new BoxShape3D { Size = new Vector3(.8f, 1, .8f) }, new Vector3(0, .5f, 0));
-        }
-        for (int i = 0; i < 5; i++) SpawnCreature(RandomPosition(15, 38));
+    }
+    private void RebaseWorld()
+    {
+        if (Math.Abs(player.Position.X) < 1000 && Math.Abs(player.Position.Z) < 1000) return;
+        var shift = new Vector3(Mathf.Round(player.Position.X / ChunkSize) * ChunkSize, 0, Mathf.Round(player.Position.Z / ChunkSize) * ChunkSize);
+        originX += shift.X; originZ += shift.Z;
+        player.Position -= shift;
+        foreach (var chunk in chunks.Values) chunk.Position -= shift;
+        if (baseNode != null) baseNode.Position -= shift;
+        foreach (var creature in creatures) creature.Position -= shift;
+        ground.Position = new Vector3(player.Position.X, -.6f, player.Position.Z);
     }
     private Vector3 RandomPosition(float minDistance, float maxDistance)
     {
@@ -121,11 +191,12 @@ public partial class Game : Node3D
         crosshair.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center);
         crosshair.Position = new Vector2(-10, -20);
         crosshair.AddThemeFontSizeOverride("font_size", 28); canvas.AddChild(crosshair);
-        var controls = new Label { Text = "WASD — движение  |  пробел — прыжок  |  ЛКМ — добыча / атака  |  Tab — инвентарь  |  Esc — курсор\n1 — топор   2 — кирка   3 — копьё   4 — верстак   5 — база   6 — улучшить базу\n7 — шкаф   8 — поесть (ткань)   Q — камень   R — вернуться к базе" };
+        var controls = new Label { Text = "WASD — движение  |  пробел — прыжок  |  ЛКМ — добыча / атака  |  Tab — инвентарь  |  G — карта  |  Esc — курсор\n1 — топор   2 — кирка   3 — копьё   4 — верстак   5 — база   6 — улучшить базу\n7 — шкаф   8 — поесть (ткань)   Q — камень   R — вернуться к базе" };
         controls.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft);
         controls.Position = new Vector2(18, -95);
         controls.AddThemeFontSizeOverride("font_size", 16); canvas.AddChild(controls);
         MakeInventory(canvas);
+        MakeMap(canvas);
         RefreshHud();
     }
     private void MakeInventory(CanvasLayer canvas)
@@ -224,16 +295,66 @@ public partial class Game : Node3D
         }
         if (hud != null) RefreshHud();
     }
+    private void MakeMap(CanvasLayer canvas)
+    {
+        mapPanel = new PanelContainer { Visible = false };
+        mapPanel.SetAnchorsPreset(Control.LayoutPreset.Center);
+        mapPanel.OffsetLeft = -410; mapPanel.OffsetTop = -330; mapPanel.OffsetRight = 410; mapPanel.OffsetBottom = 330;
+        var style = new StyleBoxFlat { BgColor = new Color(.05f, .09f, .09f, .97f), ContentMarginLeft = 15, ContentMarginRight = 15, ContentMarginTop = 10, ContentMarginBottom = 10 };
+        mapPanel.AddThemeStyleboxOverride("panel", style); canvas.AddChild(mapPanel);
+        var layout = new VBoxContainer(); mapPanel.AddChild(layout);
+        var title = new Label { Text = "КАРТА ОСТРОВА    •    G / ESC — ЗАКРЫТЬ", HorizontalAlignment = HorizontalAlignment.Center };
+        title.AddThemeFontSizeOverride("font_size", 22); layout.AddChild(title);
+        var view = new Control { CustomMinimumSize = new Vector2(640, 512), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
+        layout.AddChild(view);
+        var image = Image.CreateEmpty(512, 400, false, Image.Format.Rgba8);
+        for (int y = 0; y < 400; y++) for (int x = 0; x < 512; x++)
+        {
+            double wx = (x / 511.0 - .5) * WorldWidth, wz = (y / 399.0 - .5) * WorldHeight;
+            image.SetPixel(x, y, WorldColor(wx, wz));
+        }
+        mapImage = new TextureRect { Texture = ImageTexture.CreateFromImage(image), Size = new Vector2(640, 512), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, MouseFilter = Control.MouseFilterEnum.Ignore };
+        view.AddChild(mapImage);
+        mapMarker = new ColorRect { Color = new Color("ed493f"), Size = new Vector2(10, 10), MouseFilter = Control.MouseFilterEnum.Ignore };
+        view.AddChild(mapMarker);
+        mapCoordinates = new Label { HorizontalAlignment = HorizontalAlignment.Center };
+        layout.AddChild(mapCoordinates);
+        layout.AddChild(new Label { Text = "Габариты: 4000 × 3200 км • красная точка — игрок • север сверху", HorizontalAlignment = HorizontalAlignment.Center });
+    }
+    private void SetMap(bool open)
+    {
+        mapOpen = open; mapPanel.Visible = open;
+        Input.MouseMode = open ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        if (open) UpdateMapMarker();
+    }
+    private void UpdateMapMarker()
+    {
+        double x = originX + player.Position.X, z = originZ + player.Position.Z;
+        mapMarker.Position = new Vector2((float)((x / WorldWidth + .5) * 640 - 5), (float)((z / WorldHeight + .5) * 512 - 5));
+        mapCoordinates.Text = $"Положение: {x / 1000:F2} км восток, {z / 1000:F2} км юг от центра";
+    }
     public override void _Input(InputEvent e)
     {
         if (e is InputEventKey key && key.Pressed && !key.Echo && key.Keycode == Key.Tab)
         {
+            if (mapOpen) SetMap(false);
             SetInventory(!inventoryOpen);
+            GetViewport().SetInputAsHandled();
+        }
+        else if (e is InputEventKey mapKey && mapKey.Pressed && !mapKey.Echo && mapKey.Keycode == Key.G)
+        {
+            if (inventoryOpen) SetInventory(false);
+            SetMap(!mapOpen);
             GetViewport().SetInputAsHandled();
         }
     }
     public override void _UnhandledInput(InputEvent e)
     {
+        if (mapOpen)
+        {
+            if (e is InputEventKey closeMap && closeMap.Pressed && closeMap.Keycode == Key.Escape) SetMap(false);
+            return;
+        }
         if (inventoryOpen)
         {
             if (e is InputEventKey closeKey && closeKey.Pressed && closeKey.Keycode == Key.Escape) SetInventory(false);
@@ -284,8 +405,12 @@ public partial class Game : Node3D
         velocity.Y -= 20 * (float)delta;
         if (Input.IsPhysicalKeyPressed(Key.Space) && player.IsOnFloor() && Input.MouseMode == Input.MouseModeEnum.Captured) velocity.Y = 7;
         player.Velocity = velocity; player.MoveAndSlide();
-        if (player.GlobalPosition.Y < -10 || Mathf.Abs(player.GlobalPosition.X) > 49 || Mathf.Abs(player.GlobalPosition.Z) > 49)
-            player.GlobalPosition = new Vector3(0, 2, 0);
+        if (player.GlobalPosition.Y < -10) player.GlobalPosition = new Vector3(0, 2, 0);
+        double absoluteX = originX + player.Position.X, absoluteZ = originZ + player.Position.Z;
+        if (Math.Abs(absoluteX) > WorldWidth / 2 || Math.Abs(absoluteZ) > WorldHeight / 2)
+            player.Position = new Vector3((float)(Math.Clamp(absoluteX, -WorldWidth / 2, WorldWidth / 2) - originX), player.Position.Y, (float)(Math.Clamp(absoluteZ, -WorldHeight / 2, WorldHeight / 2) - originZ));
+        RebaseWorld();
+        UpdateChunks();
         UpdateCreatures((float)delta);
         hitCooldown = Math.Max(0, hitCooldown - delta);
         if (messageTimer > 0) { messageTimer -= delta; if (messageTimer <= 0) message.Text = ""; }
@@ -426,7 +551,7 @@ public partial class Game : Node3D
         if (health <= 0)
         {
             health = 100; food = 70; bag["wood"] = bag["stone"] = bag["cloth"] = 0;
-            player.GlobalPosition = baseNode != null ? baseNode.GlobalPosition + new Vector3(0, 2, 5) : new Vector3(0, 2, 0);
+            player.GlobalPosition = baseNode != null ? baseNode.GlobalPosition + new Vector3(0, 2, 5) : new Vector3((float)-originX, 2, (float)-originZ);
             Say("Вы погибли и возродились. Ресурсы потеряны.", 5);
         }
         else Say($"Вы получили урон: -{amount} здоровья.");
