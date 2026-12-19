@@ -9,6 +9,14 @@ public partial class Game : Node3D
     private Camera3D camera = null!;
     private Label hud = null!, message = null!, crosshair = null!;
     private Node3D? baseNode;
+    private readonly int avatarId = Random.Shared.Next(15);
+    private readonly List<Node3D> questNpcs = new();
+    private int questProgress;
+    private bool questActive, questFinished;
+    private double swingTime;
+    private StandardMaterial3D asphaltMaterial = null!;
+    private static readonly Color[] SkinColors = { new("e3b691"), new("c58a63"), new("976745"), new("754d37"), new("d3a47d") };
+    private static readonly Color[] ShirtColors = { new("6c7861"), new("77564b"), new("465a62") };
     private Node3D heldModel = null!;
     // World coordinates remain in doubles; visible geometry is kept near the origin.
     private const double WorldWidth = 4_000_000, WorldHeight = 3_200_000;
@@ -82,7 +90,7 @@ public partial class Game : Node3D
         terrainNoise = new FastNoiseLite { Seed = 173, Frequency = .0000035f };
         reliefNoise = new FastNoiseLite { Seed = 472, Frequency = .002f };
         barkMaterial = Textured("bark"); stoneMaterial = Textured("stone");
-        leafMaterial = Textured("leaves"); plankMaterial = Textured("planks"); rustMaterial = Textured("rust");
+        leafMaterial = Textured("leaves"); plankMaterial = Textured("planks"); rustMaterial = Textured("rust"); asphaltMaterial = Textured("asphalt");
         terrainMaterial = new ShaderMaterial { Shader = GD.Load<Shader>("res://Assets/terrain.gdshader") };
         terrainMaterial.SetShaderParameter("grass_tex", GD.Load<Texture2D>("res://Assets/grass.png"));
         terrainMaterial.SetShaderParameter("sand_tex", GD.Load<Texture2D>("res://Assets/sand.png"));
@@ -218,6 +226,7 @@ public partial class Game : Node3D
         chunk.AddChild(land);
         AddCollider(chunk, mesh.CreateTrimeshShape(), Vector3.Zero);
         var rnd = new Random(unchecked((int)(cx * 73856093 ^ cz * 19349663 ^ 173)));
+        AddAbandonedPlaces(chunk, cx, cz, rnd);
         for (int i = 0; i < 90; i++)
         {
             float x = (float)rnd.NextDouble() * ChunkSize, z = (float)rnd.NextDouble() * ChunkSize;
@@ -260,6 +269,95 @@ public partial class Game : Node3D
                 }
             }
         }
+    }
+    private void AddAbandonedPlaces(Node3D chunk, long cx, long cz, Random rnd)
+    {
+        // All roads and landmarks are local to the streamed chunk and disappear with it.
+        // A few handcrafted starting locations guarantee the player can find them on foot.
+        bool initialShop = cx == 0 && cz == 0;
+        bool initialStation = cx == -1 && cz == 0;
+        bool initialAirport = cx == 0 && cz == -1;
+        bool otherLocation = !initialShop && !initialStation && !initialAirport && rnd.Next(8) == 0;
+        if (!initialShop && !initialStation && !initialAirport && !otherLocation) return;
+        float x = initialStation ? 335 : initialAirport ? 140 : initialShop ? 65 : 160;
+        float z = initialAirport ? 330 : initialShop || initialStation ? 65 : 170;
+        double wx = cx * ChunkSize + x, wz = cz * ChunkSize + z;
+        if (IsWater(wx, wz)) return;
+        float y = SurfaceHeight(wx, wz);
+        var site = new Node3D { Position = new Vector3(x, y, z) }; chunk.AddChild(site);
+        if (initialAirport) MakeAirport(site);
+        else if (initialStation || (otherLocation && rnd.Next(2) == 0)) MakeStation(site);
+        else MakeShop(site);
+        if (!initialAirport && (initialShop || initialStation || rnd.Next(2) == 0)) AddQuestNpc(site);
+        // Short weathered asphalt sections, not yet a connected road network.
+        for (int n = -2; n <= 2; n++)
+        {
+            float roadX = x + n * 18;
+            double roadWorldX = cx * ChunkSize + roadX, roadWorldZ = cz * ChunkSize + z + 22;
+            float roadY = SurfaceHeight(roadWorldX, roadWorldZ);
+            var road = Box(chunk, new Vector3(roadX, roadY + .16f, z + 22), new Vector3(18, .12f, 7), Colors.White);
+            road.MaterialOverride = asphaltMaterial;
+        }
+    }
+    private MeshInstance3D SiteBox(Node3D root, Vector3 pos, Vector3 size, Material material, bool solid = true)
+    {
+        var part = Box(root, pos, size, Colors.White, solid); part.MaterialOverride = material; return part;
+    }
+    private void MakeShop(Node3D root)
+    {
+        SiteBox(root, new Vector3(0, .2f, 0), new Vector3(12, .4f, 9), stoneMaterial);
+        SiteBox(root, new Vector3(0, 2, -4.3f), new Vector3(12, 4, .4f), stoneMaterial);
+        SiteBox(root, new Vector3(-5.8f, 2, 0), new Vector3(.4f, 4, 9), stoneMaterial);
+        SiteBox(root, new Vector3(5.8f, 2, 0), new Vector3(.4f, 4, 9), stoneMaterial);
+        SiteBox(root, new Vector3(-3.7f, 2, 4.3f), new Vector3(4.3f, 4, .35f), plankMaterial);
+        SiteBox(root, new Vector3(3.7f, 2, 4.3f), new Vector3(4.3f, 4, .35f), plankMaterial);
+        SiteBox(root, new Vector3(0, 4.1f, 0), new Vector3(12, .3f, 9), rustMaterial);
+        SiteLabel(root, "ЗАБРОШЕННЫЙ МАГАЗИН", new Vector3(0, 4.4f, 4.6f));
+    }
+    private void MakeStation(Node3D root)
+    {
+        MakeShop(root);
+        SiteLabel(root, "СТАРАЯ ЗАПРАВКА", new Vector3(0, 7, 1));
+        for (int i = -1; i <= 1; i += 2)
+        {
+            SiteBox(root, new Vector3(i * 4, 1.1f, 9), new Vector3(1.2f, 2.2f, 1.1f), rustMaterial);
+            SiteBox(root, new Vector3(i * 5, 2.2f, 12), new Vector3(.35f, 4.4f, .35f), rustMaterial);
+        }
+        SiteBox(root, new Vector3(0, 4.4f, 12), new Vector3(13, .3f, 7), rustMaterial);
+    }
+    private void MakeAirport(Node3D root)
+    {
+        SiteBox(root, new Vector3(0, .2f, 0), new Vector3(45, .4f, 20), stoneMaterial);
+        SiteBox(root, new Vector3(0, 5, -9.7f), new Vector3(45, 10, .6f), rustMaterial);
+        SiteBox(root, new Vector3(-22, 5, 0), new Vector3(.6f, 10, 20), rustMaterial);
+        SiteBox(root, new Vector3(22, 5, 0), new Vector3(.6f, 10, 20), rustMaterial);
+        SiteBox(root, new Vector3(0, 10, 0), new Vector3(45, .4f, 20), rustMaterial);
+        for (int i = -2; i <= 2; i++) SiteBox(root, new Vector3(i * 20, .18f, 30), new Vector3(20, .3f, 18), asphaltMaterial, false);
+        SiteLabel(root, "ЗАБРОШЕННЫЙ АЭРОПОРТ", new Vector3(0, 10.8f, 10));
+    }
+    private void SiteLabel(Node3D root, string text, Vector3 pos)
+    {
+        root.AddChild(new Label3D { Text = text, Position = pos, FontSize = 38, PixelSize = .012f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = false });
+    }
+    private void AddQuestNpc(Node3D site)
+    {
+        var npc = new Node3D { Position = new Vector3(8, 0, 8) }; site.AddChild(npc); questNpcs.Add(npc);
+        Box(npc, new Vector3(0, .8f, 0), new Vector3(.7f, 1, .35f), new Color("a66b3e"));
+        Sphere(npc, new Vector3(0, 1.55f, 0), .27f, new Color("c6926a"));
+        Box(npc, new Vector3(-.21f, .2f, 0), new Vector3(.25f, .55f, .3f), new Color("484d48"));
+        Box(npc, new Vector3(.21f, .2f, 0), new Vector3(.25f, .55f, .3f), new Color("484d48"));
+        SiteLabel(npc, "!  ВЫЖИВШИЙ • E", new Vector3(0, 2.3f, 0));
+    }
+    private void InteractNpc()
+    {
+        questNpcs.RemoveAll(n => !GodotObject.IsInstanceValid(n) || n.IsQueuedForDeletion() || !n.IsInsideTree());
+        bool near = false;
+        foreach (var npc in questNpcs) if (npc.GlobalPosition.DistanceTo(player.GlobalPosition) < 5) { near = true; break; }
+        if (!near) { Say("Рядом нет персонажа. Найдите выжившего у магазина или заправки."); return; }
+        if (questFinished) { Say("Выживший: спасибо за помощь!"); return; }
+        if (!questActive) { questActive = true; questProgress = 0; Say("Задание: добудьте 100 дерева и вернитесь к выжившему.", 6); }
+        else if (questProgress >= 100) { questActive = false; questFinished = true; bag["stone"] += 75; Say("Задание выполнено! Награда: 75 камня.", 6); }
+        else Say($"Выживший: добыто дерева {questProgress}/100. Возвращайтесь, когда соберёте.", 5);
     }
     private void RebaseWorld()
     {
@@ -305,7 +403,7 @@ public partial class Game : Node3D
         crosshair.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center);
         crosshair.Position = new Vector2(-10, -20);
         crosshair.AddThemeFontSizeOverride("font_size", 28); canvas.AddChild(crosshair);
-        var controls = new Label { Text = "WASD — движение  |  пробел — прыжок  |  ЛКМ — добыча / атака  |  Tab — инвентарь  |  G — карта  |  Esc — курсор\n1 — топор   2 — кирка   3 — копьё   4 — верстак   5 — база   6 — улучшить базу\n7 — шкаф   8 — поесть (ткань)   Q — камень   R — вернуться к базе" };
+        var controls = new Label { Text = "WASD — движение  |  пробел — прыжок  |  ЛКМ — добыча / атака  |  Tab — инвентарь  |  G — карта  |  E — NPC  |  Esc — курсор\n1 — топор   2 — кирка   3 — копьё   4 — верстак   5 — база   6 — улучшить базу\n7 — шкаф   8 — поесть (ткань)   Q — камень   R — вернуться к базе" };
         controls.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft);
         controls.Position = new Vector2(18, -95);
         controls.AddThemeFontSizeOverride("font_size", 16); canvas.AddChild(controls);
@@ -317,8 +415,8 @@ public partial class Game : Node3D
     {
         inventoryPanel = new PanelContainer { Visible = false };
         inventoryPanel.SetAnchorsPreset(Control.LayoutPreset.Center);
-        inventoryPanel.OffsetLeft = -350; inventoryPanel.OffsetTop = -235;
-        inventoryPanel.OffsetRight = 350; inventoryPanel.OffsetBottom = 235;
+        inventoryPanel.OffsetLeft = -475; inventoryPanel.OffsetTop = -235;
+        inventoryPanel.OffsetRight = 475; inventoryPanel.OffsetBottom = 235;
         var background = new StyleBoxFlat { BgColor = new Color(.08f, .1f, .09f, .96f), BorderColor = new Color(.43f, .47f, .34f), BorderWidthLeft = 2, BorderWidthRight = 2, BorderWidthTop = 2, BorderWidthBottom = 2, ContentMarginLeft = 20, ContentMarginRight = 20, ContentMarginTop = 15, ContentMarginBottom = 15 };
         inventoryPanel.AddThemeStyleboxOverride("panel", background);
         canvas.AddChild(inventoryPanel);
@@ -326,12 +424,34 @@ public partial class Game : Node3D
         var title = new Label { Text = "ИНВЕНТАРЬ", HorizontalAlignment = HorizontalAlignment.Center };
         title.AddThemeFontSizeOverride("font_size", 28); column.AddChild(title);
         column.AddChild(new Label { Text = "Щёлкните по инструменту, чтобы взять его в руки. Tab или Esc — закрыть." });
+        var content = new HBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill }; column.AddChild(content);
         inventoryGrid = new GridContainer { Columns = 4, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         inventoryGrid.AddThemeConstantOverride("h_separation", 10);
         inventoryGrid.AddThemeConstantOverride("v_separation", 10);
-        column.AddChild(inventoryGrid);
+        content.AddChild(inventoryGrid);
+        MakeAvatarPreview(content);
         column.AddChild(new Label { Text = "Инвентарь не останавливает игру. При гибели ресурсы теряются." });
         foreach (var item in new[] { "камень-инструмент", "топор", "кирка", "копьё", "дерево", "камень", "ткань" }) icons[item] = CreateIcon(item);
+    }
+    private void MakeAvatarPreview(Container parent)
+    {
+        var layout = new VBoxContainer { CustomMinimumSize = new Vector2(210, 300) }; parent.AddChild(layout);
+        var label = new Label { Text = $"ВАШ АВАТАР  {avatarId + 1}/15", HorizontalAlignment = HorizontalAlignment.Center };
+        label.AddThemeFontSizeOverride("font_size", 18); layout.AddChild(label);
+        var preview = new Control { CustomMinimumSize = new Vector2(200, 260) }; layout.AddChild(preview);
+        void Part(float x, float y, float w, float h, Color color)
+        {
+            preview.AddChild(new ColorRect { Position = new Vector2(x, y), Size = new Vector2(w, h), Color = color, MouseFilter = Control.MouseFilterEnum.Ignore });
+        }
+        Color skin = SkinColors[avatarId % 5], shirt = ShirtColors[avatarId / 5], pants = new("353b38"), hair = new("3d2d24");
+        Part(75, 15, 50, 12, hair); Part(75, 27, 50, 50, skin);
+        Part(86, 46, 5, 5, Colors.Black); Part(109, 46, 5, 5, Colors.Black);
+        Part(64, 82, 72, 80, shirt); Part(40, 87, 24, 72, shirt); Part(136, 87, 24, 72, shirt);
+        Part(40, 155, 24, 20, skin); Part(136, 155, 24, 20, skin);
+        Part(66, 162, 31, 82, pants); Part(103, 162, 31, 82, pants);
+        Part(63, 240, 35, 12, new Color("222725")); Part(103, 240, 35, 12, new Color("222725"));
+        layout.AddChild(new Label { Text = "Случайный облик
+на эту игровую сессию", HorizontalAlignment = HorizontalAlignment.Center });
     }
     private void SetInventory(bool open)
     {
@@ -389,7 +509,13 @@ public partial class Game : Node3D
     private void Equip(string item)
     {
         equipped = item;
+        swingTime = 0;
         foreach (Node child in heldModel.GetChildren()) { heldModel.RemoveChild(child); child.QueueFree(); }
+        // Forearm and hand follow the tool during the swing.
+        var sleeve = Box(heldModel, new Vector3(.15f, -.35f, .06f), new Vector3(.16f, .38f, .15f), ShirtColors[avatarId / 5]);
+        sleeve.RotationDegrees = new Vector3(0, 0, 25);
+        var hand = Sphere(heldModel, new Vector3(.08f, -.18f, .01f), .095f, SkinColors[avatarId % 5]);
+        hand.Scale = new Vector3(.8f, 1.15f, .8f);
         // Low-poly models with layered materials suggest wood grain, stone and cloth bindings.
         if (item == "камень")
         {
@@ -497,6 +623,7 @@ public partial class Game : Node3D
             case Key.Key6: UpgradeBase(); break;
             case Key.Key7: Store(); break;
             case Key.Key8: Eat(); break;
+            case Key.E: InteractNpc(); break;
             case Key.Q: Equip("камень"); break;
             case Key.R: if (baseNode != null) { player.GlobalPosition = baseNode.GlobalPosition + new Vector3(0, 1.1f, 5); Say("Вы вернулись к базе."); } break;
         }
@@ -546,6 +673,10 @@ public partial class Game : Node3D
         UpdateChunks();
         UpdateCreatures((float)delta);
         hitCooldown = Math.Max(0, hitCooldown - delta);
+        if (swingTime > 0) swingTime = Math.Max(0, swingTime - delta);
+        float swing = (float)Math.Sin((.45 - swingTime) / .45 * Math.PI);
+        if (swingTime <= 0) swing = 0;
+        heldModel.RotationDegrees = new Vector3(-swing * 55, swing * 18, -20 - swing * 30);
         if (messageTimer > 0) { messageTimer -= delta; if (messageTimer <= 0) message.Text = ""; }
         hungerTimer += delta;
         if (hungerTimer >= 15) { hungerTimer -= 15; food = Math.Max(0, food - 5); if (food == 0) Damage(5); RefreshHud(); }
@@ -566,7 +697,7 @@ public partial class Game : Node3D
     private void Hit()
     {
         if (hitCooldown > 0) return;
-        hitCooldown = .45;
+        hitCooldown = .45; swingTime = .45;
         Vector3 start = camera.GlobalPosition;
         var query = PhysicsRayQueryParameters3D.Create(start, start - camera.GlobalBasis.Z * 4);
         query.Exclude = new Godot.Collections.Array<Rid> { player.GetRid() };
@@ -579,6 +710,7 @@ public partial class Game : Node3D
             int amount = resource.Kind switch { "дерево" => equipped == "топор" ? 20 : 10, "камень" => equipped == "кирка" ? 20 : 10, _ => 15 };
             string item = resource.Kind switch { "дерево" => "wood", "камень" => "stone", _ => "cloth" };
             bag[item] += amount; resource.Hits--;
+            if (questActive && item == "wood") questProgress = Math.Min(100, questProgress + amount);
             Say($"Добыто: {resource.Kind} +{amount}");
             if (resource.Hits <= 0) resource.QueueFree();
         }
@@ -696,7 +828,8 @@ public partial class Game : Node3D
     private void RefreshHud()
     {
         if (inventoryOpen) RefreshInventory();
-        hud.Text = $"ДИКИЙ ОСТРОВ — черновик\nЗдоровье: {health}   Сытость: {food}\nДерево: {bag["wood"]}   Камень: {bag["stone"]}   Ткань: {bag["cloth"]}\nВ руках: {equipped}\nВерстак: {bench}   База: {(baseNode == null ? "нет" : $"{baseHealth}% ({(stoneBase ? "камень" : "дерево")})")}\nШкаф: дерево {woodInCupboard}, камень {stoneInCupboard}\nКаждые 30 сек. база требует 10 ед. своего материала.";
+        string quest = questActive ? $"\nЗадание: дерево {questProgress}/100" : "";
+        hud.Text = $"ДИКИЙ ОСТРОВ — черновик\nЗдоровье: {health}   Сытость: {food}\nДерево: {bag["wood"]}   Камень: {bag["stone"]}   Ткань: {bag["cloth"]}\nВ руках: {equipped}\nВерстак: {bench}   База: {(baseNode == null ? "нет" : $"{baseHealth}% ({(stoneBase ? "камень" : "дерево")})")}\nШкаф: дерево {woodInCupboard}, камень {stoneInCupboard}\nКаждые 30 сек. база требует 10 ед. своего материала.{quest}";
     }
 }
 
