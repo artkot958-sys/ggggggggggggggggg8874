@@ -17,7 +17,9 @@ public partial class Game : Node3D
     private readonly Dictionary<(long, long), Node3D> chunks = new();
     private Node3D terrainRoot = null!;
     private FastNoiseLite terrainNoise = null!, reliefNoise = null!;
-    private StandardMaterial3D barkMaterial = null!;
+    private StandardMaterial3D barkMaterial = null!, stoneMaterial = null!, leafMaterial = null!, plankMaterial = null!, rustMaterial = null!;
+    private ShaderMaterial terrainMaterial = null!;
+    private Node3D landmark = null!;
     private PanelContainer mapPanel = null!;
     private TextureRect mapImage = null!;
     private Control mapMarker = null!;
@@ -44,6 +46,7 @@ public partial class Game : Node3D
         MakeWorld();
         MakePlayer();
         UpdateChunks();
+        MakeLandmark();
         for (int i = 0; i < 5; i++) SpawnCreature(RandomPosition(15, 38));
         MakeUi();
         Equip("камень");
@@ -78,7 +81,12 @@ public partial class Game : Node3D
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, -30, 0), LightEnergy = 1.1f });
         terrainNoise = new FastNoiseLite { Seed = 173, Frequency = .0000035f };
         reliefNoise = new FastNoiseLite { Seed = 472, Frequency = .002f };
-        barkMaterial = MakeBarkMaterial();
+        barkMaterial = Textured("bark"); stoneMaterial = Textured("stone");
+        leafMaterial = Textured("leaves"); plankMaterial = Textured("planks"); rustMaterial = Textured("rust");
+        terrainMaterial = new ShaderMaterial { Shader = GD.Load<Shader>("res://Assets/terrain.gdshader") };
+        terrainMaterial.SetShaderParameter("grass_tex", GD.Load<Texture2D>("res://Assets/grass.png"));
+        terrainMaterial.SetShaderParameter("sand_tex", GD.Load<Texture2D>("res://Assets/sand.png"));
+        terrainMaterial.SetShaderParameter("snow_tex", GD.Load<Texture2D>("res://Assets/snow.png"));
         terrainRoot = new Node3D(); AddChild(terrainRoot);
 
     }
@@ -131,20 +139,20 @@ public partial class Game : Node3D
         float a = GridHeight(gx, gz), b = GridHeight(gx, gz + TileSize), c = GridHeight(gx + TileSize, gz), d = GridHeight(gx + TileSize, gz + TileSize);
         return u + v <= 1 ? a + u * (c - a) + v * (b - a) : d + (1 - u) * (b - d) + (1 - v) * (c - d);
     }
-    private static StandardMaterial3D MakeBarkMaterial()
+    private static StandardMaterial3D Textured(string name) => new()
     {
-        var image = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
-        var rng = new Random(91);
-        for (int x = 0; x < 64; x++)
-        {
-            float stripe = (float)rng.NextDouble() * .18f;
-            for (int y = 0; y < 64; y++)
-            {
-                float value = stripe + (float)rng.NextDouble() * .045f + (y % 17 == 0 ? .07f : 0);
-                image.SetPixel(x, y, new Color(.26f + value, .16f + value * .7f, .09f + value * .45f));
-            }
-        }
-        return new StandardMaterial3D { AlbedoTexture = ImageTexture.CreateFromImage(image), Roughness = 1 };
+        AlbedoTexture = GD.Load<Texture2D>($"res://Assets/{name}.png"),
+        Roughness = 1,
+        TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmaps
+    };
+    private void MakeLandmark()
+    {
+        // A small original derelict structure lets the player see the metal material at spawn.
+        landmark = new Node3D { Position = new Vector3(35, SurfaceHeight(35, -35), -35) }; AddChild(landmark);
+        var slab = Box(landmark, new Vector3(0, .1f, 0), new Vector3(7, .2f, 6), Colors.White, true); slab.MaterialOverride = stoneMaterial;
+        var wall = Box(landmark, new Vector3(0, 1.7f, -2.8f), new Vector3(7, 3.2f, .25f), Colors.White, true); wall.MaterialOverride = rustMaterial;
+        var left = Box(landmark, new Vector3(-3.35f, 1.7f, 0), new Vector3(.25f, 3.2f, 6), Colors.White, true); left.MaterialOverride = rustMaterial;
+        var roof = Box(landmark, new Vector3(0, 3.4f, 0), new Vector3(7.2f, .2f, 6.2f), Colors.White, true); roof.MaterialOverride = rustMaterial;
     }
     private void MakeTree(Node3D root, Random rnd, bool conifer)
     {
@@ -156,7 +164,7 @@ public partial class Game : Node3D
         {
             for (int i = 0; i < 4; i++)
             {
-                var crown = new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0, BottomRadius = 1.8f - i * .25f, Height = 2.5f, RadialSegments = 9 }, Position = new Vector3(0, 3.1f + i * .8f, 0), MaterialOverride = Material(i % 2 == 0 ? new Color("345a36") : new Color("426b3d")) };
+                var crown = new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0, BottomRadius = 1.8f - i * .25f, Height = 2.5f, RadialSegments = 9 }, Position = new Vector3(0, 3.1f + i * .8f, 0), MaterialOverride = leafMaterial };
                 root.AddChild(crown);
             }
         }
@@ -166,6 +174,7 @@ public partial class Game : Node3D
             {
                 float angle = i * 2.4f, radius = i == 0 ? 0 : 1.2f;
                 var leaves = Sphere(root, new Vector3(Mathf.Cos(angle) * radius, 4.2f + (i % 3) * .45f, Mathf.Sin(angle) * radius), 1.15f, i % 2 == 0 ? new Color("426b39") : new Color("567a42"));
+                leaves.MaterialOverride = leafMaterial;
                 leaves.Scale = new Vector3(1.1f, .85f, 1.1f);
             }
             for (int i = 0; i < 3; i++)
@@ -195,7 +204,7 @@ public partial class Game : Node3D
         void Vertex(int x, int z)
         {
             double wx = cx * ChunkSize + x, wz = cz * ChunkSize + z;
-            surface.SetNormal(Vector3.Up); surface.SetColor(WorldColor(wx, wz));
+            surface.SetNormal(Vector3.Up); surface.SetColor(WorldColor(wx, wz)); surface.SetUV(new Vector2(x / 6f, z / 6f));
             surface.AddVertex(new Vector3(x, GridHeight(wx, wz), z));
         }
         for (int x = 0; x < ChunkSize; x += TileSize) for (int z = 0; z < ChunkSize; z += TileSize)
@@ -205,7 +214,7 @@ public partial class Game : Node3D
             Vertex(x + TileSize, z); Vertex(x + TileSize, z + TileSize); Vertex(x, z + TileSize);
         }
         var mesh = surface.Commit();
-        var land = new MeshInstance3D { Mesh = mesh, MaterialOverride = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 1 } };
+        var land = new MeshInstance3D { Mesh = mesh, MaterialOverride = terrainMaterial };
         chunk.AddChild(land);
         AddCollider(chunk, mesh.CreateTrimeshShape(), Vector3.Zero);
         var rnd = new Random(unchecked((int)(cx * 73856093 ^ cz * 19349663 ^ 173)));
@@ -223,7 +232,7 @@ public partial class Game : Node3D
             }
             else if (type == 1)
             {
-                var model = Sphere(resource, new Vector3(0, .55f, 0), .8f, new Color("8c908b")); model.Scale = new Vector3(1.2f, .7f, 1);
+                var model = Sphere(resource, new Vector3(0, .55f, 0), .8f, new Color("8c908b")); model.Scale = new Vector3(1.2f, .7f, 1); model.MaterialOverride = stoneMaterial;
                 AddCollider(resource, new SphereShape3D { Radius = .8f }, new Vector3(0, .55f, 0));
             }
             else
@@ -260,6 +269,7 @@ public partial class Game : Node3D
         player.Position -= shift;
         foreach (var chunk in chunks.Values) chunk.Position -= shift;
         if (baseNode != null) baseNode.Position -= shift;
+        if (landmark != null) landmark.Position -= shift;
         foreach (var creature in creatures) creature.Position -= shift;
     }
     private Vector3 RandomPosition(float minDistance, float maxDistance)
@@ -384,7 +394,7 @@ public partial class Game : Node3D
         if (item == "камень")
         {
             var rock = Sphere(heldModel, Vector3.Zero, .18f, new Color("8d8b7d"));
-            rock.Scale = new Vector3(1.25f, .75f, .9f);
+            rock.Scale = new Vector3(1.25f, .75f, .9f); rock.MaterialOverride = stoneMaterial;
             Box(heldModel, new Vector3(.03f, .1f, -.12f), new Vector3(.12f, .025f, .04f), new Color("b5b4a6"));
         }
         else
@@ -625,6 +635,7 @@ public partial class Game : Node3D
         Box(baseNode, new Vector3(1.65f, 1.6f, 2.4f), new Vector3(1.7f, 3, .2f), color, true);
         Box(baseNode, new Vector3(0, 3.15f, 0), new Vector3(5, .25f, 5), color, true);
         Box(baseNode, new Vector3(-1.7f, .7f, -1.7f), new Vector3(.8f, 1.4f, .8f), new Color("5b4433"));
+        foreach (Node node in baseNode.GetChildren()) if (node is MeshInstance3D part) part.MaterialOverride = stoneBase ? stoneMaterial : plankMaterial;
     }
     private void UpgradeBase()
     {
