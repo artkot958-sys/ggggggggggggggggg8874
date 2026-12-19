@@ -9,6 +9,12 @@ public partial class Game : Node3D
     private Camera3D camera = null!;
     private Label hud = null!, message = null!, crosshair = null!;
     private Node3D? baseNode;
+    private Node3D heldModel = null!;
+    private PanelContainer inventoryPanel = null!;
+    private GridContainer inventoryGrid = null!;
+    private bool inventoryOpen;
+    private string equipped = "камень";
+    private readonly Dictionary<string, Texture2D> icons = new();
     private readonly Random random = new(42);
     private readonly List<Creature> creatures = new();
     private readonly Dictionary<string, int> bag = new() { ["wood"] = 0, ["stone"] = 0, ["cloth"] = 0 };
@@ -22,6 +28,7 @@ public partial class Game : Node3D
         MakeWorld();
         MakePlayer();
         MakeUi();
+        Equip("камень");
         Input.MouseMode = Input.MouseModeEnum.Captured;
         Say("Добро пожаловать! Бейте деревья и камни левой кнопкой мыши.", 7);
     }
@@ -100,6 +107,8 @@ public partial class Game : Node3D
         player.AddChild(new CollisionShape3D { Shape = new CapsuleShape3D { Radius = .35f, Height = 1.8f } });
         camera = new Camera3D { Position = new Vector3(0, .65f, 0), Current = true };
         player.AddChild(camera);
+        heldModel = new Node3D { Position = new Vector3(.42f, -.38f, -.75f), RotationDegrees = new Vector3(0, 0, -20) };
+        camera.AddChild(heldModel);
     }
     private void MakeUi()
     {
@@ -112,14 +121,124 @@ public partial class Game : Node3D
         crosshair.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.Center);
         crosshair.Position = new Vector2(-10, -20);
         crosshair.AddThemeFontSizeOverride("font_size", 28); canvas.AddChild(crosshair);
-        var controls = new Label { Text = "WASD — движение  |  пробел — прыжок  |  ЛКМ — добыча / атака  |  Esc — курсор\n1 — топор   2 — кирка   3 — копьё   4 — верстак   5 — база   6 — улучшить базу\n7 — положить ресурсы в шкаф   8 — поесть (ткань)   R — вернуться к базе" };
+        var controls = new Label { Text = "WASD — движение  |  пробел — прыжок  |  ЛКМ — добыча / атака  |  Tab — инвентарь  |  Esc — курсор\n1 — топор   2 — кирка   3 — копьё   4 — верстак   5 — база   6 — улучшить базу\n7 — шкаф   8 — поесть (ткань)   Q — камень   R — вернуться к базе" };
         controls.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomLeft);
         controls.Position = new Vector2(18, -95);
         controls.AddThemeFontSizeOverride("font_size", 16); canvas.AddChild(controls);
+        MakeInventory(canvas);
         RefreshHud();
+    }
+    private void MakeInventory(CanvasLayer canvas)
+    {
+        inventoryPanel = new PanelContainer { Visible = false };
+        inventoryPanel.SetAnchorsPreset(Control.LayoutPreset.Center);
+        inventoryPanel.OffsetLeft = -350; inventoryPanel.OffsetTop = -235;
+        inventoryPanel.OffsetRight = 350; inventoryPanel.OffsetBottom = 235;
+        var background = new StyleBoxFlat { BgColor = new Color(.08f, .1f, .09f, .96f), BorderColor = new Color(.43f, .47f, .34f), BorderWidthLeft = 2, BorderWidthRight = 2, BorderWidthTop = 2, BorderWidthBottom = 2, ContentMarginLeft = 20, ContentMarginRight = 20, ContentMarginTop = 15, ContentMarginBottom = 15 };
+        inventoryPanel.AddThemeStyleboxOverride("panel", background);
+        canvas.AddChild(inventoryPanel);
+        var column = new VBoxContainer(); inventoryPanel.AddChild(column);
+        var title = new Label { Text = "ИНВЕНТАРЬ", HorizontalAlignment = HorizontalAlignment.Center };
+        title.AddThemeFontSizeOverride("font_size", 28); column.AddChild(title);
+        column.AddChild(new Label { Text = "Щёлкните по инструменту, чтобы взять его в руки. Tab или Esc — закрыть." });
+        inventoryGrid = new GridContainer { Columns = 4, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        inventoryGrid.AddThemeConstantOverride("h_separation", 10);
+        inventoryGrid.AddThemeConstantOverride("v_separation", 10);
+        column.AddChild(inventoryGrid);
+        column.AddChild(new Label { Text = "Инвентарь не останавливает игру. При гибели ресурсы теряются." });
+        foreach (var item in new[] { "камень-инструмент", "топор", "кирка", "копьё", "дерево", "камень", "ткань" }) icons[item] = CreateIcon(item);
+    }
+    private void SetInventory(bool open)
+    {
+        inventoryOpen = open;
+        inventoryPanel.Visible = open;
+        Input.MouseMode = open ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        if (open) RefreshInventory();
+    }
+    private void RefreshInventory()
+    {
+        foreach (Node node in inventoryGrid.GetChildren()) { inventoryGrid.RemoveChild(node); node.QueueFree(); }
+        AddSlot("камень-инструмент", "Камень", "камень", true, "");
+        AddSlot("топор", "Топор", "топор", axe, "");
+        AddSlot("кирка", "Кирка", "кирка", pickaxe, "");
+        AddSlot("копьё", "Копьё", "копьё", spear, "");
+        AddSlot("дерево", "Дерево", "", true, bag["wood"].ToString());
+        AddSlot("камень", "Камень", "", true, bag["stone"].ToString());
+        AddSlot("ткань", "Ткань", "", true, bag["cloth"].ToString());
+    }
+    private void AddSlot(string icon, string title, string tool, bool unlocked, string count)
+    {
+        var button = new Button { CustomMinimumSize = new Vector2(145, 140), Text = title + (unlocked ? (count == "" ? "" : $"  ×{count}") : "\nне создано") + (tool != "" && equipped == tool && unlocked ? "\nВ РУКАХ" : ""), Icon = icons[icon], ExpandIcon = true, IconAlignment = HorizontalAlignment.Center, VerticalIconAlignment = VerticalAlignment.Top, Disabled = !unlocked || tool == "", FocusMode = Control.FocusModeEnum.None };
+        if (tool != "" && unlocked) button.Pressed += () => { Equip(tool); RefreshInventory(); };
+        inventoryGrid.AddChild(button);
+    }
+    // Small original pixel-art icons, generated in memory; no external assets are used.
+    private static Texture2D CreateIcon(string name)
+    {
+        var image = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
+        image.Fill(new Color(0, 0, 0, 0));
+        void Dot(int x, int y, Color color, int radius = 1)
+        {
+            for (int dx = -radius; dx <= radius; dx++) for (int dy = -radius; dy <= radius; dy++)
+                if (x + dx >= 0 && x + dx < 64 && y + dy >= 0 && y + dy < 64) image.SetPixel(x + dx, y + dy, color);
+        }
+        void Line(int x1, int y1, int x2, int y2, Color color, int width)
+        {
+            int n = Math.Max(Math.Abs(x2 - x1), Math.Abs(y2 - y1));
+            for (int i = 0; i <= n; i++) { float t = n == 0 ? 0 : (float)i / n; Dot((int)Mathf.Lerp(x1, x2, t), (int)Mathf.Lerp(y1, y2, t), color, width); }
+        }
+        Color wood = new("90663f"), stone = new("a9aaa0"), dark = new("62533f"), cloth = new("c3bd8d");
+        if (name == "топор" || name == "кирка" || name == "копьё")
+        {
+            Line(18, 53, 43, 13, wood, 3);
+            if (name == "топор") { Line(31, 21, 49, 31, stone, 5); Line(31, 21, 30, 30, stone, 3); }
+            if (name == "кирка") { Line(27, 16, 50, 29, stone, 3); Line(24, 20, 27, 16, stone, 2); }
+            if (name == "копьё") Line(43, 13, 51, 4, stone, 3);
+            Line(34, 26, 41, 30, cloth, 1);
+        }
+        else if (name == "дерево") { Line(15, 49, 48, 15, wood, 7); Line(18, 48, 49, 17, dark, 1); }
+        else if (name == "ткань") { for (int y = 15; y < 50; y++) for (int x = 13; x < 52; x++) Dot(x, y, (x + y) % 7 == 0 ? dark : cloth, 0); }
+        else { for (int y = 12; y < 52; y++) for (int x = 10; x < 54; x++) if ((x-32)*(x-32)*4 + (y-32)*(y-32)*5 < 1800) Dot(x, y, (x * 7 + y * 13) % 11 < 3 ? dark : stone, 0); }
+        return ImageTexture.CreateFromImage(image);
+    }
+    private void Equip(string item)
+    {
+        equipped = item;
+        foreach (Node child in heldModel.GetChildren()) { heldModel.RemoveChild(child); child.QueueFree(); }
+        // Low-poly models with layered materials suggest wood grain, stone and cloth bindings.
+        if (item == "камень")
+        {
+            var rock = Sphere(heldModel, Vector3.Zero, .18f, new Color("8d8b7d"));
+            rock.Scale = new Vector3(1.25f, .75f, .9f);
+            Box(heldModel, new Vector3(.03f, .1f, -.12f), new Vector3(.12f, .025f, .04f), new Color("b5b4a6"));
+        }
+        else
+        {
+            float length = item == "копьё" ? .9f : .55f;
+            Box(heldModel, Vector3.Zero, new Vector3(.055f, length, .055f), new Color("825633"));
+            Box(heldModel, new Vector3(.03f, 0, -.03f), new Vector3(.01f, length * .8f, .01f), new Color("b18b59"));
+            if (item == "топор") Box(heldModel, new Vector3(.07f, .23f, 0), new Vector3(.26f, .16f, .09f), new Color("a1a19a"));
+            if (item == "кирка") Box(heldModel, new Vector3(0, .25f, 0), new Vector3(.38f, .07f, .08f), new Color("aaa9a1"));
+            if (item == "копьё") { var tip = Sphere(heldModel, new Vector3(0, .49f, 0), .09f, new Color("aaa9a1")); tip.Scale = new Vector3(.55f, 1.8f, .4f); }
+            Box(heldModel, new Vector3(0, item == "копьё" ? .36f : .19f, -.035f), new Vector3(.075f, .06f, .02f), new Color("c5b99b"));
+        }
+        if (hud != null) RefreshHud();
+    }
+    public override void _Input(InputEvent e)
+    {
+        if (e is InputEventKey key && key.Pressed && !key.Echo && key.Keycode == Key.Tab)
+        {
+            SetInventory(!inventoryOpen);
+            GetViewport().SetInputAsHandled();
+        }
     }
     public override void _UnhandledInput(InputEvent e)
     {
+        if (inventoryOpen)
+        {
+            if (e is InputEventKey closeKey && closeKey.Pressed && closeKey.Keycode == Key.Escape) SetInventory(false);
+            return;
+        }
         if (e is InputEventMouseMotion motion && Input.MouseMode == Input.MouseModeEnum.Captured)
         {
             player.RotateY(-motion.Relative.X * .0025f);
@@ -143,6 +262,7 @@ public partial class Game : Node3D
             case Key.Key6: UpgradeBase(); break;
             case Key.Key7: Store(); break;
             case Key.Key8: Eat(); break;
+            case Key.Q: Equip("камень"); break;
             case Key.R: if (baseNode != null) { player.GlobalPosition = baseNode.GlobalPosition + new Vector3(0, 1.1f, 5); Say("Вы вернулись к базе."); } break;
         }
         RefreshHud();
@@ -198,7 +318,7 @@ public partial class Game : Node3D
         Node? target = collider?.GetParent();
         if (target is ResourceNode resource)
         {
-            int amount = resource.Kind switch { "дерево" => axe ? 20 : 10, "камень" => pickaxe ? 20 : 10, _ => 15 };
+            int amount = resource.Kind switch { "дерево" => equipped == "топор" ? 20 : 10, "камень" => equipped == "кирка" ? 20 : 10, _ => 15 };
             string item = resource.Kind switch { "дерево" => "wood", "камень" => "stone", _ => "cloth" };
             bag[item] += amount; resource.Hits--;
             Say($"Добыто: {resource.Kind} +{amount}");
@@ -206,7 +326,7 @@ public partial class Game : Node3D
         }
         else if (target is Creature creature)
         {
-            creature.Hp -= spear ? 35 : 15;
+            creature.Hp -= equipped == "копьё" ? 35 : 15;
             Say($"Попадание! Здоровье зверя: {Math.Max(0, creature.Hp)}");
             if (creature.Hp <= 0) { creatures.Remove(creature); creature.QueueFree(); food = Math.Min(100, food + 25); Say("Зверь побеждён: сытость +25."); }
         }
@@ -219,10 +339,11 @@ public partial class Game : Node3D
     }
     private void Craft(string name, int wood, int stone)
     {
-        if (name == "топор" && axe || name == "кирка" && pickaxe || name == "копьё" && spear) { Say("Уже создано."); return; }
+        if (name == "топор" && axe || name == "кирка" && pickaxe || name == "копьё" && spear) { Equip(name); return; }
         if (!Pay(wood, stone)) return;
         if (name == "топор") axe = true; else if (name == "кирка") pickaxe = true; else spear = true;
-        Say($"Создано: {name}. Используется автоматически.");
+        Equip(name);
+        Say($"Создано и выбрано: {name}.");
     }
     private bool NearBase() => baseNode != null && player.GlobalPosition.DistanceTo(baseNode.GlobalPosition) < 8;
     private void CraftBench()
@@ -314,7 +435,8 @@ public partial class Game : Node3D
     private void Say(string text, double seconds = 3) { message.Text = text; messageTimer = seconds; }
     private void RefreshHud()
     {
-        hud.Text = $"ДИКИЙ ОСТРОВ — черновик\nЗдоровье: {health}   Сытость: {food}\nДерево: {bag["wood"]}   Камень: {bag["stone"]}   Ткань: {bag["cloth"]}\nИнструменты: {(axe ? "топор " : "")}{(pickaxe ? "кирка " : "")}{(spear ? "копьё" : "камень")}\nВерстак: {bench}   База: {(baseNode == null ? "нет" : $"{baseHealth}% ({(stoneBase ? "камень" : "дерево")})")}\nШкаф: дерево {woodInCupboard}, камень {stoneInCupboard}\nКаждые 30 сек. база требует 10 ед. своего материала.";
+        if (inventoryOpen) RefreshInventory();
+        hud.Text = $"ДИКИЙ ОСТРОВ — черновик\nЗдоровье: {health}   Сытость: {food}\nДерево: {bag["wood"]}   Камень: {bag["stone"]}   Ткань: {bag["cloth"]}\nВ руках: {equipped}\nВерстак: {bench}   База: {(baseNode == null ? "нет" : $"{baseHealth}% ({(stoneBase ? "камень" : "дерево")})")}\nШкаф: дерево {woodInCupboard}, камень {stoneInCupboard}\nКаждые 30 сек. база требует 10 ед. своего материала.";
     }
 }
 
