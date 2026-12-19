@@ -45,8 +45,9 @@ jobs:
       - name: Test game startup
         shell: pwsh
         run: |
-          $log = Join-Path $pwd 'startup.log'
-          $proc = Start-Process -FilePath "$pwd/build/DikiyOstrov.exe" -ArgumentList @('--headless', '--verbose', '--quit-after', '100', '--log-file', $log) -PassThru
+          $env:WILD_ISLAND_MOVEMENT_TEST = '1'
+          $log = Join-Path $pwd 'startup.log' 
+          $proc = Start-Process -FilePath "$pwd/build/DikiyOstrov.exe" -ArgumentList @('--headless', '--verbose', '--fixed-fps', '60', '--quit-after', '240', '--log-file', $log) -PassThru
           if (-not $proc.WaitForExit(30000)) { $proc.Kill(); Write-Output '::error::Game process timed out'; exit 1 }
           if ($proc.ExitCode -ne 0) {
             Write-Output "::error::Game exited with $($proc.ExitCode)"
@@ -56,6 +57,7 @@ jobs:
           if (Test-Path $log) {
             $lines = Get-Content $log
             $lines
+            if (-not ($lines | Select-String -SimpleMatch 'MOVEMENT_TEST_PASSED')) { Write-Output '::error::Movement test did not complete'; exit 1 }
             $errors = $lines | Where-Object { $_ -match 'SCRIPT ERROR|Unhandled exception|ERROR:' }
             if ($errors) { $errors | ForEach-Object { Write-Output "::error::$_" }; exit 1 }
           }
@@ -70,7 +72,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create prototype-windows-a2743a64-v5-landscape dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
+          gh release create prototype-windows-a2743a64-v6-movement-fix dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:

@@ -35,6 +35,9 @@ public partial class Game : Node3D
     private bool axe, pickaxe, spear, stoneBase;
     private double upkeepTimer, hungerTimer, messageTimer, hitCooldown;
     private float pitch;
+    private readonly bool movementTest = OS.GetEnvironment("WILD_ISLAND_MOVEMENT_TEST") == "1";
+    private int movementTestTicks;
+    private float movementTestStartX;
 
     public override void _Ready()
     {
@@ -197,8 +200,9 @@ public partial class Game : Node3D
         }
         for (int x = 0; x < ChunkSize; x += TileSize) for (int z = 0; z < ChunkSize; z += TileSize)
         {
-            Vertex(x, z); Vertex(x, z + TileSize); Vertex(x + TileSize, z);
-            Vertex(x + TileSize, z); Vertex(x, z + TileSize); Vertex(x + TileSize, z + TileSize);
+            // Godot treats clockwise triangles as front-facing; the collision side must face up.
+            Vertex(x, z); Vertex(x + TileSize, z); Vertex(x, z + TileSize);
+            Vertex(x + TileSize, z); Vertex(x + TileSize, z + TileSize); Vertex(x, z + TileSize);
         }
         var mesh = surface.Commit();
         var land = new MeshInstance3D { Mesh = mesh, MaterialOverride = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 1 } };
@@ -498,6 +502,16 @@ public partial class Game : Node3D
             if (Input.IsPhysicalKeyPressed(Key.A)) input.X -= 1;
             if (Input.IsPhysicalKeyPressed(Key.D)) input.X += 1;
         }
+        if (movementTest)
+        {
+            movementTestTicks++;
+            if (movementTestTicks == 45)
+            {
+                if (!player.IsOnFloor()) { GD.PrintErr("MOVEMENT_TEST_FAILED: player is not on ground"); GetTree().Quit(1); }
+                movementTestStartX = player.Position.X;
+            }
+            if (movementTestTicks > 45 && movementTestTicks <= 100) input.X = 1;
+        }
         input = input.Normalized();
         Vector3 direction = player.Transform.Basis * new Vector3(input.X, 0, input.Y);
         Vector3 velocity = player.Velocity;
@@ -505,7 +519,16 @@ public partial class Game : Node3D
         velocity.Y -= 20 * (float)delta;
         if (Input.IsPhysicalKeyPressed(Key.Space) && player.IsOnFloor() && Input.MouseMode == Input.MouseModeEnum.Captured) velocity.Y = 7;
         player.Velocity = velocity; player.MoveAndSlide();
-        if (player.GlobalPosition.Y < -100) player.GlobalPosition = new Vector3(0, SurfaceHeight(originX, originZ) + 3, 0);
+        if (movementTest && movementTestTicks == 105)
+        {
+            if (player.Position.X - movementTestStartX < 2 || !player.IsOnFloor())
+            {
+                GD.PrintErr($"MOVEMENT_TEST_FAILED: displacement={player.Position.X - movementTestStartX}, grounded={player.IsOnFloor()}");
+                GetTree().Quit(1);
+            }
+            else { GD.Print("MOVEMENT_TEST_PASSED"); GetTree().Quit(0); }
+        }
+        if (player.GlobalPosition.Y < SurfaceHeight(originX + player.Position.X, originZ + player.Position.Z) - 8) player.GlobalPosition = new Vector3(player.Position.X, SurfaceHeight(originX + player.Position.X, originZ + player.Position.Z) + 3, player.Position.Z);
         double absoluteX = originX + player.Position.X, absoluteZ = originZ + player.Position.Z;
         if (Math.Abs(absoluteX) > WorldWidth / 2 || Math.Abs(absoluteZ) > WorldHeight / 2)
             player.Position = new Vector3((float)(Math.Clamp(absoluteX, -WorldWidth / 2, WorldWidth / 2) - originX), player.Position.Y, (float)(Math.Clamp(absoluteZ, -WorldHeight / 2, WorldHeight / 2) - originZ));
