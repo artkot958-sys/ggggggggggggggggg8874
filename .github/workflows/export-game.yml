@@ -7,6 +7,7 @@ on:
       - 'Main.tscn'
       - 'project.godot'
       - 'WildIsland.csproj'
+      - 'WildIsland.sln'
       - 'export_presets.cfg'
       - '.github/workflows/export-game.yml'
 permissions:
@@ -41,15 +42,18 @@ jobs:
           New-Item -ItemType Directory -Force build | Out-Null
           & $godot --headless --path . --export-release 'Windows Desktop' build/DikiyOstrov.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Diagnose game startup
+      - name: Test game startup
         shell: pwsh
         run: |
           $log = Join-Path $pwd 'startup.log'
           $proc = Start-Process -FilePath "$pwd/build/DikiyOstrov.exe" -ArgumentList @('--headless', '--verbose', '--quit-after', '100', '--log-file', $log) -PassThru
-          if (-not $proc.WaitForExit(30000)) { $proc.Kill(); Write-Output '::error::Game process timed out' }
-          Write-Output "::error::ExitCode $($proc.ExitCode)"
-          if (Test-Path $log) { Get-Content $log | Select-Object -Last 50 | ForEach-Object { Write-Output "::error::$_" } } else { Write-Output '::error::No game log created' }
-          exit 1
+          if (-not $proc.WaitForExit(30000)) { $proc.Kill(); Write-Output '::error::Game process timed out'; exit 1 }
+          if ($proc.ExitCode -ne 0) {
+            Write-Output "::error::Game exited with $($proc.ExitCode)"
+            if (Test-Path $log) { Get-Content $log | Select-Object -Last 30 | ForEach-Object { Write-Output "::error::$_" } }
+            exit 1
+          }
+          if (Test-Path $log) { Get-Content $log }
       - name: Create Windows installer
         shell: pwsh
         run: |
@@ -61,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create prototype-windows-a2743a64 dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
+          gh release create prototype-windows-a2743a64-v2 dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
