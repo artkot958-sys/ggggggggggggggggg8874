@@ -53,7 +53,12 @@ jobs:
             if (Test-Path $log) { Get-Content $log | Select-Object -Last 30 | ForEach-Object { Write-Output "::error::$_" } }
             exit 1
           }
-          if (Test-Path $log) { Get-Content $log }
+          if (Test-Path $log) {
+            $lines = Get-Content $log
+            $lines
+            $errors = $lines | Where-Object { $_ -match 'SCRIPT ERROR|Unhandled exception|ERROR:' }
+            if ($errors) { $errors | ForEach-Object { Write-Output "::error::$_" }; exit 1 }
+          }
       - name: Create Windows installer
         shell: pwsh
         run: |
@@ -65,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create prototype-windows-a2743a64-v4-map dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
+          gh release create prototype-windows-a2743a64-v5-landscape dist/DikiyOstrov-Setup.exe --target "${{ github.sha }}" --title "Дикий остров — прототип для Windows" --notes "Установщик раннего прототипа."
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:

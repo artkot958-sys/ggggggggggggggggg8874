@@ -12,12 +12,12 @@ public partial class Game : Node3D
     private Node3D heldModel = null!;
     // World coordinates remain in doubles; visible geometry is kept near the origin.
     private const double WorldWidth = 4_000_000, WorldHeight = 3_200_000;
-    private const int ChunkSize = 400, TileSize = 50;
+    private const int ChunkSize = 400, TileSize = 25;
     private double originX, originZ;
     private readonly Dictionary<(long, long), Node3D> chunks = new();
     private Node3D terrainRoot = null!;
-    private MeshInstance3D ground = null!;
-    private FastNoiseLite terrainNoise = null!;
+    private FastNoiseLite terrainNoise = null!, reliefNoise = null!;
+    private StandardMaterial3D barkMaterial = null!;
     private PanelContainer mapPanel = null!;
     private TextureRect mapImage = null!;
     private Control mapMarker = null!;
@@ -73,33 +73,105 @@ public partial class Game : Node3D
         environment.Environment = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("87b8ce"), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 0.7f };
         AddChild(environment);
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, -30, 0), LightEnergy = 1.1f });
-        terrainNoise = new FastNoiseLite { Seed = 173, Frequency = .000035f };
+        terrainNoise = new FastNoiseLite { Seed = 173, Frequency = .0000035f };
+        reliefNoise = new FastNoiseLite { Seed = 472, Frequency = .002f };
+        barkMaterial = MakeBarkMaterial();
         terrainRoot = new Node3D(); AddChild(terrainRoot);
-        ground = Box(this, new Vector3(0, -.6f, 0), new Vector3(5000, 1, 5000), new Color("66834b"), true);
-        // The collider is invisible; streamed surface tiles provide the visible colors.
-        ground.Visible = false;
+
     }
-    // Island proportions and color bands are inspired by the reference, not an exact copy.
+    // Smoothed irregular coast and branching waterways follow the marked reference approximately.
     private float LandValue(double x, double z)
     {
         double nx = x / (WorldWidth / 2), nz = z / (WorldHeight / 2);
-        double ell = 1 - Math.Pow(Math.Abs(nx), 2.5) - Math.Pow(Math.Abs(nz), 2.7);
-        float noise = terrainNoise.GetNoise2D((float)x, (float)z);
-        double coast = ell + noise * .20;
-        // Two winding channels, bounded to the southern interior.
-        if (nz > .03 && nz < .88 && Math.Abs(nx - .30 * Math.Sin(nz * 5.5) + .05) < .018) coast = -0.12;
+        double center = .025 * Math.Sin(nz * 5);
+        double halfWidth = .75 - .22 * Math.Pow(Math.Abs(nz), 2) + .075 * Math.Sin(nz * 8 + 1.4) + .035 * Math.Sin(nz * 17);
+        double coast = Math.Min(halfWidth - Math.Abs(nx - center), .92 - Math.Abs(nz));
+        coast += terrainNoise.GetNoise2D((float)x, (float)z) * .022;
         return (float)coast;
+    }
+    private bool IsWater(double x, double z)
+    {
+        if (LandValue(x, z) < 0) return true;
+        double nx = x / (WorldWidth / 2), nz = z / (WorldHeight / 2);
+        double river1 = -.03 + .12 * Math.Sin(nz * 5.4) - .08 * nz;
+        double river2 = .30 + .06 * Math.Sin(nz * 7 + 1.5);
+        bool main = nz > -.86 && nz < .94 && Math.Abs(nx - river1) < .012;
+        bool branch = nz > -.33 && nz < .97 && Math.Abs(nx - river2) < .010;
+        bool tributary = nz > -.85 && nz < -.34 && Math.Abs(nx - (-.30 - .55 * (nz + .85))) < .012;
+        bool southBranch = nz > .15 && nz < .90 && Math.Abs(nx - (-.15 - .36 * (nz - .15))) < .010;
+        bool lakeNorth = Math.Pow((nx - .32) / .11, 2) + Math.Pow((nz + .60) / .07, 2) < 1;
+        bool lakeCenter = Math.Pow((nx - .19) / .035, 2) + Math.Pow((nz + .12) / .035, 2) < 1;
+        bool lakeSouth = Math.Pow((nx - .29) / .04, 2) + Math.Pow((nz - .71) / .035, 2) < 1;
+        return main || branch || tributary || southBranch || lakeNorth || lakeCenter || lakeSouth;
     }
     private Color WorldColor(double x, double z)
     {
-        float land = LandValue(x, z);
-        if (land < 0) return new Color("275b68");
-        if (land < .045f) return new Color("b4a77c");
         double north = z / (WorldHeight / 2);
+        float land = LandValue(x, z);
+        bool water = IsWater(x, z);
+        if (water) return north < -.43 && land > 0 ? new Color("b8d8df") : new Color("306879");
+        if (land < .025f) return new Color("c4b58b");
         float noise = terrainNoise.GetNoise2D((float)x + 70000, (float)z - 40000);
-        if (north < -.40 + noise * .12) return new Color("d9e1df");
+        if (north < -.42 + noise * .10) return new Color("d9e1df");
         if (north > .43 + noise * .08) return new Color("b1a982");
-        return noise > .15f ? new Color("718449") : new Color("607743");
+        return noise > .12f ? new Color("758a50") : new Color("607743");
+    }
+    private float GridHeight(double x, double z)
+    {
+        return reliefNoise.GetNoise2D((float)x, (float)z) * 22f + reliefNoise.GetNoise2D((float)x * 2.2f + 15000, (float)z * 2.2f) * 4f;
+    }
+    // Match the triangle mesh exactly so objects do not float on slopes.
+    private float SurfaceHeight(double x, double z)
+    {
+        double gx = Math.Floor(x / TileSize) * TileSize, gz = Math.Floor(z / TileSize) * TileSize;
+        float u = (float)((x - gx) / TileSize), v = (float)((z - gz) / TileSize);
+        float a = GridHeight(gx, gz), b = GridHeight(gx, gz + TileSize), c = GridHeight(gx + TileSize, gz), d = GridHeight(gx + TileSize, gz + TileSize);
+        return u + v <= 1 ? a + u * (c - a) + v * (b - a) : d + (1 - u) * (b - d) + (1 - v) * (c - d);
+    }
+    private static StandardMaterial3D MakeBarkMaterial()
+    {
+        var image = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
+        var rng = new Random(91);
+        for (int x = 0; x < 64; x++)
+        {
+            float stripe = (float)rng.NextDouble() * .18f;
+            for (int y = 0; y < 64; y++)
+            {
+                float value = stripe + (float)rng.NextDouble() * .045f + (y % 17 == 0 ? .07f : 0);
+                image.SetPixel(x, y, new Color(.26f + value, .16f + value * .7f, .09f + value * .45f));
+            }
+        }
+        return new StandardMaterial3D { AlbedoTexture = ImageTexture.CreateFromImage(image), Roughness = 1 };
+    }
+    private void MakeTree(Node3D root, Random rnd, bool conifer)
+    {
+        float scale = .85f + (float)rnd.NextDouble() * .6f;
+        root.Scale = Vector3.One * scale;
+        var trunk = new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = .22f, BottomRadius = .42f, Height = 4.5f, RadialSegments = 8 }, Position = new Vector3(0, 2.25f, 0), MaterialOverride = barkMaterial };
+        root.AddChild(trunk);
+        if (conifer)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                var crown = new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0, BottomRadius = 1.8f - i * .25f, Height = 2.5f, RadialSegments = 9 }, Position = new Vector3(0, 3.1f + i * .8f, 0), MaterialOverride = Material(i % 2 == 0 ? new Color("345a36") : new Color("426b3d")) };
+                root.AddChild(crown);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < 7; i++)
+            {
+                float angle = i * 2.4f, radius = i == 0 ? 0 : 1.2f;
+                var leaves = Sphere(root, new Vector3(Mathf.Cos(angle) * radius, 4.2f + (i % 3) * .45f, Mathf.Sin(angle) * radius), 1.15f, i % 2 == 0 ? new Color("426b39") : new Color("567a42"));
+                leaves.Scale = new Vector3(1.1f, .85f, 1.1f);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                var branch = Box(root, new Vector3((i - 1) * .45f, 3.4f, 0), new Vector3(.17f, 1.2f, .17f), new Color("6c4b30"));
+                branch.RotationDegrees = new Vector3(0, i * 40, (i - 1) * -38);
+            }
+        }
+        AddCollider(root, new CylinderShape3D { Radius = .42f, Height = 4.5f }, new Vector3(0, 2.25f, 0));
     }
     private void UpdateChunks()
     {
@@ -115,25 +187,35 @@ public partial class Game : Node3D
     {
         var chunk = new Node3D { Position = new Vector3((float)(cx * ChunkSize - originX), 0, (float)(cz * ChunkSize - originZ)) };
         terrainRoot.AddChild(chunk); chunks[(cx, cz)] = chunk;
-        for (int x = 0; x < ChunkSize / TileSize; x++) for (int z = 0; z < ChunkSize / TileSize; z++)
+        // One mesh and one collision shape per chunk, rather than thousands of terrain nodes.
+        var surface = new SurfaceTool(); surface.Begin(Mesh.PrimitiveType.Triangles);
+        void Vertex(int x, int z)
         {
-            double wx = cx * ChunkSize + x * TileSize + TileSize / 2.0, wz = cz * ChunkSize + z * TileSize + TileSize / 2.0;
-            Box(chunk, new Vector3(x * TileSize + TileSize / 2f, -.04f, z * TileSize + TileSize / 2f), new Vector3(TileSize, .08f, TileSize), WorldColor(wx, wz));
+            double wx = cx * ChunkSize + x, wz = cz * ChunkSize + z;
+            surface.SetNormal(Vector3.Up); surface.SetColor(WorldColor(wx, wz));
+            surface.AddVertex(new Vector3(x, GridHeight(wx, wz), z));
         }
+        for (int x = 0; x < ChunkSize; x += TileSize) for (int z = 0; z < ChunkSize; z += TileSize)
+        {
+            Vertex(x, z); Vertex(x, z + TileSize); Vertex(x + TileSize, z);
+            Vertex(x + TileSize, z); Vertex(x, z + TileSize); Vertex(x + TileSize, z + TileSize);
+        }
+        var mesh = surface.Commit();
+        var land = new MeshInstance3D { Mesh = mesh, MaterialOverride = new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 1 } };
+        chunk.AddChild(land);
+        AddCollider(chunk, mesh.CreateTrimeshShape(), Vector3.Zero);
         var rnd = new Random(unchecked((int)(cx * 73856093 ^ cz * 19349663 ^ 173)));
-        for (int i = 0; i < 30; i++)
+        for (int i = 0; i < 90; i++)
         {
             float x = (float)rnd.NextDouble() * ChunkSize, z = (float)rnd.NextDouble() * ChunkSize;
             double wx = cx * ChunkSize + x, wz = cz * ChunkSize + z;
-            if (LandValue(wx, wz) < .03f || (wx * wx + wz * wz < 65)) continue;
+            if (LandValue(wx, wz) < .03f || IsWater(wx, wz) || (wx * wx + wz * wz < 65)) continue;
             int type = rnd.Next(3);
-            var resource = new ResourceNode(type == 0 ? "дерево" : type == 1 ? "камень" : "ткань", type == 2 ? 1 : 5, new Vector3(x, 0, z));
+            var resource = new ResourceNode(type == 0 ? "дерево" : type == 1 ? "камень" : "ткань", type == 2 ? 1 : 5, new Vector3(x, SurfaceHeight(wx, wz), z));
             chunk.AddChild(resource);
             if (type == 0)
             {
-                Box(resource, new Vector3(0, 1.5f, 0), new Vector3(.7f, 3, .7f), new Color("715039"));
-                Sphere(resource, new Vector3(0, 3.6f, 0), 1.7f, new Color("365d32"));
-                AddCollider(resource, new BoxShape3D { Size = new Vector3(1.1f, 3.4f, 1.1f) }, new Vector3(0, 1.7f, 0));
+                MakeTree(resource, rnd, rnd.Next(2) == 0);
             }
             else if (type == 1)
             {
@@ -146,6 +228,25 @@ public partial class Game : Node3D
                 AddCollider(resource, new BoxShape3D { Size = new Vector3(.8f, 1, .8f) }, new Vector3(0, .5f, 0));
             }
         }
+        for (int i = 0; i < 80; i++)
+        {
+            float x = (float)rnd.NextDouble() * ChunkSize, z = (float)rnd.NextDouble() * ChunkSize;
+            double wx = cx * ChunkSize + x, wz = cz * ChunkSize + z;
+            if (IsWater(wx, wz) || LandValue(wx, wz) < .03f) continue;
+            var plant = new Node3D { Position = new Vector3(x, SurfaceHeight(wx, wz), z) }; chunk.AddChild(plant);
+            if (i % 5 == 0)
+            {
+                for (int k = 0; k < 3; k++) Sphere(plant, new Vector3((k - 1) * .45f, .55f, (k % 2) * .3f), .55f, new Color("567744"));
+            }
+            else
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    var blade = Box(plant, new Vector3((k - 1) * .12f, .25f, 0), new Vector3(.055f, .5f, .035f), i % 3 == 0 ? new Color("b2a54f") : new Color("81994c"));
+                    blade.RotationDegrees = new Vector3(0, k * 45, (k - 1) * 18);
+                }
+            }
+        }
     }
     private void RebaseWorld()
     {
@@ -156,7 +257,6 @@ public partial class Game : Node3D
         foreach (var chunk in chunks.Values) chunk.Position -= shift;
         if (baseNode != null) baseNode.Position -= shift;
         foreach (var creature in creatures) creature.Position -= shift;
-        ground.Position = new Vector3(player.Position.X, -.6f, player.Position.Z);
     }
     private Vector3 RandomPosition(float minDistance, float maxDistance)
     {
@@ -172,7 +272,7 @@ public partial class Game : Node3D
     }
     private void MakePlayer()
     {
-        player = new CharacterBody3D { Position = new Vector3(0, 1.1f, 0) };
+        player = new CharacterBody3D { Position = new Vector3(0, SurfaceHeight(0, 0) + 2f, 0) };
         AddChild(player);
         player.AddChild(new CollisionShape3D { Shape = new CapsuleShape3D { Radius = .35f, Height = 1.8f } });
         camera = new Camera3D { Position = new Vector3(0, .65f, 0), Current = true };
@@ -405,7 +505,7 @@ public partial class Game : Node3D
         velocity.Y -= 20 * (float)delta;
         if (Input.IsPhysicalKeyPressed(Key.Space) && player.IsOnFloor() && Input.MouseMode == Input.MouseModeEnum.Captured) velocity.Y = 7;
         player.Velocity = velocity; player.MoveAndSlide();
-        if (player.GlobalPosition.Y < -10) player.GlobalPosition = new Vector3(0, 2, 0);
+        if (player.GlobalPosition.Y < -100) player.GlobalPosition = new Vector3(0, SurfaceHeight(originX, originZ) + 3, 0);
         double absoluteX = originX + player.Position.X, absoluteZ = originZ + player.Position.Z;
         if (Math.Abs(absoluteX) > WorldWidth / 2 || Math.Abs(absoluteZ) > WorldHeight / 2)
             player.Position = new Vector3((float)(Math.Clamp(absoluteX, -WorldWidth / 2, WorldWidth / 2) - originX), player.Position.Y, (float)(Math.Clamp(absoluteZ, -WorldHeight / 2, WorldHeight / 2) - originZ));
@@ -483,7 +583,7 @@ public partial class Game : Node3D
         if (baseNode != null) { Say("База уже построена."); return; }
         if (!Pay(120, 80)) return;
         Vector3 pos = player.GlobalPosition - player.GlobalBasis.Z * 5;
-        pos.Y = 0;
+        pos.Y = SurfaceHeight(originX + pos.X, originZ + pos.Z);
         baseNode = new Node3D { Position = pos }; AddChild(baseNode);
         DrawBase();
         baseHealth = 100; upkeepTimer = 0;
@@ -529,6 +629,7 @@ public partial class Game : Node3D
     }
     private void SpawnCreature(Vector3 position)
     {
+        position.Y = SurfaceHeight(originX + position.X, originZ + position.Z);
         var creature = new Creature { Position = position }; AddChild(creature); creatures.Add(creature);
         Box(creature, new Vector3(0, .55f, 0), new Vector3(1.3f, .8f, 1.8f), new Color("67493b"));
         Box(creature, new Vector3(0, .65f, -.9f), new Vector3(.8f, .7f, .6f), new Color("795543"));
@@ -541,7 +642,7 @@ public partial class Game : Node3D
             c.AttackTimer = Math.Max(0, c.AttackTimer - delta);
             Vector3 diff = player.GlobalPosition - c.GlobalPosition; diff.Y = 0;
             float distance = diff.Length();
-            if (distance < 12 && distance > 1.6f) c.GlobalPosition += diff.Normalized() * 2.2f * delta;
+            if (distance < 12 && distance > 1.6f) { c.GlobalPosition += diff.Normalized() * 2.2f * delta; c.Position = new Vector3(c.Position.X, SurfaceHeight(originX + c.Position.X, originZ + c.Position.Z), c.Position.Z); }
             if (distance < 1.8f && c.AttackTimer <= 0) { c.AttackTimer = 1.5; Damage(10); }
         }
     }
@@ -551,7 +652,7 @@ public partial class Game : Node3D
         if (health <= 0)
         {
             health = 100; food = 70; bag["wood"] = bag["stone"] = bag["cloth"] = 0;
-            player.GlobalPosition = baseNode != null ? baseNode.GlobalPosition + new Vector3(0, 2, 5) : new Vector3((float)-originX, 2, (float)-originZ);
+            player.GlobalPosition = baseNode != null ? baseNode.GlobalPosition + new Vector3(0, 2, 5) : new Vector3((float)-originX, SurfaceHeight(0, 0) + 3, (float)-originZ);
             Say("Вы погибли и возродились. Ресурсы потеряны.", 5);
         }
         else Say($"Вы получили урон: -{amount} здоровья.");
