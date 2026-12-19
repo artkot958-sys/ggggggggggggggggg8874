@@ -1,0 +1,46 @@
+name: Export game for Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Scripts/**'
+      - 'Main.tscn'
+      - 'project.godot'
+      - 'WildIsland.csproj'
+      - 'export_presets.cfg'
+      - '.github/workflows/export-game.yml'
+jobs:
+  export:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Download Godot and export templates
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 4.3-stable --repo godotengine/godot-builds --pattern 'Godot_v4.3-stable_mono_win64.zip' --pattern 'Godot_v4.3-stable_mono_export_templates.tpz' --dir "$env:RUNNER_TEMP"
+          Expand-Archive "$env:RUNNER_TEMP/Godot_v4.3-stable_mono_win64.zip" -DestinationPath "$env:RUNNER_TEMP/godot"
+          Copy-Item "$env:RUNNER_TEMP/Godot_v4.3-stable_mono_export_templates.tpz" "$env:RUNNER_TEMP/templates.zip"
+          Expand-Archive "$env:RUNNER_TEMP/templates.zip" -DestinationPath "$env:RUNNER_TEMP/tpl"
+          New-Item -ItemType Directory -Force "$env:APPDATA/Godot/export_templates/4.3.stable.mono" | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/tpl/templates/*" "$env:APPDATA/Godot/export_templates/4.3.stable.mono" -Recurse -Force
+      - name: Import and compile
+        shell: pwsh
+        run: |
+          $godot = (Get-ChildItem "$env:RUNNER_TEMP/godot" -Recurse -Filter '*console.exe' | Select-Object -First 1).FullName
+          & $godot --headless --editor --path . --import
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build WildIsland.csproj -c Debug
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force build | Out-Null
+          & $godot --headless --path . --export-release 'Windows Desktop' build/DikiyOstrov.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DikiyOstrov-Windows
+          path: build/
+          if-no-files-found: error
