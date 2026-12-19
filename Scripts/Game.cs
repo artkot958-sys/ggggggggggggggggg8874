@@ -450,8 +450,7 @@ public partial class Game : Node3D
         Part(40, 155, 24, 20, skin); Part(136, 155, 24, 20, skin);
         Part(66, 162, 31, 82, pants); Part(103, 162, 31, 82, pants);
         Part(63, 240, 35, 12, new Color("222725")); Part(103, 240, 35, 12, new Color("222725"));
-        layout.AddChild(new Label { Text = "Случайный облик
-на эту игровую сессию", HorizontalAlignment = HorizontalAlignment.Center });
+        layout.AddChild(new Label { Text = "Случайный облик\nна эту игровую сессию", HorizontalAlignment = HorizontalAlignment.Center });
     }
     private void SetInventory(bool open)
     {
