@@ -573,10 +573,18 @@ class Agent:
                 name = name.replace(w, "")
             name = name.strip(" .,!?")
             if name:
+                # 1. Программа из словаря или из системы
                 if self.launch_program(name):
                     self.speak(f"Запускаю {name}, сэр.")
+                    return
+                # 2. Сайт: «открой chatgpt» -> https://chatgpt.com
+                url = self._guess_url(name)
+                if url:
+                    self.open_site(url)
+                    self.speak(f"Открываю {name}, сэр. Если сайт не загрузится, "
+                               f"он может быть недоступен в вашем регионе.")
                 else:
-                    self.speak(f"Сэр, я не нашёл программу {name}.")
+                    self.speak(f"Сэр, я не нашёл программу или сайт {name}.")
             return
 
         # --- ИНАЧЕ: отправляем запрос нейросети и озвучиваем ответ ---
@@ -621,9 +629,20 @@ class Agent:
 
     def open_site(self, url):
         try:
-            webbrowser.open(url)
+            return webbrowser.open(url)
         except Exception:
-            pass
+            return False
+
+    @staticmethod
+    def _guess_url(name):
+        """Превращает название вида 'chatgpt' или 'example.org' в адрес сайта.
+        Для названий на русском вернёт None (сайт не угадывается)."""
+        n = name.strip().lower().replace(" ", "")
+        if re.fullmatch(r"[a-z0-9-]+", n):
+            return f"https://{n}.com"
+        if re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", n):
+            return f"https://{n}"
+        return None
 
     @staticmethod
     def _plural(n, one, few, many):
