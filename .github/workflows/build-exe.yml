@@ -1,0 +1,54 @@
+name: Build Agent.exe
+
+# Сборка готового Agent.exe на Windows-машине GitHub Actions.
+# Запуск вручную: вкладка Actions -> Build Agent.exe -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Установить Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Установить библиотеки
+        run: |
+          python -m pip install --upgrade pip
+          pip install g4f pyttsx3 SpeechRecognition sounddevice numpy opencv-python mediapipe pyautogui pyinstaller Pillow
+
+      - name: Собрать Agent.exe
+        run: pyinstaller --onefile --noconsole --name Agent --collect-all mediapipe --collect-all g4f --hidden-import=g4f agent.py
+
+      - name: Опубликовать релиз с готовым exe
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: "Агент v1.0 — готовый exe"
+          body: |
+            ## Готовый Agent.exe
+
+            Скачайте файл **Agent.exe** ниже и просто запустите его — установка не нужна.
+
+            ### Что умеет:
+            - Голосовой ассистент «Агент» в стиле Джарвиса (обращается «сэр»)
+            - Разговорный ИИ через g4f (без ключей и регистрации)
+            - Активация по двойному хлопку в ладоши
+            - Камера: слежение за лицом + управление жестами (щипок = перетаскивание)
+            - Голосовые команды: «Открой YouTube», «Который час», «Открой калькулятор», «Свернись»
+            - Тёмный интерфейс Джарвиса: часы, переключатели режимов, калькулятор, превью камеры
+
+            ### Требования:
+            - Windows 10/11 (64-бит)
+            - Микрофон и веб-камера (для голосовых функций и жестов)
+            - Интернет (для нейросети и распознавания речи)
+            - Русский голос в Windows для озвучки (Параметры → Время и язык → Речь)
+          files: dist/Agent.exe
