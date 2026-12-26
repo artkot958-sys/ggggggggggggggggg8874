@@ -4,6 +4,9 @@ name: Build Agent.exe
 # Запуск вручную: вкладка Actions -> Build Agent.exe -> Run workflow.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/c55b5cd7-ggggggggggggggggg8874
 
 permissions:
   contents: write
