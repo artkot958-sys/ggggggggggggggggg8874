@@ -29,7 +29,7 @@ jobs:
           pip install g4f pyttsx3 SpeechRecognition sounddevice numpy opencv-python mediapipe pyautogui pyinstaller Pillow
 
       - name: Собрать Agent.exe
-        run: pyinstaller --onefile --noconsole --name Agent --collect-all mediapipe --collect-all g4f --hidden-import=g4f agent.py
+        run: pyinstaller --onefile --noconsole --name Agent --collect-all mediapipe --collect-all g4f --hidden-import=g4f --collect-all pyttsx3 --hidden-import=pyttsx3.drivers.sapi5 --collect-all comtypes agent.py
 
       - name: Опубликовать релиз с готовым exe
         uses: softprops/action-gh-release@v2

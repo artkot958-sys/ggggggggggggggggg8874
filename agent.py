@@ -42,6 +42,30 @@ import datetime
 import tkinter as tk
 from tkinter import ttk, messagebox
 
+# ---------------------------------------------------------------------------
+#  ЖУРНАЛ ОШИБОК: файл agent_log.txt рядом с программой.
+#  В режиме --noconsole ошибки не видны, поэтому пишем их в файл.
+# ---------------------------------------------------------------------------
+def _app_dir():
+    if getattr(sys, 'frozen', False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+LOG_PATH = os.path.join(_app_dir(), "agent_log.txt")
+IMPORT_ERRORS = []   # ошибки загрузки необязательных библиотек
+
+def log(msg):
+    line = f"{datetime.datetime.now():%H:%M:%S} {msg}"
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+    try:
+        print(line)
+    except Exception:
+        pass
+
 # numpy нужен для обработки аудио-буфера
 import numpy as np
 
@@ -64,23 +88,26 @@ except Exception:
 try:
     import speech_recognition as sr
     SR_OK = True
-except Exception:
+except Exception as e:
     SR_OK = False
+    IMPORT_ERRORS.append(f"SpeechRecognition: {e}")
 
 # --- Камера и MediaPipe (опционально) ---
 try:
     import cv2
     import mediapipe as mp
     CAMERA_OK = True
-except Exception:
+except Exception as e:
     CAMERA_OK = False
+    IMPORT_ERRORS.append(f"opencv/mediapipe: {e}")
 
 # --- Звук / микрофон через sounddevice (PortAudio встроен в колесо) ---
 try:
     import sounddevice as sd
     SD_OK = True
-except Exception:
+except Exception as e:
     SD_OK = False
+    IMPORT_ERRORS.append(f"sounddevice: {e}")
 
 
 # ============================================================================
@@ -184,14 +211,22 @@ class AudioInput:
         self.recognizer = sr.Recognizer() if SR_OK else None
 
         if SD_OK:
-            try:
-                self.stream = sd.InputStream(
-                    samplerate=self.sr, channels=1, dtype='int16',
-                    blocksize=self.blocksize, callback=self._callback)
-                self.stream.start()
-            except Exception as e:
-                print("[АУДИО] Не удалось открыть микрофон:", e)
-                self.stream = None
+            # Пробуем 16 кГц, а если микрофон его не поддерживает — другие частоты
+            for rate in (16000, 44100, 48000):
+                try:
+                    self.sr = rate
+                    self.blocksize = int(rate * 0.064)     # ~64 мс блоки
+                    self.stream = sd.InputStream(
+                        samplerate=rate, channels=1, dtype='int16',
+                        blocksize=self.blocksize, callback=self._callback)
+                    self.stream.start()
+                    log(f"Микрофон открыт, частота {rate} Гц")
+                    break
+                except Exception as e:
+                    log(f"Микрофон не открылся на {rate} Гц: {e}")
+                    self.stream = None
+            if self.stream is None:
+                log("Микрофон не найден: голосовые команды недоступны")
 
     # ---- вычисление RMS (громкости) из int16-буфера ----
     @staticmethod
@@ -280,15 +315,21 @@ class AudioInput:
         if not raw:
             return None
         if not SR_OK or self.recognizer is None:
+            log("Распознавание речи недоступно (нет SpeechRecognition)")
             return None
         audio = sr.AudioData(raw, self.sr, 2)   # 16 бит/2 байта на сэмпл
         try:
-            return self.recognizer.recognize_google(audio, language="ru-RU")
+            text = self.recognizer.recognize_google(audio, language="ru-RU")
+            log(f"Распознано: {text}")
+            return text
         except sr.UnknownValueError:
+            log("Речь не распознана (тишина или шум)")
             return None
-        except sr.RequestError:
+        except sr.RequestError as e:
+            log(f"Сервис распознавания недоступен (нужен интернет): {e}")
             return None
-        except Exception:
+        except Exception as e:
+            log(f"Ошибка распознавания: {e}")
             return None
 
     def stop(self):
@@ -396,7 +437,8 @@ class Agent:
                     )
                 if isinstance(ans, str) and ans.strip():
                     return ans.strip()
-            except Exception:
+            except Exception as e:
+                log(f"g4f ({kind}, {model}) не ответил: {e}")
                 continue
         return "Сэр, сервер нейросети сейчас перегружен. Попробуйте повторить запрос чуть позже."
 
@@ -408,44 +450,74 @@ class Agent:
             self.tts_queue.put(str(text))
 
     def tts_worker(self):
+        """Поток озвучки. Сначала пробует pyttsx3 (голоса Windows SAPI5).
+        Если движок не запустился, использует встроенный синтезатор Windows
+        через PowerShell, поэтому Агент всё равно говорит."""
         engine = None
         try:
+            try:
+                import comtypes
+                comtypes.CoInitialize()   # COM нужен в не главном потоке Windows
+            except Exception:
+                pass
             import pyttsx3
             engine = pyttsx3.init()
             engine.setProperty('rate', 165)
-            # выбираем русский голос, если он установлен в Windows
             try:
-                voices = engine.getProperty('voices')
-                for v in voices:
-                    if any(k in (v.name + v.id).lower() for k in ['russian', 'ru', 'рус']):
+                for v in engine.getProperty('voices'):
+                    if any(k in (v.name + v.id).lower() for k in ['russian', 'ru-ru', 'ru_ru', 'рус']):
                         engine.setProperty('voice', v.id)
                         break
             except Exception:
                 pass
-        except Exception:
+            log("Движок pyttsx3 запущен")
+        except Exception as e:
+            log(f"pyttsx3 не запустился, использую голос Windows через PowerShell: {e}")
             engine = None
 
         while self.running:
             text = self.tts_queue.get()
             if text is None:
                 break
-            if engine is not None:
-                try:
-                    if self.audio:
-                        self.audio.speaking = True
-                    engine.say(text)
-                    engine.runAndWait()
-                except Exception:
-                    pass
-                finally:
-                    if self.audio:
-                        self.audio.speaking = False
-            else:
-                # если движок речи недоступен — просто выводим текст
-                print("[АГЕНТ]:", text)
+            if self.audio:
+                self.audio.speaking = True      # не слушать собственный голос
+            try:
+                if engine is not None:
+                    try:
+                        engine.say(text)
+                        engine.runAndWait()
+                    except Exception as e:
+                        log(f"Ошибка pyttsx3: {e}")
+                        self._speak_powershell(text)
+                else:
+                    self._speak_powershell(text)
+            except Exception as e:
+                log(f"Ошибка озвучки: {e}")
+            finally:
+                time.sleep(0.4)                 # хвост эха
                 if self.audio:
                     self.audio.speaking = False
             time.sleep(0.05)
+
+    @staticmethod
+    def _speak_powershell(text):
+        """Запасная озвучка: System.Speech есть в любой Windows.
+        Текст передаётся через переменную окружения, поэтому кавычки не ломают команду."""
+        if os.name != "nt":
+            print("[АГЕНТ]:", text)
+            return
+        ps = (
+            "Add-Type -AssemblyName System.Speech; "
+            "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+            "try { $s.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::NotSet, "
+            "[System.Speech.Synthesis.VoiceAge]::NotSet, 0, "
+            "(New-Object System.Globalization.CultureInfo('ru-RU'))) } catch {}; "
+            "$s.Speak($env:AGENT_TEXT)"
+        )
+        env = dict(os.environ, AGENT_TEXT=text)
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
+                       env=env, timeout=60,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
     # ------------------------------------------------------------------
     #  ГОЛОСОВОЙ ПОТОК: ждёт хлопок ИЛИ слушает команды
@@ -479,8 +551,12 @@ class Agent:
                 time.sleep(0.2)
                 continue
 
+            if not self.audio or self.audio.stream is None:
+                self.set_status("Микрофон не найден")
+                time.sleep(2.0)
+                continue
             self.set_status("Слушаю...")
-            text = self.audio.listen_command(timeout=7.0) if self.audio else None
+            text = self.audio.listen_command(timeout=7.0)
             if text:
                 self.process_command(text)
             time.sleep(0.05)
@@ -1035,6 +1111,9 @@ class Agent:
         except Exception:
             pass
 
+        for err in IMPORT_ERRORS:
+            log("Не загружена библиотека: " + err)
+        log("Агент запущен")
         self.build_gui()
 
         # поток синтеза речи
