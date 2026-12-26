@@ -5,10 +5,10 @@
 ================================================================================
 
 Один файл, многопоточность (threading), без скачивания моделей и без API-ключей
-(общение с нейросетью через библиотеку g4f / gpt4free).
+(общение с нейросетью через локальную библиотеку gpt4all).
 
 Возможности:
-  1. Умный разговорный ИИ через g4f (бесплатно, без ключей, с обработкой ошибок).
+  1. Умный разговорный ИИ: локальная модель gpt4all (без сайтов, ключей и интернета).
   2. Активация по двойному хлопку в фоне (sounddevice).
   3. Распознавание лица и жестов через веб-камеру (opencv + mediapipe).
   4. Голосовое управление и синтез речи (SpeechRecognition + pyttsx3).
@@ -16,10 +16,10 @@
   6. Сборка в .exe через PyInstaller.
 
 Установка всех библиотек (ОДНА команда):
-  pip install g4f pyttsx3 SpeechRecognition sounddevice numpy opencv-python mediapipe pyautogui pyinstaller Pillow
+  pip install gpt4all pyttsx3 SpeechRecognition sounddevice numpy opencv-python mediapipe pyautogui pyinstaller Pillow
 
 Сборка в Agent.exe (ОДНА команда):
-  pyinstaller --onefile --noconsole --collect-all mediapipe --collect-all g4f --hidden-import=g4f --add-data "README.txt;." agent.py
+  pyinstaller --onefile --noconsole --collect-all mediapipe --collect-all gpt4all --add-data "README.txt;." agent.py
 
 Примечание: для русской озвучки в Windows должен быть установлен русский голос
 (Параметры -> Время и язык -> Речь). Если русского голоса нет, pyttsx3 использует
@@ -121,6 +121,12 @@ SYSTEM_PROMPT = (
     "Отвечай кратко, по делу и дружелюбно на русском языке, "
     "без смайликов и лишней воды."
 )
+
+# Локальная нейросеть (gpt4all): работает на этом ПК, без сайтов и без ключей.
+# Файл модели лежит в папке models рядом с программой. Если его нет, он
+# скачивается один раз; после этого Агент работает полностью офлайн.
+LOCAL_MODEL_NAME = "Llama-3.2-1B-Instruct-Q4_0.gguf"
+MODEL_DIR = os.path.join(_app_dir(), "models")
 
 # Цвета интерфейса (тёмно-сине-чёрный фон, неоново-голубой текст)
 DARK_BG   = "#04060f"
@@ -365,8 +371,9 @@ class Agent:
         # аудио
         self.audio = AudioInput() if SD_OK else None
 
-        # g4f (нейросеть)
-        self.g4f_client = self._init_g4f()
+        # локальная нейросеть (gpt4all)
+        self.local_ai = None                 # локальная модель (грузится в фоне)
+        self.ai_lock = threading.Lock()      # один запрос к модели за раз
 
         # очередь синтеза речи
         self.tts_queue = queue.Queue()
@@ -387,60 +394,43 @@ class Agent:
         self.voice_thread = None
         self.camera_thread = None
 
+    #  ЛОКАЛЬНАЯ НЕЙРОСЕТЬ (gpt4all): работает на этом ПК
     # ------------------------------------------------------------------
-    #  Инициализация нейросети g4f (с запасным вариантом старого API)
-    # ------------------------------------------------------------------
-    def _init_g4f(self):
+    def load_local_model(self):
+        """Загрузка модели в фоновом потоке, чтобы окно не зависало."""
         try:
-            from g4f.client import Client
-            return Client()
-        except Exception:
-            try:
-                import g4f  # старый API g4f.ChatCompletion
-                return "legacy"
-            except Exception:
-                return None
+            from gpt4all import GPT4All
+        except Exception as e:
+            log(f"gpt4all не установлен: {e}")
+            self.set_status("Нейросеть не установлена")
+            return
+        try:
+            os.makedirs(MODEL_DIR, exist_ok=True)
+            self.set_status("Загружаю нейросеть...")
+            self.local_ai = GPT4All(LOCAL_MODEL_NAME, model_path=MODEL_DIR,
+                                    n_threads=os.cpu_count() or 4,
+                                    allow_download=True)
+            log(f"Локальная модель загружена: {LOCAL_MODEL_NAME}")
+        except Exception as e:
+            log(f"Не удалось загрузить локальную модель: {e}")
+            self.local_ai = None
+            self.set_status("Нейросеть недоступна")
 
-    # ------------------------------------------------------------------
-    #  ОБЩЕНИЕ С НЕЙРОСЕТЬЮ (без ключей, с обработкой ошибок)
-    # ------------------------------------------------------------------
     def ask_ai(self, prompt):
+        """Ответ локальной модели. Никаких сайтов и внешних сервисов."""
+        if self.local_ai is None:
+            return ("Сэр, нейросеть ещё загружается или не установлена. "
+                    "Подождите немного или проверьте файл agent_log.txt.")
         self.set_status("Думаю...")
-        # перебираем модели/методы, чтобы программа не падала, если сервер занят
-        attempts = [
-            ("client", "gpt-4o-mini"),
-            ("client", "gpt-4o"),
-            ("client", "llama-3.1-70b"),
-            ("legacy", "gpt-3.5-turbo"),
-            ("legacy", "gpt-4"),
-        ]
-        for kind, model in attempts:
-            try:
-                if kind == "client" and self.g4f_client not in (None, "legacy"):
-                    resp = self.g4f_client.chat.completions.create(
-                        model=model,
-                        messages=[
-                            {"role": "system", "content": SYSTEM_PROMPT},
-                            {"role": "user",   "content": prompt},
-                        ],
-                        timeout=30,
-                    )
-                    ans = resp.choices[0].message.content
-                else:
-                    import g4f
-                    ans = g4f.ChatCompletion.create(
-                        model=model,
-                        messages=[
-                            {"role": "system", "content": SYSTEM_PROMPT},
-                            {"role": "user",   "content": prompt},
-                        ],
-                    )
-                if isinstance(ans, str) and ans.strip():
-                    return ans.strip()
-            except Exception as e:
-                log(f"g4f ({kind}, {model}) не ответил: {e}")
-                continue
-        return "Сэр, сервер нейросети сейчас перегружен. Попробуйте повторить запрос чуть позже."
+        try:
+            with self.ai_lock:
+                with self.local_ai.chat_session(system_prompt=SYSTEM_PROMPT):
+                    ans = self.local_ai.generate(prompt, max_tokens=200, temp=0.7)
+            ans = (ans or "").strip()
+            return ans if ans else "Сэр, у меня не нашлось ответа на этот вопрос."
+        except Exception as e:
+            log(f"Ошибка локальной нейросети: {e}")
+            return "Сэр, произошла ошибка нейросети. Подробности в журнале."
 
     # ------------------------------------------------------------------
     #  СИНТЕЗ РЕЧИ (pyttsx3, отдельный поток)
@@ -1119,6 +1109,9 @@ class Agent:
         # поток синтеза речи
         self.tts_thread = threading.Thread(target=self.tts_worker, daemon=True)
         self.tts_thread.start()
+
+        # загрузка локальной нейросети в фоне
+        threading.Thread(target=self.load_local_model, daemon=True).start()
 
         # голосовой поток (команды / хлопок)
         self.voice_thread = threading.Thread(target=self.voice_loop, daemon=True)
