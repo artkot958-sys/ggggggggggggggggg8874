@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GameHub 100 — сборник мини-игр</title>
+<style>
+:root{
+  --bg:#070a14; --bg2:#0d1322; --panel:#121a2e; --panel2:#182240;
+  --line:rgba(255,255,255,.08); --txt:#eaf0ff; --muted:#8b97b8;
+  --acc:#5b8cff; --acc2:#7c5bff; --good:#38d996; --warn:#ffb648; --bad:#ff5d73;
+  --gold:#ffd166; --radius:18px; --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 20% -10%,#1b2a55 0%,transparent 60%),
+             radial-gradient(900px 700px at 110% 10%,#3a1d63 0%,transparent 55%),var(--bg);
+  color:var(--txt);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  touch-action:manipulation;overscroll-behavior:none;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hidden{display:none!important}
+#app{height:100%;width:100%;position:relative}
+#hub{height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 12px);gap:12px;overflow:hidden}
+.hub-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(145deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(91,140,255,.35);flex:0 0 auto}
+.brand h1{font-size:clamp(19px,4.6vw,26px);letter-spacing:.4px;line-height:1.05;white-space:nowrap}
+.brand h1 span{background:linear-gradient(90deg,#8fd0ff,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wallet{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(255,209,102,.05));
+  border:1px solid rgba(255,209,102,.35);font-weight:800;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.wallet .coin-ico{font-size:18px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.wallet.small{padding:6px 10px;font-size:14px;background:rgba(255,255,255,.06);border-color:var(--line)}
+.wallet.bump{animation:bump .35s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted);transition:.2s;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(91,140,255,.35)}
+.games-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;
+  padding:4px 2px 12px;align-content:start;scrollbar-width:thin}
+.card{position:relative;border-radius:var(--radius);padding:14px;min-height:190px;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .18s ease,border-color .2s}
+.card:active{transform:scale(.97)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 15% 0%,rgba(124,91,255,.22),transparent 60%);pointer-events:none}
+.card .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid var(--line)}
+.card h3{font-size:16px;letter-spacing:.2px}
+.card .cat{font-size:11px;color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.35;flex:1}
+.card .best{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:8px}
+.card .best b{color:var(--gold);font-size:13px}
+.card .play{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:15px;color:#fff;
+  box-shadow:0 8px 16px rgba(91,140,255,.4)}
+.hub-footer{text-align:center;font-size:11px;color:var(--muted);padding-bottom:2px}
+#game-screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#05070f}
+#game-topbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  background:linear-gradient(180deg,rgba(10,14,28,.95),rgba(10,14,28,.6));border-bottom:1px solid var(--line);z-index:20;backdrop-filter:blur(8px)}
+#game-title{flex:1;text-align:center;font-weight:800;font-size:15px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);
+  font-size:13px;font-weight:800;transition:.15s}
+.icon-btn:active{transform:scale(.95);background:rgba(255,255,255,.14)}
+#game-root{flex:1;position:relative;overflow:hidden;min-height:0}
+#game-root canvas{display:block;width:100%;height:100%;touch-action:none}
+#game-hud{position:absolute;inset:0;pointer-events:none;z-index:15}
+#game-hud>*{pointer-events:auto}
+.hud-panel{position:absolute;padding:10px 12px;border-radius:14px;background:rgba(8,12,24,.62);
+  border:1px solid var(--line);backdrop-filter:blur(6px);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;
+  font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;
+  box-shadow:0 10px 22px rgba(91,140,255,.35);transition:.15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#ffcf5c,#ff9a3c);color:#241a05;box-shadow:0 10px 22px rgba(255,170,60,.3)}
+.btn.danger{background:linear-gradient(135deg,#ff5d73,#ff8a5c);box-shadow:0 10px 22px rgba(255,93,115,.3)}
+.btn:disabled{opacity:.45;filter:grayscale(.5)}
+.joy{position:absolute;width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,255,255,.18);
+  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.10),rgba(255,255,255,.03));display:none;pointer-events:none}
+.joy .stick{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.joy .label{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
+.hotbar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);
+  display:flex;gap:8px;padding:8px;border-radius:16px;background:rgba(8,12,24,.66);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.slot{width:52px;height:56px;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;font-weight:700;color:var(--muted)}
+.slot .sw{width:26px;height:26px;border-radius:7px;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25)}
+.slot.sel{border-color:var(--acc);background:rgba(91,140,255,.16);color:#fff}
+.stat-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:12px;color:var(--muted)}
+.stat-row b{color:var(--txt)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--good),#a7f3d0);transition:width .2s}
+.bar.hp>i{background:linear-gradient(90deg,#ff5d73,#ffb648)}
+.bar.ult>i{background:linear-gradient(90deg,#7c5bff,#5b8cff)}
+.bar.temp>i{background:linear-gradient(90deg,#ffb648,#ff5d73)}
+#overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(3,5,12,.72);backdrop-filter:blur(8px)}
+.modal{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;border-radius:22px;padding:22px;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:var(--shadow);
+  animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h2{font-size:20px;margin-bottom:6px}
+.modal p{color:var(--muted);font-size:13px;line-height:1.45;margin-bottom:12px}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);
+  z-index:80;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{padding:10px 16px;border-radius:999px;background:rgba(10,16,30,.92);border:1px solid var(--line);
+  font-size:13px;font-weight:700;box-shadow:var(--shadow);animation:toastIn .25s ease;white-space:nowrap}
+@keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+.toast.out{transition:.3s;opacity:0;transform:translateY(-8px)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shop-item{border:1px solid var(--line);border-radius:14px;padding:10px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px}
+.shop-item h4{font-size:13px}
+.shop-item .price{color:var(--gold);font-weight:800;font-size:12px}
+.shop-item .btn{padding:8px 10px;font-size:12px;border-radius:10px}
+.shop-item.owned{opacity:.75;border-color:rgba(56,217,150,.4)}
+.coin-fly{position:fixed;z-index:90;pointer-events:none;font-weight:900;color:var(--gold);font-size:15px;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);animation:coinFly 1s ease forwards}
+@keyframes coinFly{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1}100%{transform:translateY(-70px) scale(1.15);opacity:0}}
+@media (orientation:landscape){
+  #hub{padding:10px 14px}
+  .brand p{display:none}
+  .brand h1{font-size:20px}
+  .logo{width:40px;height:40px;font-size:22px}
+  .games-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px}
+  .card{min-height:150px;padding:10px}
+  .card .icon{width:42px;height:42px;font-size:22px}
+  .card p{display:none}
+  .hotbar{bottom:8px}
+  .slot{width:44px;height:48px}
+}
+@media (max-width:360px){
+  .games-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .wallet{font-size:14px;padding:8px 11px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="hub">
+    <header class="hub-header">
+      <div class="brand">
+        <div class="logo">🎮</div>
+        <div>
+          <h1>GameHub <span>100</span></h1>
+          <p>4 игры · монеты · рекорды · прокачка</p>
+        </div>
+      </div>
+      <div class="wallet" id="hub-wallet"><span class="coin-ico">🪙</span><span id="hub-coins">0</span></div>
+    </header>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="games-grid" id="games-grid"></div>
+    <footer class="hub-footer">Данные сохраняются на устройстве · Three.js CDN + локальный резерв</footer>
+  </section>
+  <section id="game-screen" class="hidden">
+    <div id="game-topbar">
+      <button id="btn-menu" class="icon-btn">← В меню</button>
+      <div id="game-title">Игра</div>
+      <div class="wallet small"><span class="coin-ico">🪙</span><span id="game-coins">0</span></div>
+    </div>
+    <div id="game-root"></div>
+    <div id="game-hud"></div>
+  </section>
+</div>
+<div id="overlay" class="hidden"></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>if(!window.THREE){document.write('<script src="three.min.js"><\/script>');}</script>
+<script>
+'use strict';
+/* ============================================================
+   GameHub 100 — единое веб-приложение с 4 мини-играми
+   HTML5 + CSS3 + JavaScript + Three.js
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+const randi=(a,b)=>Math.floor(rand(a,b+1));
+const choice=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>{n=Math.floor(n);if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return String(n);};
+const fmtMoney=n=>fmt(n)+' ₿';
+/* ---------------- Сохранения ---------------- */
+const Save={
+  key:'gamehub100_v1',
+  data:null,
+  def(){return {coins:0,best:{},up:{},settings:{sound:true,music:true},stats:{plays:0,earned:0}};},
+  load(){try{const raw=localStorage.getItem(this.key);this.data=Object.assign(this.def(),raw?JSON.parse(raw):{});}catch(e){this.data=this.def();}
+    this.data.settings=Object.assign(this.def().settings,this.data.settings||{});
+    this.data.best=this.data.best||{};this.data.up=this.data.up||{};this.data.stats=this.data.stats||{plays:0,earned:0};return this.data;},
+  save(){try{localStorage.setItem(this.key,JSON.stringify(this.data));}catch(e){}},
+  coins(){return Math.floor(this.data.coins);},
+  addCoins(n){n=Math.floor(n);if(!isFinite(n))return;this.data.coins=Math.max(0,this.data.coins+n);if(n>0)this.data.stats.earned+=n;this.save();refreshCoins();},
+  spend(n){if(this.data.coins<n)return false;this.data.coins-=n;this.save();refreshCoins();return true;},
+  best(id){return this.data.best[id]||0;},
+  setBest(id,v){if(v>(this.data.best[id]||0)){this.data.best[id]=Math.floor(v);this.save();return true;}return false;},
+  up(key,val){if(val===undefined)return this.data.up[key]||0;this.data.up[key]=val;this.save();},
+  setting(k,v){if(v===undefined)return this.data.settings[k];this.data.settings[k]=v;this.save();}
+};
+Save.load();
+function refreshCoins(){
+  $('#hub-coins').textContent=fmt(Save.coins());
+  const g=$('#game-coins');if(g)g.textContent=fmt(Save.coins());
+  const w=$('#hub-wallet');w.classList.remove('bump');void w.offsetWidth;w.classList.add('bump');
+}
+/* ---------------- Звук (Web Audio, без файлов) ---------------- */
+const AudioSys={
+  ctx:null,master:null,enabled:true,noiseBuf:null,
+  init(){if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return;}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=.55;this.master.connect(this.ctx.destination);
+    const len=this.ctx.sampleRate*1;const buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate);const d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;this.noiseBuf=buf;this.enabled=Save.setting('sound')!==false;},
+  setEnabled(v){this.enabled=v;Save.setting('sound',v);},
+  tone(freq,dur=.12,type='sine',vol=.3,slide=0,delay=0){if(!this.enabled||!this.ctx)return;
+    const t=this.ctx.currentTime+delay;const o=this.ctx.createOscillator();const g=this.ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,freq+slide),t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(this.master);o.start(t);o.stop(t+dur+.02);},
+  noise(dur=.2,vol=.25,freq=1200,delay=0){if(!this.enabled||!this.ctx||!this.noiseBuf)return;
+    const t=this.ctx.currentTime+delay;const s=this.ctx.createBufferSource();s.buffer=this.noiseBuf;s.loop=true;
+    const f=this.ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;
+    const g=this.ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(this.master);s.start(t);s.stop(t+dur+.02);},
+  play(name){if(!this.enabled)return;this.init();if(!this.ctx)return;
+    switch(name){
+      case 'tap':this.tone(660,.06,'triangle',.16);break;
+      case 'back':this.tone(420,.08,'triangle',.14,-120);break;
+      case 'coin':this.tone(880,.08,'square',.14);this.tone(1320,.1,'square',.12,0,.06);break;
+      case 'place':this.tone(240,.07,'square',.18,-40);this.noise(.05,.08,900);break;
+      case 'clear':this.tone(520,.1,'triangle',.2,260);this.tone(780,.12,'triangle',.16,200,.05);this.noise(.12,.1,2400);break;
+      case 'combo':[660,880,1100,1320].forEach((f,i)=>this.tone(f,.09,'square',.13,0,i*.05));break;
+      case 'break':this.noise(.18,.3,700);this.tone(120,.12,'sawtooth',.16,-40);break;
+      case 'jump':this.tone(320,.12,'sine',.14,220);break;
+      case 'hurt':this.tone(180,.16,'sawtooth',.22,-90);this.noise(.12,.18,500);break;
+      case 'shoot':this.tone(920,.05,'square',.1,-260);this.noise(.04,.07,3000);break;
+      case 'hit':this.tone(300,.06,'square',.14,-80);break;
+      case 'kill':this.tone(420,.1,'square',.18,-220);this.noise(.14,.2,800);break;
+      case 'ult':[220,330,440,660,880].forEach((f,i)=>this.tone(f,.16,'sawtooth',.16,40,i*.06));this.noise(.4,.2,1600);break;
+      case 'pickup':this.tone(1040,.07,'sine',.16,260);break;
+      case 'buy':this.tone(520,.08,'triangle',.18);this.tone(780,.1,'triangle',.16,0,.07);break;
+      case 'error':this.tone(200,.14,'square',.16,-60);break;
+      case 'event':this.tone(700,.12,'sine',.16,300);this.tone(1050,.14,'sine',.14,0,.1);break;
+      case 'gameover':[520,392,330,262].forEach((f,i)=>this.tone(f,.22,'triangle',.18,0,i*.14));break;
+      case 'win':[523,659,784,1046].forEach((f,i)=>this.tone(f,.14,'triangle',.18,0,i*.09));break;
+    }}
+};
+/* ---------------- Утилиты UI ---------------- */
+function toast(msg,ms=1600){const box=$('#toast');const el=document.createElement('div');el.className='toast';el.textContent=msg;box.appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),320);},ms);}
+function coinFly(x,y,amount){const el=document.createElement('div');el.className='coin-fly';el.textContent='+'+fmt(amount)+' 🪙';
+  el.style.left=(x-20)+'px';el.style.top=(y-10)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1000);}
+function showOverlay(html){const o=$('#overlay');o.innerHTML=html;o.classList.remove('hidden');}
+function hideOverlay(){$('#overlay').classList.add('hidden');$('#overlay').innerHTML='';}
+function modal({title,text,buttons}){showOverlay(`<div class="modal"><h2>${title}</h2><p>${text}</p><div class="row"></div></div>`);
+  const row=$('#overlay .row');(buttons||[{label:'OK'}]).forEach(b=>{const btn=document.createElement('button');btn.className='btn '+(b.cls||'');btn.textContent=b.label;
+    btn.onclick=()=>{AudioSys.play('tap');if(b.onClick)b.onClick();if(!b.keep)hideOverlay();};row.appendChild(btn);});}
+/* ---------------- Виртуальный джойстик ---------------- */
+function makeJoystick(zone,{onStart,onMove,onEnd,size=118,lockX=false}={}){
+  const joy=document.createElement('div');joy.className='joy';joy.style.width=size+'px';joy.style.height=size+'px';
+  joy.innerHTML=`<div class="stick"></div><div class="label"></div>`;
+  const stick=joy.querySelector('.stick');const label=joy.querySelector('.label');
+  let pid=null,cx=0,cy=0,dx=0,dy=0,rad=size/2;
+  function show(x,y){joy.style.display='block';joy.style.left=(x-rad)+'px';joy.style.top=(y-rad)+'px';stick.style.transform='translate(-50%,-50%)';dx=dy=0;}
+  function move(x,y){let vx=x-cx,vy=y-cy;const d=Math.hypot(vx,vy);const max=rad-24;
+    if(d>max){vx=vx/d*max;vy=vy/d*max;}stick.style.transform=`translate(calc(-50% + ${vx}px), calc(-50% + ${vy}px))`;
+    dx=vx/max;dy=vy/max;if(lockX)dx=0;}
+  function end(){pid=null;joy.style.display='none';dx=dy=0;if(onEnd)onEnd();}
+  zone.addEventListener('pointerdown',e=>{if(pid!==null)return;pid=e.pointerId;zone.setPointerCapture(pid);
+    const r=zone.getBoundingClientRect();cx=e.clientX-r.left;cy=e.clientY-r.top;show(cx,cy);AudioSys.init();if(onStart)onStart(cx,cy);e.preventDefault();},{passive:false});
+  zone.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const r=zone.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top);if(onMove)onMove(dx,dy);e.preventDefault();},{passive:false});
+  const fin=e=>{if(e.pointerId===pid)end();};
+  zone.addEventListener('pointerup',fin);zone.addEventListener('pointercancel',fin);
+  return {el:joy,get x(){return dx},get y(){return dy},setLabel(t){label.textContent=t;},isDown:()=>pid!==null};
+}
+/* ---------------- Хаб ---------------- */
+const CATEGORIES=[{id:'all',label:'Все'},{id:'3d',label:'3D Игры'},{id:'puzzle',label:'Головоломки'},{id:'action',label:'Экшен'},{id:'sim',label:'Симуляторы'}];
+let activeCat='all';
+function renderTabs(){$('#tabs').innerHTML='';CATEGORIES.forEach(c=>{const b=document.createElement('button');b.className='tab'+(c.id===activeCat?' active':'');b.textContent=c.label;
+  b.onclick=()=>{activeCat=c.id;AudioSys.play('tap');renderTabs();renderHub();};$('#tabs').appendChild(b);});}
+function renderHub(){
+  refreshCoins();const grid=$('#games-grid');grid.innerHTML='';
+  const list=GAMES.filter(g=>activeCat==='all'||g.cat===activeCat);
+  list.forEach(g=>{const best=Save.best(g.id);
+    const card=document.createElement('button');card.className='card';card.onclick=()=>{AudioSys.play('tap');openGame(g.id);};
+    card.innerHTML=`<div class="play">▶</div><div class="icon">${g.icon}</div><div class="cat">${g.catLabel}</div><h3>${g.title}</h3><p>${g.desc}</p>
+      <div class="best"><span>Рекорд</span><b>${best?fmt(best):'—'}</b></div>`;
+    grid.appendChild(card);});
+}
+/* ---------------- Запуск / остановка игры ---------------- */
+let currentGame=null;
+function openGame(id){
+  const def=GAMES.find(g=>g.id===id);if(!def)return;
+  AudioSys.init();Save.data.stats.plays++;Save.save();
+  $('#hub').classList.add('hidden');$('#game-screen').classList.remove('hidden');
+  $('#game-title').textContent=def.title;$('#game-coins').textContent=fmt(Save.coins());
+  $('#game-root').innerHTML='';$('#game-hud').innerHTML='';hideOverlay();
+  currentGame=def.create({root:$('#game-root'),hud:$('#game-hud'),api:GameAPI});
+  try{currentGame.start();}catch(e){console.error(e);toast('Ошибка запуска: '+e.message);}
+}
+function closeGame(){
+  if(currentGame){try{currentGame.destroy();}catch(e){console.warn('destroy',e);}currentGame=null;}
+  $('#game-root').innerHTML='';$('#game-hud').innerHTML='';hideOverlay();
+  $('#game-screen').classList.add('hidden');$('#hub').classList.remove('hidden');
+  renderHub();
+}
+$('#btn-menu').onclick=()=>{AudioSys.play('back');closeGame();};
+const GameAPI={
+  addCoins(n,x,y){Save.addCoins(n);if(x!==undefined)coinFly(x,y,n);},
+  spend(n){return Save.spend(n);},
+  best(id){return Save.best(id);},
+  setBest(id,v){return Save.setBest(id,v);},
+  up(key,val){return Save.up(key,val);},
+  sound(n){AudioSys.play(n);},
+  toast,
+  modal,
+  size(){const r=$('#game-root').getBoundingClientRect();return {w:r.width,h:r.height};}
+};
+/* ---------------- Общие обработчики ---------------- */
+document.addEventListener('pointerdown',()=>AudioSys.init(),{once:true});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+window.addEventListener('orientationchange',()=>setTimeout(()=>{window.dispatchEvent(new Event('resize'));},250));
+window.addEventListener('resize',()=>{if(currentGame&&currentGame.resize)currentGame.resize();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&currentGame&&currentGame.onHidden)currentGame.onHidden();if(!document.hidden&&currentGame&&currentGame.onShown)currentGame.onShown();});
+/* ============================================================
+   ИГРА 1 — BLOCK BLAST (2D-головоломка 8x8)
+   ============================================================ */
+function createBlockBlast({root,hud,api}){
+  const COLS=8,ROWS=8;
+  const SHAPES=[
+    {c:[[0,0]],col:'#ff5d73'},
+    {c:[[0,0],[1,0]],col:'#ffb648'},
+    {c:[[0,0],[0,1]],col:'#38d996'},
+    {c:[[0,0],[1,0],[2,0]],col:'#5b8cff'},
+    {c:[[0,0],[0,1],[0,2]],col:'#7c5bff'},
+    {c:[[0,0],[1,0],[2,0],[3,0]],col:'#ff8fd0'},
+    {c:[[0,0],[0,1],[0,2],[0,3]],col:'#4dd0e1'},
+    {c:[[0,0],[1,0],[0,1],[1,1]],col:'#ffd166'},
+    {c:[[0,0],[1,0],[2,0],[2,1]],col:'#9dff57'},
+    {c:[[0,0],[1,0],[2,0],[0,1]],col:'#ff7a59'},
+    {c:[[0,0],[1,0],[1,1],[2,1]],col:'#c084fc'},
+    {c:[[0,0],[0,1],[1,1],[1,2]],col:'#6ee7ff'},
+    {c:[[0,0],[1,0],[2,0],[1,1]],col:'#f472b6'},
+    {c:[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],col:'#a3e635'},
+    {c:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],col:'#fbbf24'},
+    {c:[[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1]],col:'#60a5fa'},
+    {c:[[0,0],[1,0],[2,0],[0,1],[0,2],[1,2],[2,2]],col:'#f87171'},
+    {c:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],col:'#34d399'},
+    {c:[[0,0],[1,0],[2,0],[3,0],[1,1],[2,1]],col:'#e879f9'},
+    {c:[[0,0],[1,0],[2,0],[3,0],[4,0]],col:'#22d3ee'}
+  ];
+  let canvas,ctx,dpr=1,W=0,H=0,cell=32,bx=0,by=0,board=[],pieces=[],particles=[],popups=[];
+  let clearing=null,score=0,combo=0,coinsEarned=0,over=false,raf=0,last=0,drag=null,hover=null,traySlots=[];
+  let scoreEl,comboEl,coinsEl;
+  function start(){
+    hud.innerHTML=`<div class="hud-panel" style="left:12px;top:12px;min-width:120px">
+      <div class="stat-row"><span>Счёт</span><b id="bb-score">0</b></div>
+      <div class="stat-row"><span>Комбо</span><b id="bb-combo">x0</b></div>
+      <div class="stat-row"><span>Монеты</span><b id="bb-coins" style="color:var(--gold)">0</b></div></div>`;
+    scoreEl=$('#bb-score',hud);comboEl=$('#bb-combo',hud);coinsEl=$('#bb-coins',hud);
+    canvas=document.createElement('canvas');root.appendChild(canvas);ctx=canvas.getContext('2d');
+    board=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+    newSet();resize();last=performance.now();loop(last);
+    canvas.addEventListener('pointerdown',onDown,{passive:false});
+    canvas.addEventListener('pointermove',onMove,{passive:false});
+    canvas.addEventListener('pointerup',onUp,{passive:false});
+    canvas.addEventListener('pointercancel',onUp,{passive:false});
+  }
+  function resize(){
+    const r=root.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const topPad=70,bottomPad=110,sidePad=12;
+    cell=Math.floor(Math.min((W-sidePad*2)/COLS,(H-topPad-bottomPad)/ROWS));
+    cell=Math.max(18,cell);
+    bx=Math.round((W-cell*COLS)/2);by=Math.round(topPad+(H-topPad-bottomPad-cell*ROWS)/2);
+    layoutTray();
+  }
+  function layoutTray(){
+    const slot=Math.min(104,(W-40)/3),gap=Math.min(18,(W-slot*3)/4);
+    const total=slot*3+gap*2;let x=(W-total)/2;const y=H-96;
+    traySlots=[0,1,2].map(i=>({x:x+i*(slot+gap),y,w:slot,h:slot}));
+  }
+  function newSet(){pieces=[makePiece(),makePiece(),makePiece()];drag=null;hover=null;}
+  function makePiece(){
+    const s=choice(SHAPES);const cells=s.c.map(p=>({x:p[0],y:p[1]}));
+    const w=Math.max(...cells.map(c=>c.x))+1,h=Math.max(...cells.map(c=>c.y))+1;
+    return {cells,col:s.col,w,h,used:false};
+  }
+  function canPlace(p,px,py){
+    for(const c of p.cells){const x=px+c.x,y=py+c.y;if(x<0||y<0||x>=COLS||y>=ROWS||board[y][x])return false;}
+    return true;
+  }
+  function anyFit(p){
+    for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(canPlace(p,x,y))return true;return false;
+  }
+  function cellFromPoint(px,py){return {x:Math.floor((px-bx)/cell),y:Math.floor((py-by)/cell)};}
+  function pieceAtPoint(px,py){
+    for(let i=0;i<traySlots.length;i++){const s=traySlots[i];if(i<pieces.length&&!pieces[i].used&&px>=s.x&&px<=s.x+s.w&&py>=s.y&&py<=s.y+s.h)return i;}
+    return -1;
+  }
+  function onDown(e){
+    if(over)return;AudioSys.init();const r=canvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+    const idx=pieceAtPoint(x,y);
+    if(idx>=0){drag={piece:pieces[idx],idx,x,y};hover=cellFromPoint(x,y);api.sound('tap');e.preventDefault();}
+  }
+  function onMove(e){
+    if(!drag)return;const r=canvas.getBoundingClientRect();drag.x=e.clientX-r.left;drag.y=e.clientY-r.top;
+    const c=cellFromPoint(drag.x,drag.y);
+    const px=c.x-Math.floor(drag.piece.w/2),py=c.y-Math.floor(drag.piece.h/2);
+    hover={x:px,y:py};e.preventDefault();
+  }
+  function onUp(e){
+    if(!drag)return;const p=drag.piece;let placed=false;
+    if(e.clientX!==undefined){const r=canvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+      const c=cellFromPoint(x,y);const px=c.x-Math.floor(p.w/2),py=c.y-Math.floor(p.h/2);
+      if(canPlace(p,px,py))placed=place(p,px,py);}
+    if(!placed){/* отмена */}
+    drag=null;hover=null;
+  }
+  function place(p,px,py){
+    p.used=true;
+    for(const c of p.cells)board[py+c.y][px+c.x]=p.col;
+    score+=p.cells.length;api.sound('place');
+    spawnPlace(px,py,p);
+    const lines=findLines();
+    if(lines.rows.length||lines.cols.length){
+      combo++;
+      const cells=[];const seen=new Set();
+      lines.rows.forEach(y=>{for(let x=0;x<COLS;x++){const k=y+','+x;if(!seen.has(k)){seen.add(k);cells.push({x,y});}}});
+      lines.cols.forEach(x=>{for(let y=0;y<ROWS;y++){const k=y+','+x;if(!seen.has(k)){seen.add(k);cells.push({x,y});}}});
+      const gain=cells.length*10*Math.max(1,combo);
+      score+=gain;const cn=Math.max(1,Math.floor(cells.length/2));
+      coinsEarned+=cn;api.addCoins(cn);
+      clearing={cells,t:0};
+      spawnClear(cells);
+      addPopup(bx+(cells[0].x+.5)*cell,by+(cells[0].y+.5)*cell,'+'+gain+(combo>1?'  x'+combo:''));
+      api.sound(combo>1?'combo':'clear');
+      if(combo>1)api.toast('Комбо x'+combo+'!');
+    }else{combo=0;}
+    updateHud();
+    if(pieces.every(q=>q.used)){
+      if(pieces.every(q=>!anyFit(q)))return gameOver();
+      newSet();
+    }else if(pieces.filter(q=>!q.used).every(q=>!anyFit(q))){
+      return gameOver();
+    }
+  }
+  function findLines(){
+    const rows=[],cols=[];
+    for(let y=0;y<ROWS;y++)if(board[y].every(v=>v))rows.push(y);
+    for(let x=0;x<COLS;x++){let full=true;for(let y=0;y<ROWS;y++)if(!board[y][x]){full=false;break;}if(full)cols.push(x);}
+    return {rows,cols};
+  }
+  function spawnPlace(px,py,p){for(const c of p.cells){const cx=bx+(px+c.x+.5)*cell,cy=by+(py+c.y+.5)*cell;
+    for(let i=0;i<4;i++)particles.push({x:cx,y:cy,vx:rand(-60,60),vy:rand(-80,20),life:rand(.25,.5),t:0,col:p.col,size:rand(2,4)});}}
+  function spawnClear(cells){for(const c of cells){const cx=bx+(c.x+.5)*cell,cy=by+(c.y+.5)*cell;
+    for(let i=0;i<10;i++)particles.push({x:cx,y:cy,vx:rand(-180,180),vy:rand(-220,60),life:rand(.4,.8),t:0,col:choice(['#fff','#ffd166','#8fd0ff','#ff8fd0']),size:rand(2,5)});}}
+  function addPopup(x,y,text){popups.push({x,y,text,t:0});}
+  function updateHud(){scoreEl.textContent=fmt(score);comboEl.textContent='x'+combo;coinsEl.textContent=fmt(coinsEarned);}
+  function gameOver(){
+    over=true;const bonus=Math.floor(score/100);if(bonus>0){coinsEarned+=bonus;api.addCoins(bonus);}
+    const isBest=api.setBest('blockblast',score);api.sound('gameover');updateHud();
+    setTimeout(()=>{api.modal({title:'Игра окончена',text:`Счёт: <b>${fmt(score)}</b><br>Монеты: <b style="color:var(--gold)">+${fmt(coinsEarned)}</b>${isBest?'<br>🏆 Новый рекорд!':''}<br>Рекорд: ${fmt(api.best('blockblast'))}`,
+      buttons:[{label:'Заново',cls:'gold',onClick:()=>{restart();}},{label:'В меню',cls:'ghost',onClick:()=>{closeGame();}}]});},450);
+  }
+  function restart(){
+    board=Array.from({length:ROWS},()=>Array(COLS).fill(null));score=0;combo=0;coinsEarned=0;over=false;particles=[];popups=[];clearing=null;
+    newSet();updateHud();
+  }
+  function loop(now){
+    raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();
+  }
+  function update(dt){
+    if(clearing){clearing.t+=dt;if(clearing.t>=.28){for(const c of clearing.cells)board[c.y][c.x]=null;clearing=null;}}
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t+=dt;if(p.t>=p.life){particles.splice(i,1);continue;}
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt;}
+    for(let i=popups.length-1;i>=0;i--){const p=popups[i];p.t+=dt;p.y-=34*dt;if(p.t>.9)popups.splice(i,1);}
+  }
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function drawCell(x,y,col,alpha=1,scale=1){
+    const pad=1.5;const cx=bx+(x+.5)*cell,cy=by+(y+.5)*cell;const s=cell-pad*2;const sc=s*scale;
+    ctx.save();ctx.globalAlpha=alpha;ctx.translate(cx,cy);
+    const g=ctx.createLinearGradient(0,-sc/2,0,sc/2);g.addColorStop(0,col);g.addColorStop(1,shade(col,-.28));
+    rr(-sc/2,-sc/2,sc,sc,Math.min(8,sc*.24));ctx.fillStyle=g;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.18)';rr(-sc/2+3,-sc/2+3,sc-6,sc*.32,Math.min(5,sc*.14));ctx.fill();
+    ctx.restore();
+  }
+  function shade(hex,amt){const c=hex.replace('#','');const n=parseInt(c,16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+    r=clamp(Math.round(r*(1+amt)),0,255);g=clamp(Math.round(g*(1+amt)),0,255);b=clamp(Math.round(b*(1+amt)),0,255);
+    return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // фон поля
+    rr(bx-8,by-8,cell*COLS+16,cell*ROWS+16,16);ctx.fillStyle='rgba(255,255,255,.05)';ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.09)';ctx.lineWidth=1;ctx.stroke();
+    for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+      const px=bx+x*cell,py=by+y*cell;
+      rr(px+1.5,py+1.5,cell-3,cell-3,Math.min(7,cell*.2));ctx.fillStyle=(x+y)%2?'rgba(255,255,255,.028)':'rgba(255,255,255,.05)';ctx.fill();
+    }
+    for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const v=board[y][x];if(v)drawCell(x,y,v);}
+    if(clearing){for(const c of clearing.cells){const a=1-clearing.t/.28;drawCell(c.x,c.y,'#ffffff',.85*a,1+clearing.t*1.2);}}
+    // призрак
+    if(drag&&hover&&!over){
+      const ok=canPlace(drag.piece,hover.x,hover.y);
+      for(const c of drag.piece.cells){const x=hover.x+c.x,y=hover.y+c.y;if(x>=0&&y>=0&&x<COLS&&y<ROWS){
+        ctx.save();ctx.globalAlpha=.35;rr(bx+x*cell+2,by+y*cell+2,cell-4,cell-4,7);
+        ctx.fillStyle=ok?drag.piece.col:'#ff5d73';ctx.fill();ctx.restore();}}
+    }
+    // частицы
+    for(const p of particles){ctx.save();ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.col;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.restore();}
+    // всплывающий текст
+    for(const p of popups){ctx.save();ctx.globalAlpha=1-p.t/.9;ctx.fillStyle='#ffd166';ctx.font='800 18px Inter,Arial';
+      ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=6;ctx.fillText(p.text,p.x,p.y);ctx.restore();}
+    drawTray();
+    if(drag)drawDrag();
+    if(over){ctx.save();ctx.fillStyle='rgba(4,6,14,.45)';ctx.fillRect(0,0,W,H);ctx.restore();}
+  }
+  function drawTray(){
+    for(let i=0;i<3;i++){
+      const s=traySlots[i];const p=pieces[i];
+      rr(s.x,s.y,s.w,s.h,14);ctx.fillStyle='rgba(255,255,255,.045)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.08)';ctx.stroke();
+      if(!p||p.used)continue;
+      if(drag&&drag.idx===i)continue;
+      drawPieceMini(p,s.x+s.w/2,s.y+s.h/2);
+    }
+  }
+  function drawPieceMini(p,cx,cy){
+    const maxDim=Math.max(p.w,p.h);const sz=Math.min((traySlots[0].w-18)/maxDim,26);
+    const ox=cx-p.w*sz/2,oy=cy-p.h*sz/2;
+    for(const c of p.cells){const x=ox+c.x*sz,y=oy+c.y*sz;
+      const g=ctx.createLinearGradient(0,y,0,y+sz);g.addColorStop(0,p.col);g.addColorStop(1,shade(p.col,-.3));
+      rr(x+1,y+1,sz-2,sz-2,Math.min(6,sz*.25));ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1;ctx.stroke();}
+  }
+  function drawDrag(){
+    const p=drag.piece;const sz=cell;const cx=drag.x-p.w*sz/2,cy=drag.y-p.h*sz/2;
+    ctx.save();ctx.globalAlpha=.95;
+    for(const c of p.cells){const x=cx+c.x*sz,y=cy+c.y*sz;
+      const g=ctx.createLinearGradient(0,y,0,y+sz);g.addColorStop(0,p.col);g.addColorStop(1,shade(p.col,-.3));
+      rr(x+1,y+1,sz-2,sz-2,Math.min(8,sz*.24));ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.5;ctx.stroke();}
+    ctx.restore();
+  }
+  function destroy(){cancelAnimationFrame(raf);canvas&&canvas.remove();hud.innerHTML='';}
+  return {start,resize,destroy};
+}
+/* ============================================================
+   ИГРА 2 — MINICRAFT 3D (песочница на Three.js)
+   ============================================================ */
+function createMiniCraft({root,hud,api}){
+  if(!window.THREE){return {start(){api.modal({title:'Three.js не загружен',text:'Проверьте подключение к интернету или локальный файл three.min.js.',buttons:[{label:'В меню',onClick:closeGame}]});},resize(){},destroy(){}};}
+  const SIZE=34,HEIGHT=16,WATER=3;
+  const BLOCKS={
+    1:{name:'Трава',col:0x5cbf47,top:0x74dc58},
+    2:{name:'Земля',col:0x8a5a34,top:0x9c6a3e},
+    3:{name:'Камень',col:0x8d9299,top:0x9aa1a8},
+    4:{name:'Дерево',col:0x7a5230,top:0xa0713f},
+    5:{name:'Листва',col:0x3f9e46,top:0x4cb855},
+    6:{name:'Вода',col:0x2f7fe0,water:true},
+    7:{name:'Песок',col:0xe0c98a,top:0xefd89a}
+  };
+  const HOTBAR=[1,2,3,4,5,7];
+  const FACES=[
+    {dir:[-1,0,0],corners:[[0,1,0],[0,0,0],[0,1,1],[0,0,1]],shade:.72},
+    {dir:[1,0,0],corners:[[1,1,1],[1,0,1],[1,1,0],[1,0,0]],shade:.72},
+    {dir:[0,-1,0],corners:[[1,0,1],[0,0,1],[1,0,0],[0,0,0]],shade:.45},
+    {dir:[0,1,0],corners:[[0,1,1],[1,1,1],[0,1,0],[1,1,0]],shade:1},
+    {dir:[0,0,-1],corners:[[1,0,0],[0,0,0],[1,1,0],[0,1,0]],shade:.82},
+    {dir:[0,0,1],corners:[[0,0,1],[1,0,1],[0,1,1],[1,1,1]],shade:.82}
+  ];
+  let renderer,scene,camera,blockMesh,waterMesh,highlight,sun,hemi,clouds=[];
+  let world=new Uint8Array(SIZE*SIZE*HEIGHT);
+  let raf=0,last=0,running=false,disposed=false;
+  let player={pos:new THREE.Vector3(SIZE/2+.5,12,SIZE/2+.5),vel:new THREE.Vector3(),onGround:false,yaw:0,pitch:-.12};
+  let keys={},joyMove=null,lookPtr=null,selSlot=0,blockCount=0,broken=0;
+  let fps=0,fpsAcc=0,fpsN=0,fpsTimer=0;
+  let hudInfo,hudHint,hotbarEl,btnJump,btnBreak,btnPlace;
+  const idx=(x,y,z)=>x+SIZE*(z+SIZE*y);
+  function get(x,y,z){if(y<0)return 1;if(x<0||z<0||x>=SIZE||z>=SIZE||y>=HEIGHT)return 0;return world[idx(x,y,z)];}
+  function set(x,y,z,v){if(x<0||z<0||x>=SIZE||z>=SIZE||y<0||y>=HEIGHT)return;world[idx(x,y,z)]=v;}
+  const isOpaque=b=>b>0&&b!==6;
+  function hash(x,y,z){const s=Math.sin(x*12.9898+y*37.719+z*78.233)*43758.5453;return s-Math.floor(s);}
+  function noise2(x,z){return (Math.sin(x*.31)+Math.cos(z*.27)+Math.sin((x+z)*.13)*.8+Math.sin(x*.07-z*.09)*1.2)/3;}
+  function genWorld(){
+    world.fill(0);
+    const seed=rand(1000);
+    for(let x=0;x<SIZE;x++)for(let z=0;z<SIZE;z++){
+      const n=noise2(x+seed,z-seed);let h=Math.floor(3+(n+1)*3.2);h=clamp(h,1,HEIGHT-6);
+      for(let y=0;y<=h;y++){let b=3;if(y===h)b=1;else if(y>h-3)b=2;set(x,y,z,b);}
+      if(h<WATER){for(let y=h+1;y<=WATER;y++)set(x,y,z,6);if(h>=0)set(x,h,z,7);}
+    }
+    for(let i=0;i<26;i++){
+      const x=randi(3,SIZE-4),z=randi(3,SIZE-4);let y=HEIGHT-1;while(y>0&&!get(x,y,z))y--;
+      if(get(x,y,z)!==1)continue;const th=randi(3,4);
+      for(let t=1;t<=th;t++)set(x,y+t,z,4);
+      for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=th-1;dy<=th+1;dy++){
+        if(Math.abs(dx)===2&&Math.abs(dz)===2)continue;const px=x+dx,py=y+dy,pz=z+dz;
+        if(get(px,py,pz)===0&&hash(px,py,pz)>.25)set(px,py,pz,5);}
+    }
+  }
+  function buildMesh(){
+    const pos=[],nor=[],col=[],ind=[];let vc=0;
+    const c=new THREE.Color();
+    for(let y=0;y<HEIGHT;y++)for(let x=0;x<SIZE;x++)for(let z=0;z<SIZE;z++){
+      const b=world[idx(x,y,z)];if(!b)continue;const def=BLOCKS[b];
+      const base=(def.top!==undefined&&def.top!==undefined)?def.top:def.col;
+      for(const f of FACES){
+        const nx=x+f.dir[0],ny=y+f.dir[1],nz=z+f.dir[2];const nb=get(nx,ny,nz);
+        if(b===6){if(nb!==0)continue;}
+        else{if(isOpaque(nb))continue;}
+        const useTop=f.dir[1]===1;const hex=useTop?(def.top!==undefined?def.top:def.col):def.col;
+        c.setHex(hex);const v=0.9+hash(x,y,z)*.18;const sh=f.shade*(useTop?1:1);
+        const r=c.r*sh*v,g=c.g*sh*v,bb=c.b*sh*v;
+        for(const cr of f.corners){pos.push(x+cr[0],y+cr[1],z+cr[2]);nor.push(f.dir[0],f.dir[1],f.dir[2]);col.push(r,g,bb);}
+        ind.push(vc,vc+1,vc+2,vc+2,vc+1,vc+3);vc+=4;
+      }
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+    geo.setIndex(ind);
+    if(blockMesh){blockMesh.geometry.dispose();blockMesh.geometry=geo;}
+    else{blockMesh=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));blockMesh.castShadow=true;blockMesh.receiveShadow=true;scene.add(blockMesh);}
+    // вода
+    const wp=[],wn=[],wc=[],wi=[];let wv=0;
+    for(let y=0;y<HEIGHT;y++)for(let x=0;x<SIZE;x++)for(let z=0;z<SIZE;z++){
+      if(world[idx(x,y,z)]!==6)continue;
+      for(const f of FACES){
+        if(f.dir[1]===-1)continue;const nx=x+f.dir[0],ny=y+f.dir[1],nz=z+f.dir[2];const nb=get(nx,ny,nz);
+        if(nb!==0)continue;
+        c.setHex(0x3a86ff);const sh=f.shade;const r=c.r*sh,g=c.g*sh,bb=c.b*sh;
+        for(const cr of f.corners){wp.push(x+cr[0],y+cr[1],z+cr[2]);wn.push(f.dir[0],f.dir[1],f.dir[2]);wc.push(r,g,bb);}
+        wi.push(wv,wv+1,wv+2,wv+2,wv+1,wv+3);wv+=4;
+      }
+    }
+    const wg=new THREE.BufferGeometry();
+    wg.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));
+    wg.setAttribute('normal',new THREE.Float32BufferAttribute(wn,3));
+    wg.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));
+    wg.setIndex(wi);
+    if(waterMesh){waterMesh.geometry.dispose();waterMesh.geometry=wg;}
+    else{waterMesh=new THREE.Mesh(wg,new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.72,depthWrite:false,side:THREE.DoubleSide}));scene.add(waterMesh);}
+  }
+  function initThree(){
+    const r=root.getBoundingClientRect();
+    renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+    renderer.setSize(r.width,r.height);
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.outputEncoding=THREE.sRGBEncoding;
+    root.appendChild(renderer.domElement);
+    scene=new THREE.Scene();
+    scene.background=new THREE.Color(0x8fc7ff);
+    scene.fog=new THREE.Fog(0x9fd0ff,26,70);
+    camera=new THREE.PerspectiveCamera(74,r.width/Math.max(1,r.height),.1,180);
+    camera.rotation.order='YXZ';
+    hemi=new THREE.HemisphereLight(0xbfd9ff,0x4a5b3a,.85);scene.add(hemi);
+    sun=new THREE.DirectionalLight(0xfff2d0,1.15);
+    sun.position.set(SIZE*.3,SIZE*.9,SIZE*.35);sun.castShadow=true;
+    sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-24;sun.shadow.camera.right=24;
+    sun.shadow.camera.top=24;sun.shadow.camera.bottom=-24;sun.shadow.camera.near=1;sun.shadow.camera.far=80;
+    sun.shadow.bias=-.0018;scene.add(sun);scene.add(sun.target);
+    // облака
+    for(let i=0;i<10;i++){
+      const g=new THREE.BoxGeometry(rand(3,7),.6,rand(2,4));
+      const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.75}));
+      m.position.set(rand(-10,SIZE+10),rand(13,17),rand(-10,SIZE+10));m.userData.v=rand(.2,.7);scene.add(m);clouds.push(m);
+    }
+    highlight=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.002,1.002,1.002)),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));
+    highlight.visible=false;scene.add(highlight);
+    genWorld();buildMesh();
+    // спавн
+    const sx=Math.floor(SIZE/2),sz=Math.floor(SIZE/2);let sy=HEIGHT-1;while(sy>0&&!get(sx,sy,sz))sy--;
+    player.pos.set(sx+.5,sy+1.05,sz+.5);player.vel.set(0,0,0);player.yaw=rand(Math.PI*2);player.pitch=-.1;
+  }
+  function buildHud(){
+    hud.innerHTML=`
+      <div class="hud-panel" style="left:12px;top:12px;min-width:132px">
+        <div class="stat-row"><span>FPS</span><b id="mc-fps">60</b></div>
+        <div class="stat-row"><span>Позиция</span><b id="mc-pos">0 0 0</b></div>
+        <div class="stat-row"><span>Блоков</span><b id="mc-count">0</b></div>
+      </div>
+      <div id="mc-cross" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px #000">+</div>
+      <div style="position:absolute;right:12px;top:70px;display:flex;flex-direction:column;gap:10px">
+        <button class="icon-btn" id="mc-jump" style="width:64px;height:64px;border-radius:50%;font-size:22px">⬆</button>
+        <button class="icon-btn" id="mc-break" style="width:64px;height:64px;border-radius:50%;font-size:20px">⛏</button>
+        <button class="icon-btn" id="mc-place" style="width:64px;height:64px;border-radius:50%;font-size:20px">▣</button>
+      </div>
+      <div class="hotbar" id="mc-hotbar"></div>
+      <div id="mc-zones" style="position:absolute;inset:0;pointer-events:none">
+        <div id="mc-move" style="position:absolute;left:0;bottom:0;width:46%;height:62%;pointer-events:auto"></div>
+        <div id="mc-look" style="position:absolute;right:0;bottom:0;width:54%;height:78%;pointer-events:auto"></div>
+      </div>
+      <div class="hud-panel" style="right:12px;bottom:96px;max-width:210px;font-size:11px;line-height:1.5">Левая половина экрана — джойстик, правая — обзор. Кнопки справа: прыжок, разрушить, поставить.</div>`;
+    hudInfo={fps:$('#mc-fps',hud),pos:$('#mc-pos',hud),count:$('#mc-count',hud)};
+    hotbarEl=$('#mc-hotbar',hud);
+    HOTBAR.forEach((b,i)=>{
+      const def=BLOCKS[b];const slot=document.createElement('button');slot.className='slot'+(i===0?' sel':'');
+      slot.innerHTML=`<div class="sw" style="background:#${def.col.toString(16).padStart(6,'0')}"></div>${def.name}`;
+      slot.onclick=()=>{selSlot=i;api.sound('tap');$$('.slot',hotbarEl).forEach((s,j)=>s.classList.toggle('sel',j===i));};
+      hotbarEl.appendChild(slot);
+    });
+    btnJump=$('#mc-jump',hud);btnBreak=$('#mc-break',hud);btnPlace=$('#mc-place',hud);
+    btnJump.onpointerdown=e=>{e.preventDefault();jump();};
+    btnBreak.onpointerdown=e=>{e.preventDefault();breakBlock();};
+    btnPlace.onpointerdown=e=>{e.preventDefault();placeBlock();};
+    joyMove=makeJoystick($('#mc-move',hud),{size:128});
+    const lookZone=$('#mc-look',hud);let lpid=null,lx=0,ly=0;
+    lookZone.addEventListener('pointerdown',e=>{lpid=e.pointerId;lx=e.clientX;ly=e.clientY;lookZone.setPointerCapture(lpid);AudioSys.init();e.preventDefault();},{passive:false});
+    lookZone.addEventListener('pointermove',e=>{if(e.pointerId!==lpid)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+      player.yaw-=dx*.0052;player.pitch=clamp(player.pitch-dy*.0052,-1.45,1.45);e.preventDefault();},{passive:false});
+    const lend=e=>{if(e.pointerId===lpid)lpid=null;};
+    lookZone.addEventListener('pointerup',lend);lookZone.addEventListener('pointercancel',lend);
+    window.addEventListener('keydown',onKeyDown);window.addEventListener('keyup',onKeyUp);
+  }
+  function onKeyDown(e){keys[e.code]=true;if(e.code==='Space'){jump();e.preventDefault();}
+    if(e.code==='KeyF')breakBlock();if(e.code==='KeyR')placeBlock();
+    const map={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Digit5:4,Digit6:5};if(map[e.code]!==undefined){selSlot=map[e.code];$$('.slot',hotbarEl).forEach((s,j)=>s.classList.toggle('sel',j===map[e.code]));}}
+  function onKeyUp(e){keys[e.code]=false;}
+  function jump(){if(player.onGround){player.vel.y=8.6;player.onGround=false;api.sound('jump');}
+    else if(get(Math.floor(player.pos.x),Math.floor(player.pos.y),Math.floor(player.pos.z))===6){player.vel.y=4.5;api.sound('jump');}}
+  function rayTarget(){
+    const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(0,0),camera);rc.far=7;
+    const hits=rc.intersectObject(blockMesh,false);
+    if(!hits.length)return null;const h=hits[0];const n=h.face.normal;
+    const bx=Math.floor(h.point.x-n.x*.5),by=Math.floor(h.point.y-n.y*.5),bz=Math.floor(h.point.z-n.z*.5);
+    const px=Math.floor(h.point.x+n.x*.5),py=Math.floor(h.point.y+n.y*.5),pz=Math.floor(h.point.z+n.z*.5);
+    return {bx,by,bz,px,py,pz,dist:h.distance};
+  }
+  function breakBlock(){
+    const t=rayTarget();if(!t)return;const b=get(t.bx,t.by,t.bz);if(!b||b===6)return;
+    set(t.bx,t.by,t.bz,0);blockCount--;broken++;api.addCoins(b>=3?2:1);buildMesh();api.sound('break');spawnBurst(t.bx+.5,t.by+.5,t.bz+.5,b);
+  }
+  function placeBlock(){
+    const t=rayTarget();if(!t)return;const b=HOTBAR[selSlot];
+    if(get(t.px,t.py,t.pz)!==0&&get(t.px,t.py,t.pz)!==6)return;
+    // не ставить в себя
+    const p=player.pos,half=.32,h=1.72;
+    if(t.px+1>p.x-half&&t.px<p.x+half&&t.pz+1>p.z-half&&t.pz<p.z+half&&t.py+1>p.y&&t.py<p.y+h)return;
+    set(t.px,t.py,t.pz,b);blockCount++;buildMesh();api.sound('place');
+  }
+  let bursts=[];
+  function spawnBurst(x,y,z,b){const def=BLOCKS[b];const col=new THREE.Color(def.col);
+    for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.12),new THREE.MeshBasicMaterial({color:col}));
+      m.position.set(x+rand(-.3,.3),y+rand(-.3,.3),z+rand(-.3,.3));m.userData={vx:rand(-2.4,2.4),vy:rand(1,4),vz:rand(-2.4,2.4),t:0,life:rand(.4,.7)};scene.add(m);bursts.push(m);}}
+  function solidAt(x,y,z){return isOpaque(get(Math.floor(x),Math.floor(y),Math.floor(z)));}
+  function collides(p){
+    const h=.32,H=1.72;
+    for(let x=Math.floor(p.x-h);x<=Math.floor(p.x+h);x++)
+      for(let y=Math.floor(p.y);y<=Math.floor(p.y+H);y++)
+        for(let z=Math.floor(p.z-h);z<=Math.floor(p.z+h);z++)
+          if(isOpaque(get(x,y,z)))return true;
+    return false;
+  }
+  function update(dt){
+    // движение
+    let ix=0,iy=0;
+    if(joyMove){ix+=joyMove.x;iy+=joyMove.y;}
+    if(keys.KeyW||keys.ArrowUp)iy-=1;if(keys.KeyS||keys.ArrowDown)iy+=1;
+    if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;
+    const len=Math.hypot(ix,iy);if(len>1){ix/=len;iy/=len;}
+    const inWater=get(Math.floor(player.pos.x),Math.floor(player.pos.y+.4),Math.floor(player.pos.z))===6;
+    const speed=inWater?3.6:5.6;
+    const sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
+    const fx=-sy,fz=-cy;const rx=cy,rz=-sy;
+    player.vel.x=(rx*ix+fx*(-iy))*speed;
+    player.vel.z=(rz*ix+fz*(-iy))*speed;
+    player.vel.y+=(inWater?-7:-24)*dt;
+    if(inWater&&player.vel.y<-3.2)player.vel.y=-3.2;
+    // ось X
+    player.pos.x+=player.vel.x*dt;
+    if(collides(player.pos)){player.pos.x=player.vel.x>0?Math.floor(player.pos.x+.32)-.32-.001:Math.floor(player.pos.x-.32)+1+.32+.001;player.vel.x=0;}
+    // ось Z
+    player.pos.z+=player.vel.z*dt;
+    if(collides(player.pos)){player.pos.z=player.vel.z>0?Math.floor(player.pos.z+.32)-.32-.001:Math.floor(player.pos.z-.32)+1+.32+.001;player.vel.z=0;}
+    // ось Y
+    player.pos.y+=player.vel.y*dt;player.onGround=false;
+    if(collides(player.pos)){
+      if(player.vel.y<=0){player.pos.y=Math.floor(player.pos.y)+1.001;player.onGround=true;}
+      else{player.pos.y=Math.floor(player.pos.y+1.72)-1.72-.001;}
+      player.vel.y=0;
+    }
+    if(player.pos.y<-4){const sx=Math.floor(SIZE/2),sz=Math.floor(SIZE/2);let sy=HEIGHT-1;while(sy>0&&!get(sx,sy,sz))sy--;player.pos.set(sx+.5,sy+1.05,sz+.5);player.vel.set(0,0,0);}
+    player.pos.x=clamp(player.pos.x,.4,SIZE-.4);player.pos.z=clamp(player.pos.z,.4,SIZE-.4);
+    camera.position.set(player.pos.x,player.pos.y+1.62,player.pos.z);
+    camera.rotation.x=player.pitch;camera.rotation.y=player.yaw;
+    sun.target.position.set(player.pos.x,0,player.pos.z);sun.position.set(player.pos.x+18,34,player.pos.z+14);
+    // выделение блока
+    const t=rayTarget();
+    if(t){highlight.visible=true;highlight.position.set(t.bx+.5,t.by+.5,t.bz+.5);}else highlight.visible=false;
+    // облака
+    for(const c of clouds){c.position.x+=c.userData.v*dt;if(c.position.x>SIZE+14)c.position.x=-14;}
+    // частицы
+    for(let i=bursts.length-1;i>=0;i--){const m=bursts[i];m.userData.t+=dt;if(m.userData.t>m.userData.life){scene.remove(m);m.geometry.dispose();m.material.dispose();bursts.splice(i,1);continue;}
+      m.position.x+=m.userData.vx*dt;m.position.y+=m.userData.vy*dt;m.position.z+=m.userData.vz*dt;m.userData.vy-=9*dt;m.rotation.x+=dt*5;m.rotation.y+=dt*4;}
+    // HUD
+    fpsAcc+=dt;fpsN++;fpsTimer+=dt;
+    if(fpsTimer>=.5){fps=Math.round(fpsN/fpsAcc);fpsAcc=0;fpsN=0;fpsTimer=0;
+      hudInfo.fps.textContent=fps;hudInfo.pos.textContent=`${Math.floor(player.pos.x)} ${Math.floor(player.pos.y)} ${Math.floor(player.pos.z)}`;}
+  }
+  function loop(now){
+    if(disposed)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);renderer.render(scene,camera);
+  }
+  function resize(){
+    if(!renderer)return;const r=root.getBoundingClientRect();
+    renderer.setSize(r.width,r.height);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();
+  }
+  function start(){
+    initThree();buildHud();resize();last=performance.now();running=true;raf=requestAnimationFrame(loop);
+    hudInfo.count.textContent=fmt(blockCount);
+  }
+  function destroy(){
+    disposed=true;running=false;cancelAnimationFrame(raf);api.setBest('minicraft',broken);
+    window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);
+    for(const m of bursts){scene.remove(m);m.geometry.dispose();m.material.dispose();}bursts=[];
+    clouds.forEach(c=>{scene.remove(c);c.geometry.dispose();c.material.dispose();});clouds=[];
+    if(blockMesh){blockMesh.geometry.dispose();blockMesh.material.dispose();}
+    if(waterMesh){waterMesh.geometry.dispose();waterMesh.material.dispose();}
+    if(highlight){highlight.geometry.dispose();highlight.material.dispose();}
+    if(renderer){renderer.dispose();renderer.forceContextLoss();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}
+    hud.innerHTML='';
+  }
+  return {start,resize,destroy};
+}
+/* ============================================================
+   ИГРА 3 — BRAWL ARENA 3D (экшен с видом сверху на Three.js)
+   ============================================================ */
+function createBrawlArena({root,hud,api}){
+  if(!window.THREE){return {start(){api.modal({title:'Three.js не загружен',text:'Проверьте подключение к интернету или локальный файл three.min.js.',buttons:[{label:'В меню',onClick:closeGame}]});},resize(){},destroy(){}};}
+  const ARENA=21,HALF=ARENA;
+  let renderer,scene,camera,sun,hemi,floor,gridTex;
+  let raf=0,last=0,disposed=false,running=false;
+  let player,enemies=[],bullets=[],particles=[],pickups=[],obstacles=[],rings=[];
+  let wave=0,score=0,kills=0,coinsEarned=0,ult=0,ultActive=false,autoFire=true,spawnTimer=0,waveDelay=0,gameOver=false;
+  let joyMove=null,joyAim=null,fireCd=0,hurtCd=0,shake=0;
+  let hudEls={};
+  const V3=THREE.Vector3;
+  function makeFloorTexture(){
+    const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+    g.fillStyle='#202a44';g.fillRect(0,0,256,256);
+    for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${rand(.01,.05)})`;g.fillRect(rand(256),rand(256),rand(1,3),rand(1,3));}
+    g.strokeStyle='rgba(255,255,255,.09)';g.lineWidth=2;g.strokeRect(1,1,254,254);
+    g.strokeStyle='rgba(91,140,255,.16)';g.lineWidth=1;
+    for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,256);g.stroke();g.beginPath();g.moveTo(0,i*64);g.lineTo(256,i*64);g.stroke();}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,10);return t;
+  }
+  function initThree(){
+    const r=root.getBoundingClientRect();
+    renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+    renderer.setSize(r.width,r.height);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.outputEncoding=THREE.sRGBEncoding;root.appendChild(renderer.domElement);
+    scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0f1e);scene.fog=new THREE.Fog(0x0a0f1e,34,70);
+    camera=new THREE.PerspectiveCamera(58,r.width/Math.max(1,r.height),.1,120);
+    hemi=new THREE.HemisphereLight(0x9fc0ff,0x1a2238,.8);scene.add(hemi);
+    sun=new THREE.DirectionalLight(0xfff0d0,1.05);sun.position.set(12,26,8);sun.castShadow=true;
+    sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-26;sun.shadow.camera.right=26;sun.shadow.camera.top=26;sun.shadow.camera.bottom=-26;sun.shadow.camera.far=80;sun.shadow.bias=-.002;
+    scene.add(sun);
+    gridTex=makeFloorTexture();
+    floor=new THREE.Mesh(new THREE.PlaneGeometry(ARENA*2,ARENA*2),new THREE.MeshLambertMaterial({map:gridTex,color:0xffffff}));
+    floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+    // стены
+    const wallMat=new THREE.MeshLambertMaterial({color:0x2b3a63});
+    const wallGeo=new THREE.BoxGeometry(ARENA*2+2,2.4,1);
+    [[0,-HALF-.5,0],[0,HALF+.5,0]].forEach(p=>{const w=new THREE.Mesh(wallGeo,wallMat);w.position.set(p[0],1.2,p[2]);w.castShadow=true;w.receiveShadow=true;scene.add(w);});
+    const wallGeo2=new THREE.BoxGeometry(1,2.4,ARENA*2+2);
+    [[-HALF-.5,0],[HALF+.5,0]].forEach(p=>{const w=new THREE.Mesh(wallGeo2,wallMat);w.position.set(p[0],1.2,0);w.castShadow=true;w.receiveShadow=true;scene.add(w);});
+    // препятствия
+    const obsMat=new THREE.MeshLambertMaterial({color:0x3d5680});
+    const obsMat2=new THREE.MeshLambertMaterial({color:0x5a4a80});
+    for(let i=0;i<9;i++){
+      const w=rand(2.2,4.5),d=rand(2.2,4.5),h=rand(1.2,2.6);
+      let x=0,z=0,tries=0;
+      do{x=rand(-HALF+4,HALF-4);z=rand(-HALF+4,HALF-4);tries++;}while(tries<30&&Math.hypot(x,z)<6);
+      const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),i%2?obsMat:obsMat2);
+      m.position.set(x,h/2,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+      obstacles.push({x,z,w,d,h});
+    }
+    // игрок
+    player={pos:new V3(0,0,0),vel:new V3(),hp:100,maxHp:100,radius:.55,speed:6.4,aim:0,body:null,gun:null,barFg:null,barBg:null};
+    const g=new THREE.Group();
+    const bodyMat=new THREE.MeshLambertMaterial({color:0x4f8cff});
+    const body=new THREE.Mesh(new THREE.BoxGeometry(.72,.9,.72),bodyMat);body.position.y=.45;body.castShadow=true;g.add(body);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(.42,.34,.42),new THREE.MeshLambertMaterial({color:0xd8e6ff}));head.position.y=1.05;head.castShadow=true;g.add(head);
+    const gun=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.8),new THREE.MeshLambertMaterial({color:0x222a3d}));gun.position.set(.28,.62,.45);gun.castShadow=true;g.add(gun);
+    player.body=g;player.gun=gun;
+    const barBg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x1a2030,depthTest:false}));barBg.scale.set(1.1,.12,1);barBg.position.y=1.55;g.add(barBg);
+    const barFg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x38d996,depthTest:false}));barFg.scale.set(1.04,.08,1);barFg.position.y=1.55;g.add(barFg);
+    player.barFg=barFg;player.barBg=barBg;
+    scene.add(g);
+  }
+  function buildHud(){
+    hud.innerHTML=`
+      <div class="hud-panel" style="left:12px;top:12px;width:190px">
+        <div class="stat-row"><span>Волна</span><b id="ba-wave">1</b></div>
+        <div class="stat-row"><span>Счёт</span><b id="ba-score">0</b></div>
+        <div class="stat-row"><span>Монеты</span><b id="ba-coins" style="color:var(--gold)">0</b></div>
+        <div style="margin-top:6px"><div style="font-size:10px;color:var(--muted);margin-bottom:3px">ЗДОРОВЬЕ</div><div class="bar hp"><i id="ba-hp" style="width:100%"></i></div></div>
+        <div style="margin-top:6px"><div style="font-size:10px;color:var(--muted);margin-bottom:3px">УЛЬТА</div><div class="bar ult"><i id="ba-ult" style="width:0%"></i></div></div>
+      </div>
+      <div style="position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+        <button class="icon-btn" id="ba-auto" style="font-size:11px">Автоогонь: ВКЛ</button>
+        <button class="icon-btn" id="ba-ultbtn" style="width:66px;height:66px;border-radius:50%;font-size:12px;font-weight:900;background:linear-gradient(135deg,#7c5bff,#5b8cff);opacity:.45">УЛЬТА</button>
+      </div>
+      <div id="ba-zones" style="position:absolute;inset:0;pointer-events:none">
+        <div id="ba-move" style="position:absolute;left:0;bottom:0;width:44%;height:64%;pointer-events:auto"></div>
+        <div id="ba-aim" style="position:absolute;right:0;bottom:0;width:56%;height:72%;pointer-events:auto"></div>
+      </div>`;
+    hudEls={wave:$('#ba-wave',hud),score:$('#ba-score',hud),coins:$('#ba-coins',hud),hp:$('#ba-hp',hud),ult:$('#ba-ult',hud),
+      auto:$('#ba-auto',hud),ultbtn:$('#ba-ultbtn',hud)};
+    hudEls.auto.onclick=()=>{autoFire=!autoFire;hudEls.auto.textContent='Автоогонь: '+(autoFire?'ВКЛ':'ВЫКЛ');api.sound('tap');};
+    hudEls.ultbtn.onpointerdown=e=>{e.preventDefault();activateUlt();};
+    joyMove=makeJoystick($('#ba-move',hud),{size:126});
+    joyAim=makeJoystick($('#ba-aim',hud),{size:126,onMove:(x,y)=>{if(Math.hypot(x,y)>.2)player.aim=Math.atan2(y,x);}});
+    window.addEventListener('keydown',onKeyDown);window.addEventListener('keyup',onKeyUp);
+  }
+  let keys={};
+  function onKeyDown(e){keys[e.code]=true;if(e.code==='Space'){activateUlt();e.preventDefault();}}
+  function onKeyUp(e){keys[e.code]=false;}
+  function activateUlt(){
+    if(ult<100||gameOver)return;ult=0;ultActive=true;api.sound('ult');
+    rings.push({mesh:makeRing(),t:0});
+    for(const e of enemies){const d=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);
+      if(d<8){damageEnemy(e,65);const a=Math.atan2(e.pos.z-player.pos.z,e.pos.x-player.pos.x);e.pos.x+=Math.cos(a)*2.2;e.pos.z+=Math.sin(a)*2.2;}}
+    shake=.5;
+  }
+  function makeRing(){
+    const geo=new THREE.RingGeometry(.4,.7,40);const mat=new THREE.MeshBasicMaterial({color:0x8fd0ff,transparent:true,opacity:.9,side:THREE.DoubleSide});
+    const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.set(player.pos.x,.05,player.pos.z);scene.add(m);return m;
+  }
+  function spawnParticles(x,y,z,col,n=12,spread=4){
+    for(let i=0;i<n;i++){
+      const m=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,.14),new THREE.MeshBasicMaterial({color:col,transparent:true}));
+      m.position.set(x,y,z);m.userData={vx:rand(-spread,spread),vy:rand(1,5),vz:rand(-spread,spread),t:0,life:rand(.3,.7)};
+      scene.add(m);particles.push(m);
+    }
+  }
+  function spawnEnemy(){
+    const type=choice(['chaser','chaser','shooter','tank']);
+    const cfg={chaser:{hp:40+wave*8,speed:rand(3.2,4.2),col:0xff5d73,score:100,coin:3,r:.5,h:.8,dmg:12},
+               shooter:{hp:30+wave*6,speed:rand(2.4,3.1),col:0xc084fc,score:150,coin:4,r:.45,h:.9,dmg:8},
+               tank:{hp:110+wave*16,speed:rand(1.5,2),col:0xffb648,score:250,coin:7,r:.75,h:1.3,dmg:20}}[type];
+    let x=0,z=0,tries=0;
+    do{const side=randi(0,3);const t=rand(-HALF+2,HALF-2);
+      if(side===0){x=t;z=-HALF+1.5;}else if(side===1){x=t;z=HALF-1.5;}else if(side===2){x=-HALF+1.5;z=t;}else{x=HALF-1.5;z=t;}
+      tries++;}while(tries<20&&Math.hypot(x-player.pos.x,z-player.pos.z)<9);
+    const g=new THREE.Group();
+    const body=new THREE.Mesh(new THREE.BoxGeometry(cfg.r*1.4,cfg.h,cfg.r*1.4),new THREE.MeshLambertMaterial({color:cfg.col}));
+    body.position.y=cfg.h/2;body.castShadow=true;g.add(body);
+    const eye=new THREE.Mesh(new THREE.BoxGeometry(cfg.r*.9,.12,.12),new THREE.MeshBasicMaterial({color:0xffffff}));
+    eye.position.set(0,cfg.h*.72,cfg.r*.72);g.add(eye);
+    const barBg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x1a2030,depthTest:false}));barBg.scale.set(1,.1,1);barBg.position.y=cfg.h+.35;g.add(barBg);
+    const barFg=new THREE.Sprite(new THREE.SpriteMaterial({color:0xff5d73,depthTest:false}));barFg.scale.set(.94,.06,1);barFg.position.y=cfg.h+.35;g.add(barFg);
+    g.position.set(x,0,z);g.scale.set(.01,.01,.01);scene.add(g);
+    enemies.push({pos:new V3(x,0,z),vel:new V3(),type,cfg,hp:cfg.hp,maxHp:cfg.hp,body:g,barFg,fireCd:rand(1,2.4),meleeCd:0,spawnT:0,flash:0});
+  }
+  function damageEnemy(e,d){
+    e.hp-=d;e.flash=.12;ult=clamp(ult+2,0,100);
+    spawnParticles(e.pos.x,.8,e.pos.z,0xffe08a,6,3);
+    if(e.hp<=0)killEnemy(e);else api.sound('hit');
+  }
+  function killEnemy(e){
+    const i=enemies.indexOf(e);if(i<0)return;enemies.splice(i,1);
+    scene.remove(e.body);e.body.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});
+    score+=e.cfg.score;kills++;ult=clamp(ult+18,0,100);coinsEarned+=e.cfg.coin;api.addCoins(e.cfg.coin);
+    spawnParticles(e.pos.x,.7,e.pos.z,e.cfg.col,18,5);api.sound('kill');
+    if(Math.random()<.32)spawnPickup(e.pos.x,e.pos.z,'hp');
+    else if(Math.random()<.55)spawnPickup(e.pos.x,e.pos.z,'crystal');
+    updateHud();
+  }
+  function spawnPickup(x,z,kind){
+    let m;
+    if(kind==='hp'){m=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshLambertMaterial({color:0x38d996,emissive:0x0d5a3a}));}
+    else{m=new THREE.Mesh(new THREE.OctahedronGeometry(.34),new THREE.MeshLambertMaterial({color:0xffd166,emissive:0x6b4a00}));}
+    m.position.set(x,.55,z);m.castShadow=true;scene.add(m);pickups.push({mesh:m,kind,t:rand(6)});
+  }
+  function fireBullet(from,angle,friendly,speed=17,dmg=12){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(friendly?.13:.16,8,8),new THREE.MeshBasicMaterial({color:friendly?0x8fd0ff:0xff6b81}));
+    m.position.set(from.x,.72,from.z);scene.add(m);
+    bullets.push({mesh:m,vx:Math.cos(angle)*speed,vy:0,vz:Math.sin(angle)*speed,life:1.6,friendly,dmg});
+    if(friendly)api.sound('shoot');
+  }
+  function circleRectCollide(px,pz,r,o){
+    const cx=clamp(px,o.x-o.w/2,o.x+o.w/2),cz=clamp(pz,o.z-o.d/2,o.z+o.d/2);
+    return Math.hypot(px-cx,pz-cz)<r;
+  }
+  function moveCircle(pos,dx,dz,r){
+    let nx=pos.x+dx,nz=pos.z;
+    for(const o of obstacles)if(circleRectCollide(nx,nz,r,o)){nx=pos.x;break;}
+    nx=clamp(nx,-HALF+r,HALF-r);pos.x=nx;
+    nz=pos.z+dz;
+    for(const o of obstacles)if(circleRectCollide(nx,nz,r,o)){nz=pos.z;break;}
+    nz=clamp(nz,-HALF+r,HALF-r);pos.z=nz;
+  }
+  function update(dt){
+    if(gameOver)return;
+    // волны
+    if(enemies.length===0){
+      if(waveDelay<=0){wave++;waveDelay=2.2;api.toast('Волна '+wave);api.sound('event');const bonus=wave*2;coinsEarned+=bonus;api.addCoins(bonus);}
+      waveDelay-=dt;
+      if(waveDelay<=0){const count=3+wave*2;for(let i=0;i<count;i++)spawnEnemy();}
+    }
+    // игрок
+    let ix=joyMove.x,iy=joyMove.y;
+    if(keys.KeyW||keys.ArrowUp)iy-=1;if(keys.KeyS||keys.ArrowDown)iy+=1;
+    if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;
+    const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l;}
+    moveCircle(player.pos,ix*player.speed*dt,iy*player.speed*dt,player.radius);
+    let aiming=joyAim.isDown()&&Math.hypot(joyAim.x,joyAim.y)>.22;
+    if(aiming)player.aim=Math.atan2(joyAim.y,joyAim.x);
+    else if(autoFire&&enemies.length){
+      let best=null,bd=1e9;for(const e of enemies){const d=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);if(d<bd){bd=d;best=e;}}
+      if(best)player.aim=Math.atan2(best.pos.z-player.pos.z,best.pos.x-player.pos.x);
+    }
+    player.body.position.copy(player.pos);player.body.rotation.y=player.aim;
+    player.barFg.scale.x=.94*clamp(player.hp/player.maxHp,0,1);
+    // стрельба
+    fireCd-=dt;
+    const wantFire=aiming||(autoFire&&enemies.length>0);
+    if(wantFire&&fireCd<=0){fireCd=.22;fireBullet(player.pos,player.aim,true,18,12);}
+    // враги
+    for(let i=enemies.length-1;i>=0;i--){
+      const e=enemies[i];
+      if(e.spawnT<.35){e.spawnT+=dt;const s=clamp(e.spawnT/.35,.01,1);e.body.scale.set(s,s,s);}
+      const dx=player.pos.x-e.pos.x,dz=player.pos.z-e.pos.z;const dist=Math.hypot(dx,dz)||.001;
+      let mx=dx/dist,mz=dz/dist;
+      if(e.type==='shooter'&&dist<8){mx*=-.4;mz*=-.4;}
+      if(e.type==='shooter'&&dist<5){mx=0;mz=0;}
+      // обход препятствий
+      const nx=e.pos.x+mx*e.cfg.speed*dt,nz=e.pos.z+mz*e.cfg.speed*dt;
+      let blocked=false;for(const o of obstacles)if(circleRectCollide(nx,nz,e.cfg.r,o)){blocked=true;break;}
+      if(blocked){const px=-mz,pz=mx;moveCircle(e.pos,px*e.cfg.speed*dt,pz*e.cfg.speed*dt,e.cfg.r);}
+      else moveCircle(e.pos,mx*e.cfg.speed*dt,mz*e.cfg.speed*dt,e.cfg.r);
+      e.body.position.copy(e.pos);e.body.rotation.y=Math.atan2(dx,dz);
+      e.barFg.scale.x=.94*clamp(e.hp/e.maxHp,0,1);
+      if(e.flash>0){e.flash-=dt;e.body.children[0].material.emissive=new THREE.Color(0xffffff).multiplyScalar(e.flash*4);}
+      else e.body.children[0].material.emissive.setHex(0x000000);
+      if(e.type==='shooter'){
+        e.fireCd-=dt;
+        if(e.fireCd<=0&&dist<17){e.fireCd=rand(1.3,2.1);fireBullet(e.pos,Math.atan2(dz,dx),false,12,9);}
+      }else{
+        e.meleeCd-=dt;
+        if(dist<1.1&&e.meleeCd<=0){e.meleeCd=.8;hurtPlayer(e.cfg.dmg);}
+      }
+    }
+    // пули
+    for(let i=bullets.length-1;i>=0;i--){
+      const b=bullets[i];b.life-=dt;b.mesh.position.x+=b.vx*dt;b.mesh.position.z+=b.vz*dt;
+      const p=b.mesh.position;let dead=b.life<=0||Math.abs(p.x)>HALF||Math.abs(p.z)>HALF;
+      if(!dead)for(const o of obstacles){if(Math.abs(p.x-o.x)<o.w/2&&Math.abs(p.z-o.z)<o.d/2&&p.y<o.h){dead=true;break;}}
+      if(!dead&&b.friendly){
+        for(const e of enemies){if(Math.hypot(e.pos.x-p.x,e.pos.z-p.z)<e.cfg.r+.2){damageEnemy(e,b.dmg);dead=true;break;}}
+      }else if(!dead&&!b.friendly){
+        if(Math.hypot(player.pos.x-p.x,player.pos.z-p.z)<player.radius+.2){hurtPlayer(b.dmg);dead=true;}
+      }
+      if(dead){spawnParticles(p.x,p.y,p.z,b.friendly?0x8fd0ff:0xff6b81,5,2.5);scene.remove(b.mesh);b.mesh.geometry.dispose();b.mesh.material.dispose();bullets.splice(i,1);}
+    }
+    // подбор
+    for(let i=pickups.length-1;i>=0;i--){
+      const p=pickups[i];p.t+=dt;p.mesh.rotation.y+=dt*2;p.mesh.position.y=.55+Math.sin(p.t*3)*.1;
+      const d=Math.hypot(p.mesh.position.x-player.pos.x,p.mesh.position.z-player.pos.z);
+      if(d<2.2){p.mesh.position.x=lerp(p.mesh.position.x,player.pos.x,dt*6);p.mesh.position.z=lerp(p.mesh.position.z,player.pos.z,dt*6);}
+      if(d<.8){
+        if(p.kind==='hp'){player.hp=clamp(player.hp+25,0,player.maxHp);api.toast('+25 HP');}
+        else{coinsEarned+=5;api.addCoins(5);api.toast('+5 монет');}
+        api.sound('pickup');spawnParticles(p.mesh.position.x,.7,p.mesh.position.z,p.kind==='hp'?0x38d996:0xffd166,10,3);
+        scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();pickups.splice(i,1);updateHud();
+      }
+    }
+    // частицы
+    for(let i=particles.length-1;i>=0;i--){const m=particles[i];m.userData.t+=dt;if(m.userData.t>m.userData.life){scene.remove(m);m.geometry.dispose();m.material.dispose();particles.splice(i,1);continue;}
+      m.position.x+=m.userData.vx*dt;m.position.y+=m.userData.vy*dt;m.position.z+=m.userData.vz*dt;m.userData.vy-=10*dt;m.material.opacity=1-m.userData.t/m.userData.life;}
+    // кольца ульты
+    for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.t+=dt;const s=1+r.t*22;r.mesh.scale.set(s,s,s);r.mesh.material.opacity=Math.max(0,.9-r.t*1.4);
+      if(r.t>.7){scene.remove(r.mesh);r.mesh.geometry.dispose();r.mesh.material.dispose();rings.splice(i,1);}}
+    // камера
+    shake=Math.max(0,shake-dt*1.6);
+    const sx=shake>0?rand(-1,1)*shake*.4:0,sz=shake>0?rand(-1,1)*shake*.4:0;
+    camera.position.set(player.pos.x+sx,27,player.pos.z+12+sz);
+    camera.lookAt(player.pos.x,0,player.pos.z);
+    sun.position.set(player.pos.x+12,26,player.pos.z+8);sun.target.position.copy(player.pos);sun.target.updateMatrixWorld();
+    updateHud();
+  }
+  function hurtPlayer(d){
+    if(hurtCd>0)return;hurtCd=.25;player.hp-=d;shake=.35;api.sound('hurt');
+    spawnParticles(player.pos.x,.8,player.pos.z,0xff5d73,10,4);
+    if(player.hp<=0){player.hp=0;endGame();}
+    updateHud();
+  }
+  function updateHud(){
+    hudEls.wave.textContent=wave;hudEls.score.textContent=fmt(score);hudEls.coins.textContent=fmt(coinsEarned);
+    hudEls.hp.style.width=clamp(player.hp/player.maxHp*100,0,100)+'%';
+    hudEls.ult.style.width=clamp(ult,0,100)+'%';
+    hudEls.ultbtn.style.opacity=ult>=100?1:.45;
+    hudEls.ultbtn.style.boxShadow=ult>=100?'0 0 22px rgba(124,91,255,.8)':'none';
+  }
+  function endGame(){
+    gameOver=true;const isBest=api.setBest('brawlarena',score);api.sound('gameover');
+    api.modal({title:'Вы погибли',text:`Волна: <b>${wave}</b> · Убийства: <b>${kills}</b><br>Счёт: <b>${fmt(score)}</b><br>Монеты: <b style="color:var(--gold)">+${fmt(coinsEarned)}</b>${isBest?'<br>🏆 Новый рекорд!':''}<br>Рекорд: ${fmt(api.best('brawlarena'))}`,
+      buttons:[{label:'Заново',cls:'gold',onClick:()=>{reset();}},{label:'В меню',cls:'ghost',onClick:()=>{closeGame();}}]});
+  }
+  function reset(){
+    for(const e of enemies){scene.remove(e.body);e.body.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}
+    for(const b of bullets){scene.remove(b.mesh);b.mesh.geometry.dispose();b.mesh.material.dispose();}
+    for(const p of pickups){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();}
+    for(const p of particles){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();}
+    enemies=[];bullets=[];pickups=[];particles=[];
+    wave=0;score=0;kills=0;coinsEarned=0;ult=0;ultActive=false;waveDelay=0;gameOver=false;fireCd=0;hurtCd=0;
+    player.hp=player.maxHp;player.pos.set(0,0,0);player.aim=0;updateHud();
+  }
+  function loop(now){
+    if(disposed)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+    hurtCd=Math.max(0,hurtCd-dt);update(dt);renderer.render(scene,camera);
+  }
+  function resize(){if(!renderer)return;const r=root.getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();}
+  function start(){initThree();buildHud();resize();last=performance.now();running=true;raf=requestAnimationFrame(loop);updateHud();}
+  function destroy(){
+    disposed=true;running=false;cancelAnimationFrame(raf);
+    window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);
+    enemies.forEach(e=>{scene.remove(e.body);e.body.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});});
+    bullets.forEach(b=>{scene.remove(b.mesh);b.mesh.geometry.dispose();b.mesh.material.dispose();});
+    pickups.forEach(p=>{scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();});
+    particles.forEach(p=>{scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();});
+    rings.forEach(r=>{scene.remove(r.mesh);r.mesh.geometry.dispose();r.mesh.material.dispose();});
+    obstacles.forEach(o=>{});
+    if(gridTex)gridTex.dispose();
+    if(floor){floor.geometry.dispose();floor.material.dispose();}
+    if(renderer){renderer.dispose();renderer.forceContextLoss();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}
+    hud.innerHTML='';
+  }
+  return {start,resize,destroy};
+}
+/* ============================================================
+   ИГРА 4 — БИЗНЕС-СИМУЛЯТОР МАЙНЕРА (2D + прокачка)
+   ============================================================ */
+function createMinerSim({root,hud,api}){
+  const MODELS=[
+    {id:'gtx1060',name:'GTX 1060',cost:120,hash:8,power:120,col:'#38d996'},
+    {id:'rtx3060',name:'RTX 3060',cost:430,hash:22,power:170,col:'#5b8cff'},
+    {id:'rtx4070',name:'RTX 4070',cost:1150,hash:55,power:200,col:'#7c5bff'},
+    {id:'rtx4090',name:'RTX 4090',cost:3100,hash:130,power:320,col:'#ff8fd0'},
+    {id:'asic',name:'ASIC S19',cost:8800,hash:420,power:900,col:'#ffd166'}
+  ];
+  const UPGRADES=[
+    {id:'cooling',name:'❄ Охлаждение',desc:'-5°C к температуре за уровень',base:260,mul:1.8},
+    {id:'oc',name:'⚡ Разгон',desc:'+12% хешрейта, +8% потребления, +2.5°C',base:420,mul:2.0},
+    {id:'tariff',name:'🔌 Дешёвый тариф',desc:'-15% к стоимости электроэнергии',base:320,mul:1.9}
+  ];
+  let st={models:{},cooling:0,oc:0,tariff:0,kurs:1,totalEarned:0,event:null,eventT:0,overheatT:0,boost:false,boostCd:0,boostTime:0,playtime:0};
+  try{const saved=Save.up('miner');if(saved)st=Object.assign(st,saved);}catch(e){}
+  let raf=0,interval=0,last=0,tickN=0,canvas,ctx,W=0,H=0,els={};
+  const defSt=()=>({models:{},cooling:0,oc:0,tariff:0,kurs:1,totalEarned:0,event:null,eventT:0,overheatT:0,boost:false,boostCd:0,boostTime:0,playtime:0});
+  function save(){Save.up('miner',st);api.setBest('minersim',Math.floor(st.totalEarned));}
+  function hashrate(){let h=0;for(const m of MODELS)h+=(st.models[m.id]||0)*m.hash;return h*(1+st.oc*.12);}
+  function power(){let p=0;for(const m of MODELS)p+=(st.models[m.id]||0)*m.power;return p*(1+st.oc*.08);}
+  function temp(){let t=34+power()/16-st.cooling*5+st.oc*2.5;if(st.event==='heat')t+=12;if(st.overheatT>0)t+=9;if(st.boost)t+=4;return t;}
+  function kursMul(){let k=st.kurs;if(st.event==='pump')k*=1.35;else if(st.event==='dump')k*=.7;return k;}
+  function income(){if(st.overheatT>0)return 0;const throt=temp()>80?clamp(1-(temp()-80)*.02,.5,1):1;return hashrate()*.012*kursMul()*throt*(st.boost?4:1);}
+  function elec(){let c=power()*.00025*(1-st.tariff*.15);if(st.event==='surge')c*=2;return c;}
+  function net(){return income()-elec();}
+  function modelCost(m){return Math.floor(m.cost*Math.pow(1.15,(st.models[m.id]||0)));}
+  function upgCost(u){const lvl=u.id==='cooling'?st.cooling:u.id==='oc'?st.oc:st.tariff;return Math.floor(u.base*Math.pow(u.mul,lvl));}
+  function start(){
+    buildDom();resize();last=performance.now();raf=requestAnimationFrame(draw);
+    interval=setInterval(tick,1000);
+    window.addEventListener('resize',resize);
+  }
+  function buildDom(){
+    root.innerHTML=`
+    <style>
+      .miner{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a1020,#080c18);overflow:hidden}
+      .m-top{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 10px 6px}
+      .m-stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;min-width:0}
+      .m-stat span{display:block;font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+      .m-stat b{font-size:13px;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .m-tabs{display:flex;gap:6px;padding:2px 10px 8px}
+      .m-tab{flex:1;padding:9px 4px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--muted)}
+      .m-tab.active{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+      .m-pages{flex:1;overflow:hidden;position:relative;min-height:0}
+      .m-page{position:absolute;inset:0;overflow-y:auto;padding:4px 10px 16px;scrollbar-width:thin}
+      #m-canvas{width:100%;height:190px;border-radius:14px;background:#0a0f1e;border:1px solid var(--line);display:block}
+      .m-boost{width:100%;margin-top:10px;padding:14px;border-radius:14px;font-size:15px;font-weight:900;
+        background:linear-gradient(135deg,#ffd166,#ff9a3c);color:#241a05;box-shadow:0 10px 22px rgba(255,170,60,.3)}
+      .m-boost:disabled{opacity:.45;filter:grayscale(.6)}
+      .m-card{border:1px solid var(--line);border-radius:14px;padding:11px;background:rgba(255,255,255,.04);margin-bottom:9px;display:flex;align-items:center;gap:10px}
+      .m-card .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+      .m-card .inf{flex:1;min-width:0}
+      .m-card h4{font-size:13px}
+      .m-card small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;line-height:1.35}
+      .m-card .btn{padding:9px 12px;font-size:11.5px;border-radius:10px;flex:0 0 auto}
+      .m-section{font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px}
+      .m-note{font-size:11px;color:var(--muted);line-height:1.5;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+      .m-big{font-size:22px;font-weight:900;color:var(--gold);text-align:center;margin:6px 0 2px}
+      .m-sub{text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px}
+    </style>
+    <div class="miner">
+      <div class="m-top">
+        <div class="m-stat"><span>Доход/с</span><b id="m-income" style="color:var(--good)">0</b></div>
+        <div class="m-stat"><span>Расход/с</span><b id="m-elec" style="color:var(--bad)">0</b></div>
+        <div class="m-stat"><span>Темп.</span><b id="m-temp">34°</b></div>
+        <div class="m-stat"><span>Курс</span><b id="m-kurs">x1.00</b></div>
+      </div>
+      <div class="m-tabs">
+        <button class="m-tab active" data-p="mine">⛏ Майнинг</button>
+        <button class="m-tab" data-p="shop">🛒 Видеокарты</button>
+        <button class="m-tab" data-p="upg">⚙ Улучшения</button>
+        <button class="m-tab" data-p="stats">📊 Статистика</button>
+      </div>
+      <div class="m-pages">
+        <div class="m-page" id="m-page-mine">
+          <canvas id="m-canvas"></canvas>
+          <div class="m-big" id="m-net">+0.00 / c</div>
+          <div class="m-sub" id="m-sub">Хешрейт 0 MH/s ·  POWER 0 W</div>
+          <button class="m-boost" id="m-boost">⚡ УСКОРИТЬ (x4)</button>
+          <div class="m-note" id="m-event">Событий нет. Следите за температурой: выше 80°C начнётся троттлинг, выше 95°C — аварийная остановка.</div>
+        </div>
+        <div class="m-page hidden" id="m-page-shop"><div class="m-section">Видеокарты и майнеры</div><div id="m-shop"></div>
+          <div class="m-note">Цена каждой следующей единицы вырастет на 15%. Монеты списываются из общего баланса GameHub.</div></div>
+        <div class="m-page hidden" id="m-page-upg"><div class="m-section">Улучшения фермы</div><div id="m-upg"></div></div>
+        <div class="m-page hidden" id="m-page-stats"><div class="m-section">Статистика фермы</div><div id="m-stats"></div></div>
+      </div>
+    </div>`;
+    canvas=$('#m-canvas',root);ctx=canvas.getContext('2d');
+    $$('.m-tab',root).forEach(b=>b.onclick=()=>{AudioSys.play('tap');$$('.m-tab',root).forEach(x=>x.classList.toggle('active',x===b));
+      ['mine','shop','upg','stats'].forEach(p=>{$('#m-page-'+p,root).classList.toggle('hidden',p!==b.dataset.p);});
+      if(b.dataset.p==='shop')renderShop();if(b.dataset.p==='upg')renderUpg();if(b.dataset.p==='stats')renderStats();});
+    const boost=$('#m-boost',root);
+    boost.addEventListener('pointerdown',e=>{e.preventDefault();if(st.boostCd<=0){st.boost=true;boost.textContent='⚡ УСКОРЕНИЕ...';AudioSys.play('ult');}},{passive:false});
+    const endBoost=()=>{if(st.boost){st.boost=false;st.boostCd=10;boost.textContent='⚡ УСКОРИТЬ (x4)';}};
+    boost.addEventListener('pointerup',endBoost);boost.addEventListener('pointercancel',endBoost);boost.addEventListener('pointerleave',endBoost);
+    renderShop();renderUpg();renderStats();
+  }
+  function resize(){if(!canvas)return;const r=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function tick(){
+    tickN++;st.playtime++;
+    // курс дрейфует
+    st.kurs=clamp(st.kurs*(1+rand(-.015,.018)),.4,2.6);
+    // события
+    if(st.eventT>0){st.eventT--;if(st.eventT<=0){st.event=null;api.toast('Событие завершилось');}}
+    else if(Math.random()<.055){fireEvent();}
+    // перегрев
+    const t=temp();
+    if(t>=95&&st.overheatT<=0){st.overheatT=8;api.toast('🔥 ПЕРЕГРЕВ! Аварийная остановка на 8 с');api.sound('error');}
+    if(st.overheatT>0)st.overheatT--;
+    // разгон
+    if(st.boost){st.boostTime++;if(st.boostTime>6){st.boost=false;st.boostCd=10;api.toast('Разгон завершён, перезарядка 10 с');}}
+    if(st.boostCd>0)st.boostCd--;
+    // доход
+    const inc=net();if(inc>0){api.addCoins(inc);st.totalEarned+=inc;}
+    // HUD
+    $('#m-income',root).textContent=inc>0?inc.toFixed(2):'0';
+    $('#m-elec',root).textContent=fmt(elec());
+    const tv=Math.round(t);const tempEl=$('#m-temp',root);tempEl.textContent=tv+'°';tempEl.style.color=tv>85?'var(--bad)':tv>70?'var(--warn)':'var(--txt)';
+    $('#m-kurs',root).textContent='x'+kursMul().toFixed(2);
+    $('#m-net',root).textContent=(inc>=0?'+':'')+inc.toFixed(2)+' / c';
+    $('#m-net',root).style.color=inc>=0?'var(--good)':'var(--bad)';
+    $('#m-sub',root).textContent=`Хешрейт ${fmt(hashrate())} MH/s · Потребление ${fmt(power())} W · Доход всего ${fmt(st.totalEarned)}`;
+    const evEl=$('#m-event',root);
+    if(st.overheatT>0)evEl.textContent='🔥 АВАРИЙНАЯ ОСТАНОВКА: '+st.overheatT+' c. Охлаждаем ферму...';
+    else if(st.event)evEl.textContent='Событие: '+eventText(st.event)+' · осталось '+st.eventT+' c';
+    else evEl.textContent='Событий нет. Следите за температурой: выше 80°C начнётся троттлинг, выше 95°C — аварийная остановка.';
+    const boost=$('#m-boost',root);boost.disabled=st.boostCd>0&&!st.boost;
+    if(st.boostCd>0&&!st.boost)boost.textContent=`⚡ ПЕРЕЗАРЯДКА ${st.boostCd} c`;
+    else if(!st.boost)boost.textContent='⚡ УСКОРИТЬ (x4)';
+    if(tickN%5===0)save();
+    if(tickN%3===0){if(!$('#m-page-shop',root).classList.contains('hidden'))renderShop();if(!$('#m-page-upg',root).classList.contains('hidden'))renderUpg();}
+  }
+  function eventText(e){return {pump:'🚀 Кит купил — курс +35%',dump:'📉 Курс просел — -30%',heat:'☀ Жара — +12°C',surge:'🔌 Скачок напряжения — электричество x2',bonus:'🎁 Бонус от пула',overheat:'🔥 Всплеск температуры'}[e]||e;}
+  function fireEvent(){
+    const e=choice(['pump','dump','heat','surge','bonus','overheat']);st.event=e;
+    if(e==='pump'){st.eventT=30;st.kurs=clamp(st.kurs*1.35,.4,3);}
+    else if(e==='dump'){st.eventT=30;st.kurs=clamp(st.kurs*.7,.3,3);}
+    else if(e==='heat'){st.eventT=25;}
+    else if(e==='surge'){st.eventT=20;}
+    else if(e==='bonus'){const b=Math.max(20,Math.floor(income()*60));api.addCoins(b);api.toast('🎁 Бонус пула: +'+fmt(b)+' монет');st.event=null;api.sound('coin');return;}
+    else if(e==='overheat'){st.overheatT=6;st.event=null;api.toast('🔥 Всплеск температуры!');api.sound('error');return;}
+    api.toast(eventText(e));api.sound('event');
+  }
+  function renderShop(){
+    const box=$('#m-shop',root);if(!box)return;box.innerHTML='';
+    MODELS.forEach(m=>{const count=st.models[m.id]||0;const cost=modelCost(m);
+      const el=document.createElement('div');el.className='m-card';
+      el.innerHTML=`<div class="ic" style="background:${m.col}22;color:${m.col}">🎛</div>
+        <div class="inf"><h4>${m.name} <span style="color:var(--muted)">x${count}</span></h4>
+        <small>Хешрейт: ${m.hash} MH/s · Питание: ${m.power} W</small></div>
+        <button class="btn ${Save.coins()>=cost?'gold':''}" ${Save.coins()<cost?'disabled':''}>🪙 ${fmt(cost)}</button>`;
+      el.querySelector('button').onclick=()=>{if(!api.spend(cost)){api.sound('error');return;}
+        st.models[m.id]=count+1;api.sound('buy');api.toast(m.name+' куплена!');save();renderShop();renderStats();};
+      box.appendChild(el);});
+  }
+  function renderUpg(){
+    const box=$('#m-upg',root);if(!box)return;box.innerHTML='';
+    UPGRADES.forEach(u=>{const lvl=u.id==='cooling'?st.cooling:u.id==='oc'?st.oc:st.tariff;const cost=upgCost(u);
+      const el=document.createElement('div');el.className='m-card';
+      el.innerHTML=`<div class="ic" style="background:rgba(91,140,255,.15);color:var(--acc)">${u.name.split(' ')[0]}</div>
+        <div class="inf"><h4>${u.name} <span style="color:var(--muted)">ур. ${lvl}</span></h4><small>${u.desc}</small></div>
+        <button class="btn ${Save.coins()>=cost?'gold':''}" ${Save.coins()<cost?'disabled':''}>🪙 ${fmt(cost)}</button>`;
+      el.querySelector('button').onclick=()=>{if(!api.spend(cost)){api.sound('error');return;}
+        if(u.id==='cooling')st.cooling++;else if(u.id==='oc')st.oc++;else st.tariff++;
+        api.sound('buy');api.toast(u.name+' улучшено!');save();renderUpg();};
+      box.appendChild(el);});
+  }
+  function renderStats(){
+    const box=$('#m-stats',root);if(!box)return;
+    const owned=MODELS.reduce((s,m)=>s+(st.models[m.id]||0),0);
+    box.innerHTML=`
+      <div class="m-card"><div class="inf"><h4>Всего заработано</h4><small>с момента первого запуска</small></div><b style="color:var(--gold)">${fmt(st.totalEarned)} 🪙</b></div>
+      <div class="m-card"><div class="inf"><h4>Хешрейт</h4><small>с учётом разгона</small></div><b>${fmt(hashrate())} MH/s</b></div>
+      <div class="m-card"><div class="inf"><h4>Потребление</h4><small>электроэнергия</small></div><b>${fmt(power())} W</b></div>
+      <div class="m-card"><div class="inf"><h4>Температура</h4><small>текущая / предел</small></div><b>${Math.round(temp())}°C / 95°C</b></div>
+      <div class="m-card"><div class="inf"><h4>Курс</h4><small>множитель дохода</small></div><b>x${kursMul().toFixed(2)}</b></div>
+      <div class="m-card"><div class="inf"><h4>Оборудование</h4><small>единиц</small></div><b>${owned}</b></div>
+      <div class="m-card"><div class="inf"><h4>Время работы</h4><small>в этом запуске</small></div><b>${Math.floor(st.playtime/60)} мин ${st.playtime%60} с</b></div>`;
+  }
+  function draw(now){
+    raf=requestAnimationFrame(draw);const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!ctx)return;ctx.clearRect(0,0,W,H);
+    // фон
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1426');g.addColorStop(1,'#080c18');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    // фермы
+    let total=0;for(const m of MODELS)total+=(st.models[m.id]||0);
+    const show=Math.min(total,12);const rigW=Math.min(86,(W-30)/Math.max(1,show)-8);
+    let x=16;const baseY=H-38;
+    for(let i=0;i<show;i++){
+      const m=MODELS[i%MODELS.length];const y=baseY-i%3*46;
+      // корпус
+      ctx.fillStyle='#141b30';ctx.strokeStyle=m.col;ctx.lineWidth=2;
+      roundRect(x,y-rigW*.62,rigW,rigW*.62,8);ctx.fill();ctx.stroke();
+      // вентиляторы
+      const fy=y-rigW*.31;const fx1=x+rigW*.27,fx2=x+rigW*.73;
+      drawFan(fx1,fy,rigW*.17,now/1000*(st.boost?14:6));drawFan(fx2,fy,rigW*.17,now/1000*(st.boost?14:6)+1);
+      // индикатор
+      ctx.fillStyle=st.overheatT>0?'#ff5d73':'#38d996';ctx.fillRect(x+4,y-6,6,3);
+      x+=rigW+9;if(x>W-rigW)x=16;
+    }
+    if(total===0){ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='600 13px Inter,Arial';ctx.textAlign='center';
+      ctx.fillText('Ферма пуста — купите первую видеокарту во вкладке «Видеокарты»',W/2,H/2);}
+    // термометр
+    const t=temp();const bx=W-44,by=26,bh=H-70;
+    ctx.fillStyle='rgba(255,255,255,.08)';roundRect(bx,by,10,bh,5);ctx.fill();
+    const p=clamp((t-20)/80,0,1);const tg=ctx.createLinearGradient(0,by+bh,0,by);tg.addColorStop(0,'#38d996');tg.addColorStop(.6,'#ffb648');tg.addColorStop(1,'#ff5d73');
+    ctx.fillStyle=tg;roundRect(bx,by+bh*(1-p),10,bh*p,5);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='700 10px Inter,Arial';ctx.textAlign='center';ctx.fillText(Math.round(t)+'°',bx+5,by-6);
+    // монетки
+    if(net()>0&&Math.random()<.25){particles.push({x:rand(20,W-20),y:H-20,vy:rand(-40,-70),t:0,txt:'+'});}
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t+=dt;p.y+=p.vy*dt;if(p.t>1.1){particles.splice(i,1);continue;}
+      ctx.save();ctx.globalAlpha=1-p.t;ctx.fillStyle='#ffd166';ctx.font='800 13px Inter,Arial';ctx.textAlign='center';ctx.fillText('+',p.x,p.y);ctx.restore();}
+  }
+  let particles=[];
+  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function drawFan(cx,cy,r,ang){ctx.save();ctx.translate(cx,cy);ctx.fillStyle='#0a0f1e';ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.rotate(ang);ctx.strokeStyle='#8fd0ff';ctx.lineWidth=2;for(let i=0;i<3;i++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r*.75,0);ctx.stroke();}ctx.restore();}
+  function destroy(){cancelAnimationFrame(raf);clearInterval(interval);window.removeEventListener('resize',resize);save();root.innerHTML='';hud.innerHTML='';}
+  return {start,resize,destroy};
+}
+/* ---------------- Реестр игр ---------------- */
+const GAMES=[
+  {id:'blockblast',title:'Block Blast',cat:'puzzle',catLabel:'Головоломка',icon:'🧩',
+   desc:'Поле 8×8, три фигуры на выбор, комбо-очки и монеты. Очищайте строки и столбцы!',
+   create:createBlockBlast},
+  {id:'minicraft',title:'MiniCraft 3D',cat:'3d',catLabel:'3D Игра',icon:'⛏',
+   desc:'Процедурный мир из кубов: трава, земля, камень, деревья и вода. Разрушайте и стройте.',
+   create:createMiniCraft},
+  {id:'brawlarena',title:'Brawl Arena 3D',cat:'action',catLabel:'Экшен',icon:'🔫',
+   desc:'Арена с укрытиями, волны ботов, два стика, автоогонь, ульта и подбираемые кристаллы.',
+   create:createBrawlArena},
+  {id:'minersim',title:'Бизнес-Симулятор Майнера',cat:'sim',catLabel:'Симулятор',icon:'🖥',
+   desc:'Покупайте видеокарты, следите за температурой и курсом, получайте пассивный доход.',
+   create:createMinerSim}
+];
+renderTabs();renderHub();
+</script>
+</body>
+</html>
